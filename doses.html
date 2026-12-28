@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medications Doses - trial</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--btn:#17456a;--ink:#10304a;--mid:#5f97bd;--line:#b9d6e8;--soft:#e3f0f8;--r:18px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 Tajawal,Tahoma,"Segoe UI",sans-serif;background:linear-gradient(#a3cfed,#e4f1f8 420px) no-repeat #e4f1f8}
+main{width:min(100% - 32px,560px);margin:auto;padding:24px 0 40px}
+h1{font-size:27px;line-height:1.3;margin:0;text-align:center;direction:ltr}
+.sub{text-align:center;margin:4px 0 18px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border:1px solid var(--btn);border-radius:var(--r);background:#fff}
+button[aria-pressed=true]{background:var(--btn);color:#fff;font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+label:first-child{margin-top:0}
+input:not([type=checkbox]),select{width:100%;height:50px;padding:0 12px;border:1px solid var(--mid);border-radius:14px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:14px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.big{font-size:25px;font-weight:700;line-height:1.35;direction:ltr;text-align:left;margin:0}
+.en{direction:ltr;text-align:left;margin:6px 0}
+.warn{background:#fff3dc;border:1px solid #d99a2b;border-radius:14px;padding:10px 12px;margin:10px 0 0}
+.stop{background:#fde8e4;border-color:#c2543d}
+.src{font-size:14px;margin:12px 0 0}
+a{color:#17456a}
+.foot{font-size:14px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Medications Doses</h1>
+<p class="sub">Trial version for review. Not for patient use.</p>
+<div class="tabs" id="tabs"><button data-t="ped">Pediatrics</button><button data-t="adult">Adults / renal</button><button data-t="ins">Insulin</button></div>
+<div class="card" id="form"></div>
+<div class="card" id="out" aria-live="polite"></div>
+<p class="foot">Supports, but does not replace, clinical judgment.<br>Nothing you enter is saved or sent.</p>
+</main>
+<script>
+const DM=id=>'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid='+id;
+const MOH=['Saudi MOH protocol 2021','https://moh.gov.sa/Ministry/MediaCenter/Publications/Documents/MOH-Group-A-Streptococcal-Pharyngitis.pdf'];
+const S={
+ para:['Children\'s Tylenol label',DM('46ddbfde-54ab-4373-b832-b9c0620b1e9d')],ibu:['Children\'s Motrin label',DM('f2609308-17bf-4bcb-84b2-d17f3fd35958')],
+ amox:['Amoxicillin label',DM('992d7829-34d1-4c88-8a5c-1a92d001d194')],azi:['Azithromycin label',DM('1f539955-619f-4774-9424-2fd4df85bfa9')],
+ ceph:['Cephalexin label',DM('06c2fb2e-0539-4f16-bac4-e15a575ca802')],cefu:['Cefuroxime label',DM('2c3d750b-bcc2-4b9d-bc9f-47cc043d4bb6')],
+ cet:['Cetirizine label',DM('41d7af88-87b4-370e-e063-6294a90a8af6')],lor:['Children\'s Claritin label',DM('170061e9-e529-4ff0-e054-00144ff8d46c')],
+ salb:['Ventolin HFA label',DM('f1e8b8d9-e3aa-45fd-9db3-1c288789d279')],met:['Metformin label',DM('48846f1d-54df-479f-9f24-4c9adb1f8829')],
+ nit:['Nitrofurantoin label',DM('249123fe-4100-4d2e-b75c-c0e2819c7b5d')],cip:['Ciprofloxacin label',DM('15755a35-e29a-47c1-89ab-e6645bb3ade9')],
+ gab:['Gabapentin label',DM('11645bd6-7cfe-49b2-9292-2e4b0dbb84ae')],allo:['Allopurinol label',DM('e3face45-f920-46a0-b707-6a66aa9735bd')],
+ lan:['Lantus label',DM('d5e07a0c-7e14-4756-9152-9fea485d654a')],tre:['Tresiba label',DM('e8ccd2f4-6ba9-4839-87f8-4742dc9b1c17')],
+ ada26:['ADA 2026','https://pmc.ncbi.nlm.nih.gov/articles/PMC12690185'],ada25:['ADA 2025 summary','https://diabetesed.net/wp-content/uploads/2024/12/ADA-2025-Instensifying-Injectable-Therapy_v2.pdf'],
+ ihs:['IHS','https://www.ihs.gov/sites/diabetes/themes/responsive2017/display_objects/documents/algorithms/DmInsulinTherapy.pdf']};
+const down=(x,s)=>Math.floor(x/s+1e-9)*s, f=x=>String(+x.toFixed(2));
+const stop=t=>({stop:t});
+// weight bands from the OTC labels, lower limits in kg
+const band=(w,d)=>w<10.9||w>43.1?null:d[w<16.3?0:w<21.8?1:w<27.2?2:w<32.7?3:4];
+const otc=(d,every,max)=>p=>{if(p.age<2)return stop('Under 2 years: the label gives no dose. Physician decision.');if(p.age>=12)return stop('The label covers up to 11 years only.');const m=band(p.w,d);return m==null?stop('Weight is outside the label chart (10.9 to 43.1 kg).'):{mg:[m],freq:every,max}};
+const perkg=(o)=>p=>{if(p.age<o.min)return stop(o.minT);if(o.maxAge&&p.age>=o.maxAge)return stop(o.maxT);
+ const n=o.n?o.n:+p.n;let cap=false;const mg=o.k.map(k=>{let x=k*p.w/(o.perDay?n:1);if(x>o.cap){x=o.cap;cap=true}return x});
+ return{mg:mg[0]===mg[1]?[mg[0]]:mg,freq:o.freq(n),max:o.maxTxt,cap,second:o.second&&Math.min(o.second.k*p.w,o.second.cap),secondT:o.second&&o.second.t,note:o.note}};
+const PED={
+ para:{n:'Paracetamol: fever / pain',str:[160,120,250],def:160,calc:otc([160,240,320,400,480],'Every 4 h while symptoms last','5 doses in 24 h'),src:[S.para]},
+ ibu:{n:'Ibuprofen: fever / pain',str:[100],calc:otc([100,150,200,250,300],'Every 6-8 h if needed','4 doses per day'),src:[S.ibu]},
+ amox:{n:'Amoxicillin: GAS pharyngitis',str:[400,250,200,125],calc:perkg({k:[50],perDay:1,n:1,cap:1000,min:.25,minT:'Under 3 months: outside the scope of this calculator.',maxAge:18,maxT:'For adults, use the Adults tab.',freq:()=>'Once daily for 10 days',maxTxt:'1000 mg per day'}),src:[MOH]},
+ azi5:{n:'Azithromycin: otitis media / pneumonia (5 days)',str:[200,100],calc:perkg({k:[10],cap:500,min:.5,minT:'Under 6 months: not covered by the label.',maxAge:18,maxT:'For adults, use the Adults tab.',freq:()=>'Day 1, once',maxTxt:'500 mg day 1, 250 mg days 2-5',second:{k:5,cap:250,t:'Days 2-5, once daily'}}),src:[S.azi]},
+ azi3:{n:'Azithromycin: bacterial sinusitis (3 days)',str:[200,100],calc:perkg({k:[10],cap:500,min:.5,minT:'Under 6 months: not covered by the label.',maxAge:18,maxT:'For adults, use the Adults tab.',freq:()=>'Once daily for 3 days',maxTxt:'500 mg per dose'}),src:[S.azi]},
+ aziP:{n:'Azithromycin: GAS pharyngitis (5 days)',str:[200,100],calc:perkg({k:[12],cap:500,min:2,minT:'Under 2 years: not covered by the label.',maxAge:18,maxT:'For adults, use the Adults tab.',freq:()=>'Once daily for 5 days',maxTxt:'500 mg per dose',note:'Only for confirmed GAS with confirmed type I penicillin allergy, per the MOH protocol.'}),src:[MOH,S.azi]},
+ ceph:{n:'Cephalexin: GAS, non-anaphylactic penicillin allergy',str:[250,125],times:[[2,'Every 12 h'],[4,'Every 6 h']],calc:perkg({k:[25,50],perDay:1,cap:500,min:1.0001,minT:'The label covers patients over 1 year.',maxAge:15,maxT:'From 15 years, use the adult dose.',freq:n=>(n==2?'Every 12 h':'Every 6 h')+' for at least 10 days',maxTxt:'500 mg per dose',note:'Do not use if the penicillin allergy was anaphylaxis (type I).'}),src:[MOH,S.ceph]},
+ cefu:{n:'Cefuroxime tablets: otitis media / sinusitis',ck:'Can swallow the tablet whole, not crushed',calc:p=>p.age>=13?stop('From 13 years, use the adult dose.'):!p.ck?stop('This dose is only for children who can swallow the tablet whole. Confirm this first.'):{fix:'250 mg tablet',freq:'Every 12 h for 10 days',max:'500 mg per day',note:'Suspension and tablets are not equivalent mg for mg.'},src:[S.cefu]},
+ cet:{n:'Cetirizine: allergy / urticaria',str:[5],calc:p=>p.age<.5?stop('Under 6 months: not covered by the label.'):p.age>=6?stop('The current source has no dose for 6 years and older.'):{mg:[2.5],freq:'Once daily',max:p.age<1?'2.5 mg per day':p.age<2?'5 mg per day, as 2.5 mg every 12 h':'5 mg per day'},src:[S.cet]},
+ lor:{n:'Loratadine: allergy',ck:'Syrup strength is 5 mg / 5 mL (checked on the bottle)',calc:p=>p.age<2?stop('Under 2 years: physician decision.'):!p.ck?stop('The label doses in mL, so confirm the syrup strength first.'):{fix:p.age<6?'5 mL':'10 mL',freq:'Once daily',max:'One dose in 24 h',note:'Liver or kidney disease: physician decision.'},src:[S.lor]},
+ salb:{n:'Salbutamol inhaler: bronchospasm',calc:p=>p.age<4?stop('Under 4 years: not covered by the label.'):{fix:'2 puffs',freq:'Every 4-6 h',max:'Do not exceed this',note:'Does not cover dosing for acute asthma exacerbations.'},src:[S.salb]}};
+const R=(fix,freq,max,note)=>({fix,freq,max,note});
+const AD={
+ met:{n:'Metformin: type 2 diabetes',use:'eGFR',calc:g=>g<30?stop('Contraindicated: eGFR below 30.'):g<45?stop('Do not start with eGFR 30 to 45. If already on it, reassess benefit and risk.'):R('500 mg twice daily, or 850 mg once daily','With meals. Increase 500 mg weekly, or 850 mg every 2 weeks','2550 mg per day'),src:[S.met]},
+ nit:{n:'Nitrofurantoin (monohydrate/macrocrystals): UTI',use:'CrCl',calc:g=>g<60?stop('Contraindicated in the label: CrCl below 60.'):R('100 mg','Every 12 h with food for 7 days','200 mg per day','Contraindicated at term (38 to 42 weeks) and during labor.'),src:[S.nit]},
+ cipC:{n:'Ciprofloxacin: uncomplicated cystitis',use:'CrCl',calc:g=>g<5?stop('CrCl below 5 or dialysis: see the label.'):g<30?R('250-500 mg','Every 18 h','500 mg per dose','This is the general label range for renal impairment.'):R('250 mg','Every 12 h for 3 days','500 mg per day'),src:[S.cip]},
+ gab:{n:'Gabapentin: postherpetic neuralgia',use:'CrCl',calc:g=>g<15?stop('CrCl below 15: reduce the dose in proportion. See the label.'):g<30?R('200-700 mg total per day','One daily dose. Start low','700 mg per day'):g<60?R('400-1400 mg total per day','Divided into 2 doses. Start low','1400 mg per day'):R('Day 1: 300 mg once. Day 2: 300 mg twice. Day 3: 300 mg three times','Then titrate to 600 mg three times daily','1800 mg per day','Taper over at least 1 week when stopping.'),src:[S.gab]},
+ allo:{n:'Allopurinol: gout, starting dose',use:'eGFR',calc:g=>g>60?R('100 mg','Once daily. Increase 100 mg weekly until uric acid is 6 mg/dL or less','800 mg per day, divided above 300 mg'):R('50 mg',g>30?'Once daily':g>15?'Every other day':g>=5?'Twice weekly':'Once weekly','Not defined in renal impairment','Increase by 50 mg/day every 2 to 4 weeks.'),src:[S.allo]},
+ amM:{n:'Amoxicillin: mild-moderate ENT / skin / GU (>40 kg)',use:'CrCl',calc:g=>g<10?R('250-500 mg','Every 24 h','500 mg per day'):g<30?R('250-500 mg','Every 12 h','1000 mg per day'):R('500 mg every 12 h','Or 250 mg every 8 h','1000 mg per day'),src:[S.amox]},
+ amS:{n:'Amoxicillin: severe or lower respiratory (>40 kg)',use:'CrCl',calc:g=>g<10?R('250-500 mg','Every 24 h','500 mg per day'):g<30?R('250-500 mg','Every 12 h','1000 mg per day','Do not give the 875 mg tablet.'):R('875 mg every 12 h','Or 500 mg every 8 h','1750 mg per day'),src:[S.amox]},
+ azi:{n:'Azithromycin: pneumonia / skin / second-line pharyngitis',use:'none',calc:()=>R('Day 1: 500 mg. Days 2-5: 250 mg','Once daily','500 mg per day','Renal dosing has not been reviewed in this version.'),src:[S.azi]},
+ cefu:{n:'Cefuroxime tablets: pharyngitis / sinusitis / UTI',use:'CrCl',calc:g=>R('250 mg',g<10?'Every 48 h':g<30?'Every 24 h':'Every 12 h for 10 days (UTI 7-10 days)','250 mg per dose',g<10?'Without dialysis. For dialysis, see the label.':''),src:[S.cefu]},
+ ceph:{n:'Cephalexin: usual infections',use:'CrCl',calc:g=>g<1?stop('See the label.'):g<5?R('250 mg','Every 48-60 h','250 mg per dose'):g<15?R('250 mg','Every 24 h','250 mg per day'):g<30?R('250 mg','Every 8-12 h','750 mg per day'):R('250 mg every 6 h','Or 500 mg every 12 h, for 7-14 days',g<60?'1 g per day':'4 g per day in severe infection',g<15?'Without dialysis.':''),src:[S.ceph]}};
+const IN={
+ lan:{n:'Glargine U-100 (Lantus): starting',need:'w',calc:p=>{const u=Math.min(10,Math.floor(.2*p.w+1e-9));return R(u+' units','Once daily, same time each day','10 units as a starting dose','Calculated as 0.2 units/kg, capped at 10 units.')},src:[S.lan,S.ada26]},
+ tre:{n:'Degludec (Tresiba): starting',calc:()=>R('10 units','Once daily. Wait 3-4 days between increases','','U-100 and U-200 pens both show units. Do not convert.'),src:[S.tre]},
+ nph:{n:'Basal analog or bedtime NPH: starting (ADA)',need:'w',calc:p=>R(Math.floor(.1*p.w+1e-9)+'-'+Math.floor(.2*p.w+1e-9)+' units per day','Increase 2 units every 3 days to the fasting target','','Hypoglycemia with no clear cause: reduce by 10 to 20%. Titration steps are from the ADA 2025 summary.'),src:[S.ada26,S.ada25]},
+ meal:{n:'Mealtime rapid-acting: starting',need:'b',calc:p=>R('4 units, or '+Math.floor(.1*p.b+1e-9)+' units (10% of basal)','With the largest meal','','Choose the lower dose if the patient is prone to hypoglycemia.'),src:[S.ada26]},
+ over:{n:'Basal dose check',need:'wb',calc:p=>{const r=p.b/p.w;return R(f(r)+' units/kg/day',r>.5?'Above 0.5 units/kg/day':'Not above 0.5 units/kg/day','',r>.5?'Reassess the plan instead of only increasing basal insulin.':'')},src:[S.ihs]},
+ toL80:{n:'Switch to Lantus from Toujeo, or NPH twice daily',need:'b',calc:p=>R(Math.floor(.8*p.b+1e-9)+' units','Once daily. Monitor glucose closely','','80% of the previous total daily dose.'),src:[S.lan]},
+ toL:{n:'Switch to Lantus from NPH once daily',need:'b',calc:p=>R(f(p.b)+' units','Once daily. Monitor glucose closely','','Same as the previous dose.'),src:[S.lan]},
+ toT:{n:'Switch to Tresiba from other basal insulin',need:'b',calc:p=>R(f(p.b)+' units','Once daily. Monitor glucose closely','','Same total basal dose. Adults only.'),src:[S.tre]}};
+const num=v=>{const s=String(v??'').trim().replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)).replace(/[\u066b,\u060c]/g,'.');return/^\d+(\.\d+)?$/.test(s)?+s:NaN};
+const ml=(mg,str)=>down(mg/str*5,.1);
+if(typeof module!=='undefined')module.exports={PED,AD,IN,num,ml};
+if(typeof document!=='undefined'){
+const $=i=>document.getElementById(i),T={ped:PED,adult:AD,ins:IN};let tab='ped';
+const inp=(id,l)=>`<div><label for="${id}">${l}</label><input id="${id}" inputmode="decimal" autocomplete="off"></div>`;
+const chk=(id,l)=>`<label class="chk"><input type="checkbox" id="${id}"><span>${l}</span></label>`;
+function form(keep){const L=T[tab],k=keep||Object.keys(L)[0],d=L[k];
+ let h=`<label for="drug">Medication</label><select id="drug" dir="ltr">${Object.entries(L).map(([i,x])=>`<option value="${i}"${i===k?' selected':''}>${x.n}</option>`).join('')}</select>`;
+ if(tab==='ped'){h+=inp('yr','Age (years)')+inp('w','Weight (kg)');
+  if(d.times)h+=`<label for="n">Dosing schedule</label><select id="n" dir="ltr">${d.times.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select>`;
+  if(d.str)h+=inp('str','Syrup strength: mg per 5 mL');if(d.ck)h+=chk('ck',d.ck)}
+ else if(tab==='adult'){h+=chk('ok','Patient is 18 or older'+(k[0]==='a'&&k[1]==='m'?', weighs over 40 kg':'')+' and is not on dialysis');
+  if(d.use!=='none')h+=inp('g',d.use==='eGFR'?'eGFR (mL/min/1.73 m²)':'CrCl (mL/min)');
+  if(d.use==='CrCl')h+=`<details><summary style="padding:12px 0">Calculate CrCl</summary><div class="two">${inp('ca','Age')}${inp('cw','Weight (kg)')}</div>${inp('cr','Creatinine (µmol/L)')}<label for="sx">Sex</label><select id="sx"><option value="1">Male</option><option value=".85">Female</option></select><p id="cc" class="en"></p></details>`}
+ else{h+=chk('ok','Patient is 18 or older with type 2 diabetes, not pregnant, and has no DKA or hypoglycemia now');if((d.need||'').includes('w'))h+=inp('w','Weight (kg)');if((d.need||'').includes('b'))h+=inp('b','Current basal insulin dose (units/day)')}
+ $('form').innerHTML=h;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));calc()}
+const v=i=>$(i)?num($(i).value):NaN;
+const msg=(t,c='')=>$('out').innerHTML=`<p class="warn ${c}" style="margin:0">${t}</p>`;
+function calc(){const k=$('drug').value,d=T[tab][k];let r,extra='';
+ if(tab==='ped'){const age=v('yr'),w=v('w');
+  if($('yr').value.trim()===''||$('w').value.trim()==='')return msg('Enter age and weight.');
+  if(isNaN(age)||isNaN(w)||age>=18||w<2||w>150)return msg('Check the numbers: age under 18 years (6 months = 0.5), weight 2 to 150 kg.','stop');
+  const e=age<1?(age*12+9)/2:2*(age+5);if(w<e*.55||w>e*2)extra=`<p class="warn">Unusual weight for this age. Please check it.</p>`;
+  r=d.calc({age,w,n:$('n')?.value,ck:$('ck')?.checked})}
+ else{if($('cc')){const a=v('ca'),w=v('cw'),c=v('cr');$('cc').textContent=a>=18&&a<=110&&w>=30&&w<=250&&c>=20&&c<=2000?'CrCl = '+Math.round((140-a)*w/(72*c/88.4)*+$('sx').value)+' mL/min':''}
+  if(!$('ok').checked)return msg('Confirm the conditions first.');
+  if(tab==='adult'){
+   if(d.use!=='none'){const g=v('g');if(isNaN(g)||g>200)return msg(`Enter ${d.use}.`);r=d.calc(g)}else r=d.calc()}
+  else{const p={w:v('w'),b:v('b')},n=d.need||'';if(n.includes('w')&&!(p.w>=30&&p.w<=250))return msg('Enter weight (30 to 250 kg).');if(n.includes('b')&&!(p.b>=1&&p.b<=200))return msg('Enter the basal dose (1 to 200 units).');r=d.calc(p)}}
+ const src=`<p class="src">Source: ${d.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(', ')}</p>`;
+ if(r.stop){$('out').innerHTML=`<p class="warn stop" style="margin:0">${r.stop}</p>`+src;return}
+ let h='';
+ if(r.mg){const s=v('str'),ok=s>=20&&s<=1000,l=a=>a.map(x=>f(down(x,.1))).join('-')+' mg'+(ok?' = '+a.map(x=>f(ml(x,s))).join('-')+' mL':'');
+  h+=`<p class="big">${l(r.mg)}</p><p class="en">${r.freq}</p>`;if(r.second)h+=`<p class="big">${l([r.second])}</p><p class="en">${r.secondT}</p>`;
+  if(!ok)h+=`<p class="warn">Enter the strength from the bottle to see the volume in mL.</p>`;if(r.cap)h+=`<p class="warn">The dose reached the maximum and was capped.</p>`}
+ else h+=`<p class="big">${r.fix}</p><p class="en">${r.freq}</p>`;
+ if(r.max)h+=`<p class="en"><b>Max:</b> ${r.max}</p>`;if(r.note)h+=`<p class="warn">${r.note}</p>`;
+ $('out').innerHTML=h+extra+src}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;form()}};
+$('form').addEventListener('input',e=>{if(e.target.id!=='drug')calc()});
+$('form').addEventListener('change',e=>{e.target.id==='drug'?form(e.target.value):calc()});
+form()}
+</script>
+</body>
+</html>
