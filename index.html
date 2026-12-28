@@ -24,16 +24,19 @@ if(SITE.test)document.addEventListener("DOMContentLoaded",function(){var t=docum
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <style>
 *{box-sizing:border-box}
-:root{--sky:#a3cfed;--sky2:#d8eaf4;--btn:#17456a;--ink:#10304a;--on:#10304a;--line:#a3cfed;--soft:#dfeef9;--r:26px}
+:root{--sky:#a3cfed;--skym:#bfdcf0;--sky2:#d8eaf4;--gl:#ffffffb8;--gt:#10304a;--sh:none;--btn:#17456a;--ink:#10304a;--on:#10304a;--line:#a3cfed;--soft:#dfeef9;--r:26px}
 body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 Tajawal,Tahoma,Arial,sans-serif;overflow-x:hidden}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 p{margin:0}
-#bg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2))}
-#bg svg{position:absolute;top:0;left:0;width:100%;height:100%}
-.stars{opacity:var(--st,0)}
-body.n .tw{animation:tw 4s ease-in-out infinite alternate}
-@keyframes tw{to{opacity:.25}}
+#bg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;overflow:hidden;background:linear-gradient(var(--sky),var(--skym) 48%,var(--sky2))}
+#bg canvas{position:absolute;top:0;left:0;pointer-events:none}
+.st{width:100%;height:100%;opacity:var(--st,0)}
+.cl{width:max(200%,2400px);height:74%}
+#moon{display:none;position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px}
+body.n #moon{display:block}
+#wel .sky,.hd,.th h2,footer{text-shadow:var(--sh)}
+body[data-s="1"] #topen,body[data-s="1"] #mopen,body[data-s="1"] #iopen,body[data-s="1"] #aopen{background:var(--gl);color:var(--gt);border:1px solid #ffffff8c}
 main{max-width:560px;margin:0 auto;min-height:100vh;color:var(--on)}
 .sky{text-align:center;padding:48px 16px 10px}
 @media(max-width:560px){.sky{overflow-x:clip}}
@@ -140,7 +143,7 @@ body[data-s="m"] #wel,body[data-s="m"] #aopen,body[data-s="m"] header,body[data-
 #med .th{direction:ltr}
 body[data-s="t"] #trial,body[data-s="m"] #trial{display:none}
 </style></head><body data-s="1"><div id="bg" aria-hidden="true"></div><main>
-<div id="wel"><div class="sky"><div class="sun" aria-hidden="true"></div><p id="greet"></p><p id="clk"></p><p class="wx"></p><p id="dt"></p></div>
+<div id="wel"><div class="sky"><div class="sun" aria-hidden="true"><canvas id="moon" width="174" height="174"></canvas></div><p id="greet"></p><p id="clk"></p><p class="wx"></p><p id="dt"></p><p id="hj"></p></div>
 <form id="wf" class="pad" novalidate><label class="n" for="name">اسمك</label><select id="name" aria-describedby="nerr"></select><input id="other" type="text" maxlength="60" autocomplete="off" placeholder="اكتب اسمك" aria-label="اكتب اسمك" hidden><p id="nerr" class="er" role="alert"></p><button class="big" type="submit">دخول</button></form><button id="topen" class="line" type="button" dir="ltr">Medical Calculators</button><button id="mopen" class="line" type="button">Medications Doses</button><button id="iopen" class="line" type="button" hidden>تثبيت التطبيق على جهازك</button><p id="ihint" role="status" hidden>من زر المشاركة في Safari اختر "إضافة إلى الشاشة الرئيسية"</p></div>
 <header class="hd"><button id="back" type="button"><span aria-hidden="true">→</span> رجوع</button><h1 id="who" tabindex="-1"></h1><p class="g"></p><p class="wx hx"></p><p class="now hx"></p></header><style>
 .ab{font:inherit;font-weight:bold;min-height:44px;padding:0 16px;border:1px solid #12284c;border-radius:4px;background:#fff;color:#12284c;cursor:pointer}
@@ -388,30 +391,57 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==und
 function step(s){B.setAttribute("data-s",s);scrollTo(0,0)}
 function newId(){id=Date.now().toString(36)+Math.random().toString(36).slice(2,12);sent=false}
 var seed=7;function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
-var S='<svg class="stars">';for(var z=0;z<150;z++){var m0=rnd(),x0=(rnd()*100).toFixed(1),y0=(Math.pow(rnd(),1.3)*100).toFixed(1);
-S+='<circle cx="'+x0+'%" cy="'+y0+'%" r="'+(.4+m0*m0*m0*1.5).toFixed(2)+'" fill="'+(z%9?"#fff":"#ffe9c9")+'" opacity="'+(.3+m0*.7).toFixed(2)+'"'+(z%6?"":' class="tw" style="animation-delay:-'+(rnd()*8).toFixed(1)+'s"')+"/>"}
-S+="</svg>";var stars=false;
-$("bg").innerHTML='<svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="wp"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g style="opacity:calc(1 - .88*var(--st,0))">'+[[430,95,420,16,.4],[760,140,380,24,.34],[560,215,460,20,.28],[330,265,340,30,.26],[840,300,420,26,.3],[560,350,520,36,.24]].map(function(w){return '<ellipse cx="'+w[0]+'" cy="'+w[1]+'" rx="'+w[2]+'" ry="'+w[3]+'" fill="url(#wp)" opacity="'+w[4]+'" transform="rotate(-7 '+w[0]+' '+w[1]+')"/>'}).join("")+"</g></svg>";
-var SKY=[[5,"#8f95c8","#f0c4b4"],[6.5,"#b0cce8","#fbdcb8"],[9,"#a3cfed","#d8eaf4"],[12,"#8fc4ec","#c3e1f6"],[15,"#9ccaeb","#dbe9ee"],[16.3,"#a9cde6","#fbe2b9"],[17.6,"#b6b5dc","#f9c09c"],[18.4,"#5a62a0","#c98f9c"],[19.3,"#26346a","#6d6ba6"],[20.5,"#16234d","#3d4a86"],[27.5,"#16234d","#3d4a86"],[29,"#8f95c8","#f0c4b4"]];
+// Sky: colours follow Madinah's sunrise and sunset. Stars, clouds and moon are painted once and never move
+$("bg").innerHTML='<canvas class="st"></canvas><canvas class="cl" width="384" height="96"></canvas>';
+var SKY=[[5,"#4b4f8a","#a07ba6","#f0a58c"],[5.6,"#6f86c0","#d9a9b8","#ffc58f"],[6.8,"#86b4e0","#c9d8e6","#ffe0b5"],[9,"#6fb3e8","#a9d3f1","#dcedf6"],[12,"#5aa9e6","#94caf1","#cfe8f7"],[15,"#6db3e7","#a8d3ee","#e0edf0"],[16.5,"#82b4de","#c4d4dd","#fbdcae"],[17.4,"#9aa6da","#e0b3bd","#ffb57e"],[18.2,"#4a4c8c","#a3668a","#f58f68"],[18.8,"#2c3470","#6a5490","#c9707c"],[19.4,"#1a2557","#3b3f7c","#6f5a8c"],[20.5,"#0e1840","#1f2c62","#3b4480"],[27.5,"#0e1840","#1f2c62","#3b4480"],[28.3,"#1c2758","#3f4580","#7a6690"],[29,"#4b4f8a","#a07ba6","#f0a58c"]];
+var cl=null,ready=false,idle=window.requestIdleCallback?function(f){requestIdleCallback(f,{timeout:1500})}:function(f){setTimeout(f,120)};
+function go(){if(!ready){ready=true;if(cl)idle(cl)}}
+setTimeout(go,2500);
+var W={c:1,v:20},stars=false,fld=null,ckey="",mkey="";
+function rgb(c){return [1,3,5].map(function(i){return parseInt(c.substr(i,2),16)})}
+function paintStars(){stars=true;all(".st",function(c){var w=c.width=innerWidth*Math.min(2,devicePixelRatio||1),h=c.height=innerHeight*Math.min(2,devicePixelRatio||1),g=c.getContext("2d"),u=w/innerWidth;
+for(var z=0;z<150;z++){var a=rnd();g.globalAlpha=.3+a*.7;g.fillStyle=z%9?"#fff":"#ffe3bd";var sx=rnd()*w,sy=Math.pow(rnd(),1.3)*h;if(Math.abs(sx-w/2)<150*u&&sy>115*u&&sy<285*u)continue;g.beginPath();g.arc(sx,sy,(.4+a*a*a*1.4)*u,0,7);g.fill()}})}
+// soft repeating noise, made once
+function field(){var w=192,h=96,f=new Float32Array(w*h),amp=.5,nx=4,ny=5;for(var o=0;o<4;o++){var gr=[];for(var i=0;i<nx*(ny+1);i++)gr.push(rnd());
+for(var y=0;y<h;y++){var gy=y/h*ny,y0=gy|0,ty=gy-y0;ty=ty*ty*(3-2*ty);for(var x=0;x<w;x++){var gx=x/w*nx,x0=gx|0,tx=gx-x0,x1=(x0+1)%nx;tx=tx*tx*(3-2*tx);
+var a=gr[y0*nx+x0],b=gr[y0*nx+x1],c=gr[(y0+1)*nx+x0],d=gr[(y0+1)*nx+x1];f[y*w+x]+=amp*(a+(b-a)*tx+(c-a)*ty+(a-b-c+d)*tx*ty)}}amp*=.52;nx*=2;ny*=2}return f}
+function paintClouds(lit,shade,cover,op){var c=document.querySelector(".cl"),k=[lit,shade,cover,op].join();if(k===ckey)return;ckey=k;fld=fld||field();
+var w=192,h=96,g=c.getContext("2d"),d=g.createImageData(w,h),A=rgb(lit),Z=rgb(shade),th=.66-cover*.0036;
+for(var y=0;y<h;y++){var e=Math.min(1,y/13)*Math.min(1,(h-y)/35);for(var x=0;x<w;x++){var i=y*w+x,n=fld[i],a=Math.max(0,Math.min(1,(n-th)/.2));a=a*a*(3-2*a)*e;
+var s=Math.max(0,Math.min(1,.35+(n-fld[Math.max(0,y-4)*w+x])*-4+(n-th)*1.1)),j=i*4;for(var q=0;q<3;q++)d.data[j+q]=A[q]+(Z[q]-A[q])*s;d.data[j+3]=a*255*op}}
+g.putImageData(d,0,0);g.putImageData(d,w,0);}
+// moon phase angle in degrees: 0 new, 180 full (main terms of the lunar theory)
+function moonAge(t){var d=t/864e5-10957.5,k=Math.PI/180,D=297.8502+12.19074912*d,M=357.5291+.98560028*d,N=134.9634+13.06499295*d,F=function(x){return Math.sin(x*k)};
+return ((D+6.289*F(N)+1.274*F(2*D-N)+.658*F(2*D)-.186*F(M)*1-1.915*F(M)+.214*F(2*N))%360+360)%360}
+function paintMoon(){var p=moonAge(Date.now()),k=String(Math.round(p/3));if(k===mkey)return;mkey=k;var c=$("moon"),g=c.getContext("2d"),R0=72,o=87,cs=Math.cos(p*Math.PI/180),wax=p<180;
+g.clearRect(0,0,174,174);g.fillStyle="#8fa0d029";g.beginPath();g.arc(o,o,R0,0,7);g.fill();
+g.save();g.beginPath();if(wax)g.arc(o,o,R0,-Math.PI/2,Math.PI/2);else g.arc(o,o,R0,Math.PI/2,-Math.PI/2);
+g.ellipse(o,o,R0*Math.abs(cs),R0,0,wax?Math.PI/2:-Math.PI/2,wax?-Math.PI/2:Math.PI/2,cs>0);g.closePath();g.shadowColor="#fff6dc";g.shadowBlur=9;g.fillStyle="#f7f1df";g.fill();g.shadowBlur=0;g.clip();
+g.fillStyle="#cfc8b8";[[62,60,17,.55],[88,52,12,.45],[104,72,13,.5],[58,88,14,.4],[112,96,9,.4],[84,118,10,.3],[72,76,9,.35]].forEach(function(m){g.globalAlpha=m[3];g.beginPath();g.arc(m[0],m[1],m[2],0,7);g.fill()});g.restore()}
 function mix(a,b,t){return "#"+[1,3,5].map(function(i){var v=Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16);return v.length<2?"0"+v:v}).join("")}
 function lum(c){return [.2126,.7152,.0722].reduce(function(s,k,i){var v=parseInt(c.substr(1+i*2,2),16)/255;return s+k*(v<=.04?v/12.92:Math.pow((v+.055)/1.055,2.4))},0)}
 var rise=390,set=1070;
 function mins(){var p=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit"}).split(":");return p[0]%24*60+ +p[1]}
 function sky(){var m=mins(),h=m<rise?5.5-(rise-m)/60:m<set?5.5+(m-rise)/(set-rise)*12.7:18.2+(m-set)/60,night=m<rise||m>=set,q=night?0:Math.cos(Math.PI*(h-5.5)/12.7);
-if(h<5)h+=24;var i=0;while(i<SKY.length-2&&h>=SKY[i+1][0])i++;var a=SKY[i],b=SKY[i+1],t=Math.min(1,(h-a[0])/(b[0]-a[0])),top=mix(a[1],b[1],t),low=mix(a[2],b[2],t),L=lum(top),avg=lum(mix(top,low,.35)),dark=L<.25;
-var o={"--sky":top,"--sky2":low,"--sx":q.toFixed(3),"--sy":(q*q*48).toFixed(1)+"px","--line":dark?mix(top,"#ffffff",.6):top,"--soft":dark?"#dbe3f3":mix(top,"#ffffff",.65),"--st":Math.max(0,Math.min(1,(.2-L)/.15)).toFixed(2),"--on":1.05/(avg+.05)>(avg+.05)/(lum("#10304a")+.05)?"#ffffff":"#10304a"};
+if(h<5)h+=24;var i=0;while(i<SKY.length-2&&h>=SKY[i+1][0])i++;var a=SKY[i],b=SKY[i+1],t=Math.min(1,(h-a[0])/(b[0]-a[0])),top=mix(a[1],b[1],t),mid=mix(a[2],b[2],t),low=mix(a[3],b[3],t),wet=W.c>=51,gy=wet?.5:W.c>=45?.42:W.c===3?.3:0;
+if(gy){var y1=lum(top),gc=y1<.08?"#1b2338":y1<.2?"#4d5570":"#b4c0cb";top=mix(top,gc,gy);mid=mix(mid,gc,gy*.9);low=mix(low,gc,gy*.6)}
+var L=lum(top),avg=lum(mix(top,mid,.5)),dark=L<.25,deep=avg<.09,wh=1.05/(avg+.05)>(avg+.05)/(lum("#10304a")+.05);
+var o={"--sky":top,"--skym":mid,"--sky2":low,"--gl":deep?"#ffffff2e":"#ffffffb8","--gt":deep?"#ffffff":"#10304a","--sh":wh?"0 1px 6px #0b1a3a80":"0 1px 6px #ffffff80","--sx":q.toFixed(3),"--sy":(q*q*48).toFixed(1)+"px","--line":dark?mix(top,"#ffffff",.6):top,"--soft":dark?"#dbe3f3":mix(top,"#ffffff",.65),"--st":(Math.max(0,Math.min(1,(.075-L)/.05))*(1-Math.min(.85,W.v/120))).toFixed(2),"--on":wh?"#ffffff":"#10304a"};
 for(var k in o)R.setProperty(k,o[k]);B.classList.toggle("n",night);
-if(!stars&&L<.2){stars=true;$("bg").insertAdjacentHTML("afterbegin",S)}
+if(!stars&&L<.08){stars=true;idle(paintStars)}if(night)paintMoon();
+var lit=deep?mix(mid,"#aab6e0",.3):mix(low,"#ffffff",L<.3?.35:.75),shd=deep?mix(top,mid,.4):mix(mid,wet?"#6d7a8c":"#8fa3bd",L<.3?.25:.5),op=deep?.6:.92;
+cl=function(){paintClouds(lit,shd,W.v,op)};if(ready)idle(cl);
 G=m>=rise-75&&m<720?"صباح الخير":"مساء الخير";$("greet").textContent=G;if(B.getAttribute("data-s")==="2")document.querySelector("header .g").textContent=G+"، يومك سعيد"}
+var HJ=null;try{HJ=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{timeZone:"Asia/Riyadh",day:"numeric",month:"long",year:"numeric"})}catch(e){}
 function tick(){var d=new Date(),o={timeZone:"Asia/Riyadh",weekday:"long",day:"numeric",month:"long"},a=d.toLocaleDateString("ar-EG-u-ca-gregory-nu-latn",o),b=d.toLocaleTimeString("ar-EG-u-nu-latn",{timeZone:"Asia/Riyadh",hour:"numeric",minute:"2-digit",hour12:true});
-$("clk").textContent=b;$("dt").textContent=a;all(".now",function(p){p.textContent=a+" · ";p.appendChild(el("b","",b))})}
+$("clk").textContent=b;$("dt").textContent=a;if(HJ)$("hj").textContent=HJ.format(d);all(".now",function(p){p.textContent=a+" · ";p.appendChild(el("b","",b))})}
 sky();tick();setInterval(tick,5000);setInterval(sky,60000);
 function hm(s){return +s.slice(11,13)*60+ +s.slice(14,16)}
 function wtxt(c,d){return c<2?(d?"مشمس":"صافي"):c===2?"غائم جزئيًا":c===3?"غائم":c<50?"ضباب":c>=95?"عواصف رعدية":"ممطر"}
 function wx(t){all(".wx",function(p){p.textContent="المدينة المنورة"+t})}
 wx("");
-try{fetch("https://api.open-meteo.com/v1/forecast?latitude=24.47&longitude=39.61&current=temperature_2m,weather_code,is_day&daily=sunrise,sunset&forecast_days=1&timezone=Asia%2FRiyadh").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-rise=hm(j.daily.sunrise[0]);set=hm(j.daily.sunset[0]);sky();var c=j.current.weather_code;B.classList.toggle("c",c>=2);
+try{fetch("https://api.open-meteo.com/v1/forecast?latitude=24.47&longitude=39.61&current=temperature_2m,weather_code,is_day,cloud_cover&daily=sunrise,sunset&forecast_days=1&timezone=Asia%2FRiyadh").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+rise=hm(j.daily.sunrise[0]);set=hm(j.daily.sunset[0]);var c=j.current.weather_code;W={c:c,v:j.current.cloud_cover==null?(c<2?15:c===2?45:85):j.current.cloud_cover};ready=true;sky();B.classList.toggle("c",c>=2);
 wx("، "+Math.round(j.current.temperature_2m)+"° "+wtxt(c,j.current.is_day))})["catch"](function(){})}catch(e){}
 function norm(s){return s.trim().replace(/^د[. ] */,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ +/g," ")}
 var N=$("name"),O=$("other");
