@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إحصائيات الأطباء اليومية</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a3cfed">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="فريق الهجرة">
+<script>
+// إعدادات الموقع
+// test: true = الإرسال يروح لورقة "تجربة" وليس للردود الحقيقية
+window.SITE={test:true,api:"https://script.google.com/macros/s/AKfycbzJOlywJuZPnU7qFY0Zd8RZzEwUrbJbL2jII2QoYeJy-ahtKyEbbjhc0lD31o1K4Dv5/exec"};
+// نفس ترتيب الأعمدة في سكربت قوقل
+window.FIELDS=["RSV Vaccine","Pneumococcal Vaccine","Shingles Vaccine","A1c","Mammogram","FIT","ACR","Retina","Obesity","Physical Therapy","DM Clinic","DEXA","Lipids"];
+(function(){
+function call(fn,args){return fetch(SITE.api,{method:"POST",body:JSON.stringify({fn:fn,args:args,test:SITE.test})}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()}).then(function(j){if("e" in j)throw new Error(j.e);return j.v})}
+function runner(ok,bad){var o={withSuccessHandler:function(f){return runner(f,bad)},withFailureHandler:function(f){return runner(ok,f)}};
+["siteInit","saveStats","adminReady","adminSetCodes","adminStats"].forEach(function(n){o[n]=function(){call(n,[].slice.call(arguments)).then(ok||function(){},bad||function(){})}});return o}
+window.google={script:{run:runner()}};
+if(SITE.test)document.addEventListener("DOMContentLoaded",function(){var t=document.createElement("div");t.id="trial";t.textContent="نسخة تجريبية";t.style.cssText="position:absolute;top:12px;left:12px;z-index:5;background:#fff;color:#10304a;border-radius:12px;padding:3px 10px;font-size:13px;font-weight:bold";document.body.appendChild(t)});
+})();
+</script><meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box}
+:root{--sky:#a3cfed;--sky2:#d8eaf4;--btn:#17456a;--ink:#10304a;--on:#10304a;--line:#a3cfed;--soft:#dfeef9;--r:26px}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 Tajawal,Tahoma,Arial,sans-serif;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+p{margin:0}
+#bg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2))}
+#bg svg{position:absolute;top:0;left:0;width:100%;height:100%}
+.stars{opacity:var(--st,0)}
+body.n .tw{animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.25}}
+main{max-width:560px;margin:0 auto;min-height:100vh;color:var(--on)}
+.sky{overflow-x:clip;text-align:center;padding:48px 16px 10px}
+.sky>*,.hd>*{position:relative}
+.sun{width:44px;height:44px;margin:0 auto 34px;transform:translate(calc(var(--sx,0)*min(33vw,300px)),var(--sy,0px))}
+.sun::before{content:"";position:absolute;top:-210px;left:-210px;right:-210px;bottom:-210px;border-radius:50%;background:radial-gradient(closest-side,#fffdf2 0,#fff8dfcc 9%,#fff1c680 24%,#ffedb93d 46%,#ffedb900);pointer-events:none}
+body.n .sun::before{background:radial-gradient(closest-side,#e6ecff8c 0,#cfdaff59 12%,#b9c8ff33 32%,#b9c8ff14 58%,#b9c8ff00)}
+body.c:not(.n) .sun::before{opacity:.45}
+#clk{font-size:26px;font-weight:bold;line-height:1.35}
+#greet{font-size:32px;font-weight:bold;line-height:1.3}
+.wx{min-height:25px}
+.pad{padding:16px 16px 0}
+label.n{display:block;font-weight:bold;margin-bottom:8px}
+#name,#other{width:100%;height:52px;font-size:17px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink)}
+#other{margin-top:8px}
+.er{font-weight:bold;font-size:14px}
+.er:not(:empty){display:inline-block;background:#fff;color:#a32d2d;border-radius:10px;padding:4px 12px;margin-top:8px}
+.big,.line{display:block;width:100%;min-height:54px;border-radius:var(--r);font-size:18px;font-weight:bold;background:var(--btn);color:#fff;border:1px solid #ffffff66}
+#wf .big{margin-top:24px}
+.big:disabled{opacity:.65}
+.line{background:#fff;color:var(--ink);border-color:var(--btn);font-size:16px;font-weight:normal;margin-top:10px}
+main #aopen{width:calc(100% - 32px);margin:10px 16px 0;min-height:54px;font-weight:normal;border-color:var(--btn);color:var(--ink);border-radius:var(--r)}
+.hd{position:relative;text-align:center;padding:18px 16px 0}
+.hd::before{content:"";position:absolute;top:-90px;left:50%;width:260px;height:260px;margin-left:-130px;background:radial-gradient(closest-side,#fff6dc 0,#fff3d080 45%,#fff3d000);opacity:.5;pointer-events:none}
+body.n .hd::before{opacity:.1}
+h1,#dh{font-size:26px;line-height:1.3;margin:0;color:var(--on)}
+header h1{padding:0 88px}
+h1:focus,h2:focus{outline:0}
+.g{font-size:19px;font-weight:bold;line-height:1.4}
+.hd #back{position:absolute;z-index:1;top:12px;right:16px;min-height:44px;padding:0 14px;border:1px solid var(--btn);border-radius:var(--r);background:#fff;color:var(--ink);font-weight:bold}
+h2{font-size:18px;margin:22px 0 8px;color:var(--on)}
+#f{padding:0 16px 120px}
+#rows h2:first-child{margin-top:12px}
+.card{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:8px 14px;margin-bottom:8px;transition:background .25s,border-color .25s}
+.card.on{background:var(--soft);border-color:var(--btn)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row label{direction:ltr;font-weight:bold}
+.stp{display:flex;align-items:center;flex:none}
+.stp button{width:46px;height:46px;font-size:22px;line-height:1;padding:0;border:0;border-radius:50%;background:var(--soft);color:var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.card.on .stp button{background:#fff}
+.stp button.p,.card.on .stp button.p{background:var(--btn);color:#fff}
+.stp input{width:52px;height:46px;text-align:center;font-size:20px;font-weight:bold;border:0;padding:0;background:transparent;color:var(--ink)}
+@media(max-width:420px){.stp input{width:42px}.card{padding:8px 12px}}
+.ind{direction:ltr;display:block;width:100%;min-height:40px;text-align:left;font-size:14px;background:none;border:0;padding:0;color:var(--btn);text-decoration:underline}
+.ib{direction:ltr;text-align:left;background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:15px;line-height:1.6}
+.card.on .ib{background:#fff}
+.ib ul{margin:4px 0 0;padding-left:20px}
+.ib p{margin-top:6px;font-size:13px}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:4;background:#fff;color:var(--ink);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+#bar>div{max-width:528px;margin:0 auto;display:flex;align-items:center;gap:12px}
+#bar .t{flex:1;line-height:1.35}
+#tot{font-weight:bold;font-size:19px}
+#left{font-size:13px}
+#bar .big{width:auto;min-width:150px;min-height:50px;padding:0 16px}
+#bar .er{display:block;max-width:528px;margin:0 auto;padding:0 0 6px}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cap>div{flex:1}
+.cap strong{font-size:32px;line-height:1.2}
+.cap svg{flex:none}
+#done .card{padding:14px 18px}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.cells div{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center;font-size:13px}
+.cells b{display:block;font-size:19px}
+#thx{text-align:center;padding:8px 0}
+footer{direction:ltr;text-align:center;font-size:13px;padding:24px 16px 28px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ef9f27;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+body[data-s="a"]{--on:#10304a;background:#edf5fb}
+body[data-s="a"] #bg,body[data-s="a"] .hx,body[data-s="a"] #back,body[data-s="a"] .hd::before{display:none}
+body[data-s="2"] footer{display:none}
+body[data-s="1"] header,body[data-s="1"] #f,body[data-s="1"] #done,body[data-s="2"] #wel,body[data-s="2"] #aopen,body[data-s="2"] #done,body[data-s="3"] #wel,body[data-s="3"] #aopen,body[data-s="3"] header,body[data-s="3"] #f,body[data-s="a"] #wel,body[data-s="a"] #f,body[data-s="a"] #done{display:none!important}
+
+#topen{width:calc(100% - 32px);margin:10px 16px 0}
+#tools{display:none;padding:0 16px 32px}
+body[data-s="t"] #tools{display:block}
+body[data-s="t"] #wel,body[data-s="t"] #aopen,body[data-s="t"] header,body[data-s="t"] #f,body[data-s="t"] #done{display:none!important}
+.th{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.th h2{margin:0;font-size:24px}
+.th button{min-height:44px;padding:0 14px;border:1px solid var(--btn);border-radius:var(--r);background:#fff;color:var(--ink);font-weight:bold}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button{min-height:44px;padding:0 16px;border:1px solid var(--btn);border-radius:22px;background:#fff;color:var(--ink)}
+.tabs button[aria-pressed="true"]{background:var(--btn);color:#fff;font-weight:bold}
+#tools .card{padding:16px}
+.tf{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.tf label{flex:1;font-weight:bold}
+.tf input,.tf select{height:46px;border:1px solid #8a99b3;border-radius:14px;background:#fff;color:#10304a;padding:0 10px;min-width:0}
+.tf input{width:92px;text-align:center;direction:ltr;font-size:18px}
+.tf select,.tf .u{width:112px;direction:ltr;text-align:left;font-size:15px;flex:none}
+.tr{background:#dfeef9;color:#10304a;border-radius:16px;padding:14px;margin-top:12px}
+.tr strong{display:block;direction:ltr;text-align:center;font-size:28px;line-height:1.3}
+.tr p{margin-top:6px}
+.tr .w{font-weight:bold;color:#8a2323}
+.src{font-size:13px;margin-top:12px}
+#mopen{width:calc(100% - 32px);margin:10px 16px 0;direction:ltr}
+#med{display:none;padding:0 16px 32px}
+body[data-s="m"] #med{display:block}
+body[data-s="m"] #wel,body[data-s="m"] #aopen,body[data-s="m"] header,body[data-s="m"] #f,body[data-s="m"] #done{display:none!important}
+#med .th{direction:ltr}
+body[data-s="t"] #trial,body[data-s="m"] #trial{display:none}
+</style></head><body data-s="1"><div id="bg" aria-hidden="true"></div><main>
+<div id="wel"><div class="sky"><div class="sun" aria-hidden="true"></div><p id="greet"></p><p id="clk"></p><p class="wx"></p><p id="dt"></p></div>
+<form id="wf" class="pad" novalidate><label class="n" for="name">اسمك</label><select id="name" aria-describedby="nerr"></select><input id="other" type="text" maxlength="60" autocomplete="off" placeholder="اكتب اسمك" aria-label="اكتب اسمك" hidden><p id="nerr" class="er" role="alert"></p><button class="big" type="submit">دخول</button></form><button id="topen" class="line" type="button">حاسبات طبية</button><button id="mopen" class="line" type="button">Medications Doses</button></div>
+<header class="hd"><button id="back" type="button"><span aria-hidden="true">→</span> رجوع</button><h1 id="who" tabindex="-1"></h1><p class="g"></p><p class="wx hx"></p><p class="now hx"></p></header><style>
+.ab{font:inherit;font-weight:bold;min-height:44px;padding:0 16px;border:1px solid #12284c;border-radius:4px;background:#fff;color:#12284c;cursor:pointer}
+.ab.on,.ab.go{background:#12284c;color:#fff}
+.ab:disabled{opacity:.6}
+#aopen{display:block;width:calc(100% - 32px);margin:16px 16px 0}
+#adm{padding:20px 16px 32px}
+#adm input{height:48px;font:inherit;padding:0 12px;border:1px solid #8a99b3;border-radius:4px;background:#fff;color:#12284c;min-width:0}
+#acode,#aset input{width:100%;margin-bottom:12px}
+.af{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+#adm .af input{flex:1 1 130px}
+#amsg{min-height:24px;margin:12px 0;font-weight:bold;text-align:center;color:#a61b1b}
+#adoc{width:100%;height:48px;font:inherit;padding:0 12px;margin-bottom:12px;border:1px solid #8a99b3;border-radius:4px;background:#fff;color:#12284c}
+#agrid{width:100%;min-width:900px;border-collapse:collapse;font-size:14px;text-align:center}
+#agrid th,#agrid td{border:1px solid #c9d3e2;padding:10px 4px}
+#agrid td:nth-child(2),#agrid td:last-child{font-weight:bold}
+#agrid .h{background:#12284c;color:#fff;font-size:12px}
+#agrid .s{background:#dfe9f5;font-weight:bold}
+#awrap{overflow-x:auto;border:1px solid #c9d3e2;background:#fff;margin-bottom:12px}
+#awrap img{display:block;width:100%;min-width:900px}
+.ar{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #e1e6ee}
+.ar span{direction:ltr;font-weight:bold}
+.ar b{font-size:20px}
+.ar.t{background:#12284c;color:#fff;padding:14px 12px;margin-bottom:8px;border-radius:4px}
+.ar.t span{direction:rtl}
+main.wide{max-width:960px}
+#amiss{padding:14px 16px;margin-bottom:16px}#amt{margin:4px 0 10px}#aml .ab[aria-pressed="false"]{opacity:.55;text-decoration:line-through}
+</style>
+<button id="aopen" class="ab" type="button">دخول مسؤول</button>
+<section id="adm" hidden>
+<form id="alog"><label class="n" for="acode">الرمز السري</label><input id="acode" type="password" autocomplete="off"><div class="af"><button class="ab go" type="submit">دخول</button><button class="ab" id="aback" type="button">رجوع</button></div></form>
+<form id="aset" hidden><label class="n" for="ac1">رمزك السري (6 خانات أو أكثر)</label><input id="ac1" type="password" autocomplete="off"><label class="n" for="ac2">رمز المسؤول الثاني (اختياري)</label><input id="ac2" type="password" autocomplete="off"><div class="af"><button class="ab go" type="submit">حفظ الرموز</button><button class="ab" id="acancel" type="button">رجوع</button></div></form>
+<div id="apanel" hidden>
+<div class="card" id="amiss"><div class="cap"><div><b>ما أرسلوا اليوم</b></div><strong id="amn"></strong></div><p id="amt" role="status"></p><div class="af" id="aml"></div><div class="af"><button class="ab go" id="amc" type="button">نسخ رسالة التذكير</button><button class="ab" id="amr" type="button">تحديث</button></div></div>
+<div class="af" id="apre"></div>
+<div class="af"><label for="afrom">من</label><input id="afrom" type="date"><label for="ato">إلى</label><input id="ato" type="date"><button class="ab go" id="ashow" type="button">عرض</button></div>
+</div>
+<p id="amsg" role="alert"></p>
+<div id="aout" hidden>
+<div id="atab"><h2>جدول الأطباء</h2><div id="awrap"><img id="aimg" alt="جدول إحصائيات الأطباء"><table id="agrid" hidden></table></div><button class="ab go" id="adl" type="button">تنزيل الجدول كصورة</button></div>
+<h2>ملخص الإحصائيات</h2><label class="n" for="adoc">اختر الطبيب</label><select id="adoc"></select><div id="asum"></div>
+</div>
+<div class="af" style="margin-top:24px"><button class="ab" id="aexit" type="button" hidden>خروج</button><button class="ab" id="achange" type="button" hidden>تغيير الرموز</button></div>
+</section>
+<script>
+(function(){
+var F=window.FIELDS, q=function(i){return document.getElementById(i)}, code="", turn=0, canvas=null, file="";
+var main=document.querySelector("main"), intro=document.querySelector("header p"), introText=intro.textContent;
+function iso(d){return d.toISOString().slice(0,10)}
+function today(){return new Date(new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Riyadh"})+"T00:00:00Z")}
+function add(d,n){return new Date(d.getTime()+n*864e5)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+var P=[
+["اليوم",function(t){return[t,t]}],
+["هذا الأسبوع",function(t){return[add(t,-t.getUTCDay()),t]}],
+["الأسبوع الماضي",function(t){var s=add(t,-t.getUTCDay()-7);return[s,add(s,6)]}],
+["هذا الشهر",function(t){return[new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),1)),t]}]
+];
+function mark(k){[].forEach.call(q("apre").children,function(b,i){b.classList.toggle("on",i===k)})}
+function preset(k){var r=P[k][1](today());q("afrom").value=iso(r[0]);q("ato").value=iso(r[1]);mark(k)}
+P.forEach(function(p,k){var b=el("button","ab",p[0]);b.type="button";b.onclick=function(){preset(k);load()};q("apre").appendChild(b)});
+q("afrom").onchange=q("ato").onchange=function(){mark(-1)};
+q("ashow").onclick=function(){load()};
+function show(on){q("f").hidden=on;q("done").hidden=true;q("aopen").hidden=on;q("adm").hidden=!on;intro.textContent=on?"لوحة المسؤول":introText;scrollTo(0,0)}
+function reset(){turn++;mt++;q("aml").textContent=q("amn").textContent=q("amt").textContent="";code="";canvas=null;q("acode").value="";q("amsg").textContent="";q("alog").hidden=false;q("apanel").hidden=true;q("aout").hidden=true;q("aexit").hidden=true;q("achange").hidden=true;q("aset").hidden=true;q("ac1").value=q("ac2").value="";q("aimg").removeAttribute("src");q("asum").textContent="";q("adoc").textContent="";q("agrid").textContent="";main.classList.remove("wide")}
+function setup(){q("alog").hidden=q("apanel").hidden=q("aout").hidden=q("aexit").hidden=q("achange").hidden=true;q("aset").hidden=false;q("amsg").textContent="";q("ac1").focus()}
+q("aopen").onclick=function(){reset();show(true);q("acode").focus();var my=turn;google.script.run.withSuccessHandler(function(ok){if(my===turn&&!ok)setup()}).adminReady()};
+q("achange").onclick=function(){turn++;setup()};
+q("acancel").onclick=function(){reset();show(false)};
+q("aset").onsubmit=function(e){e.preventDefault();var my=++turn,c=q("ac1").value.trim();q("amsg").textContent="جارٍ الحفظ...";
+google.script.run.withSuccessHandler(function(r){if(my!==turn)return;if(r.error){q("amsg").textContent=r.error;return}
+q("ac1").value=q("ac2").value="";q("aset").hidden=true;code=c;preset(1);load()})
+.withFailureHandler(function(){if(my===turn)q("amsg").textContent="ما تم الحفظ. حاول مرة ثانية"}).adminSetCodes(code,c,q("ac2").value)};
+q("aback").onclick=q("aexit").onclick=function(){reset();show(false)};
+q("alog").onsubmit=function(e){e.preventDefault();code=q("acode").value.trim();if(!code){q("amsg").textContent="اكتب الرمز السري";return}preset(1);load()};
+function load(){
+var my=++turn, a=q("afrom").value, b=q("ato").value;
+q("aout").hidden=true;q("amsg").textContent="جارٍ التحميل...";
+google.script.run.withSuccessHandler(function(r){
+if(my!==turn)return;
+if(r.error){q("amsg").textContent=r.error;return}
+q("acode").value="";q("alog").hidden=true;q("apanel").hidden=false;q("aexit").hidden=false;q("achange").hidden=!r.main;miss();
+if(!r.count){q("amsg").textContent="لا توجد إحصائيات في هذه الفترة";return}
+q("amsg").textContent="";q("aout").hidden=false;
+main.classList.add("wide");q("aimg").hidden=q("adl").hidden=!r.main;q("agrid").hidden=r.main;
+if(!r.main)grid(r);else{canvas=draw(r,a,b);file="stats_"+a+"_"+b+".png";q("aimg").src=canvas.toDataURL("image/png")}
+pick(r);
+}).withFailureHandler(function(){if(my===turn)q("amsg").textContent="تعذر التحميل. تأكد من الاتصال وحاول مرة ثانية"}).adminStats(code,a,b);
+}
+function sum(v){return v.reduce(function(x,y){return x+y},0)}
+function line(l,n,c){var d=el("div","ar"+(c||""));d.appendChild(el("span","",l));d.appendChild(el("b","",n));return d}
+var data=null,mt=0;
+function dr(n){return /^د[. ]/.test(n)?n:"د. "+n}
+function mk(ok){return google.script.run.withSuccessHandler(ok).withFailureHandler(function(){mt++;q("amt").textContent="تعذر التحميل. اضغط تحديث"})}
+function miss(){var my=++mt,d=iso(today()),names=null,sent=null;q("aml").textContent=q("amn").textContent="";q("amc").hidden=true;q("amt").textContent="جارٍ التحميل...";
+function done(){if(my!==mt||!names||!sent)return;var m=names.filter(function(n){return sent.indexOf(n)<0});q("amn").textContent=m.length+" من "+names.length;
+if(!names.length){q("amn").textContent="";q("amt").textContent="قائمة الأطباء فاضية في الشيت";return}
+if(!m.length){q("amt").textContent="كل الأطباء أرسلوا اليوم";return}
+q("amt").textContent="اضغط على اسم من هو مجاز أو غير مناوب لاستبعاده من الرسالة";q("amc").hidden=false;q("amc").textContent="نسخ رسالة التذكير";
+m.forEach(function(n){var b=el("button","ab",dr(n));b.type="button";b.setAttribute("aria-pressed","true");b.onclick=function(){b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));q("amc").textContent="نسخ رسالة التذكير"};q("aml").appendChild(b)})}
+mk(function(r){names=r.names||[];done()}).siteInit();
+mk(function(r){if(my!==mt)return;if(r.error){mt++;q("amt").textContent=r.error;return}sent=r.doctors.map(function(x){return x.name});done()}).adminStats(code,d,d)}
+q("amr").onclick=function(){miss()};
+q("amc").onclick=function(){var l=[].filter.call(q("aml").children,function(b){return b.getAttribute("aria-pressed")==="true"}).map(function(b){return "- "+b.textContent}),B=q("amc");
+if(!l.length){B.textContent="اختر اسمًا واحدًا على الأقل";return}
+var day=new Date().toLocaleDateString("ar-EG-u-ca-gregory-nu-latn",{timeZone:"Asia/Riyadh",weekday:"long",day:"numeric",month:"long"});
+var t=["السلام عليكم ورحمة الله","تذكير بتسجيل إحصائية اليوم ("+day+"):"].concat(l,/github[.]io$/.test(location.hostname)?["الرابط: "+location.origin]:[],["يعطيكم العافية"]).join(String.fromCharCode(10));
+function ok(){B.textContent="تم النسخ"}
+function old(){var x=el("textarea");x.value=t;x.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(x);x.select();var y=false;try{y=document.execCommand("copy")}catch(e){}x.remove();if(y)ok();else B.textContent="ما تم النسخ. حاول مرة ثانية"}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,old);else old()};
+function grid(r){
+var t=q("agrid");t.textContent="";
+function row(c,k,h){var e=el("tr",k);c.forEach(function(x){e.appendChild(el(h?"th":"td","",x))});t.appendChild(e)}
+row(["#","اسم الطبيب"].concat(F,["Total"]),"h",true);
+r.doctors.forEach(function(d,i){row([i+1,d.name].concat(d.v,[sum(d.v)]),"")});
+row(["","الإجمالي"].concat(r.totals,[sum(r.totals)]),"s");
+}
+function pick(r){var s=q("adoc"),old=s.value;data=r;s.textContent="";s.add(new Option("كل الأطباء",""));r.doctors.forEach(function(d){s.add(new Option(d.name,d.name))});s.value=old;if(s.selectedIndex<0)s.value="";summary()}
+q("adoc").onchange=function(){summary()};
+function summary(){
+var n=q("adoc").value,d=data.doctors.filter(function(x){return x.name===n})[0],v=d?d.v:data.totals;
+var s=q("asum");s.textContent="";s.appendChild(line(d?"إجمالي "+n:"الإجمالي",sum(v)," t"));
+F.slice(0,v.length).forEach(function(f,i){if(i===0)s.appendChild(el("h2","","التطعيمات"));if(i===3)s.appendChild(el("h2","","المؤشرات"));s.appendChild(line(f,v[i]))});
+}
+function draw(r,a,b){
+var M=24,N=46,D=230,C=100,H=44,T=92,HH=58,W=M*2+N+D+C*(F.length+1),R=r.doctors.length,Y=T+HH+H*(R+1)+M;
+var c=document.createElement("canvas"),k=2;c.width=W*k;c.height=Y*k;var g=c.getContext("2d");g.scale(k,k);
+g.fillStyle="#fff";g.fillRect(0,0,W,Y);g.textBaseline="middle";g.textAlign="center";
+function txt(t,x,y,s,col,bold,rtl,max){g.direction=rtl?"rtl":"ltr";g.fillStyle=col;g.font=(bold?"bold ":"")+s+"px Tahoma,Arial,sans-serif";g.fillText(t,x,y,max)}
+txt("إحصائيات الأطباء",W/2,34,26,"#12284c",true,true);
+txt(a===b?a:a+"  -  "+b,W/2,68,17,"#4a5a78",false,false);
+function row(y,h,bg,cells,col,bold,size){
+g.fillStyle=bg;g.fillRect(M,y,W-M*2,h);var x=W-M;
+cells.forEach(function(t,i){var w=i===0?N:i===1?D:C;x-=w;g.strokeStyle="#c9d3e2";g.strokeRect(x,y,w,h);
+var L=y===T&&i>1?String(t).split(" "):[String(t)];
+L.forEach(function(s,j){txt(s,x+w/2,y+h/2+(j-(L.length-1)/2)*18,size,s==="0"&&!bold?"#94a0b5":col,bold||i===1||i===cells.length-1,i===1,w-10)})})}
+row(T,HH,"#12284c",["#","اسم الطبيب"].concat(F,["Total"]),"#fff",true,14);
+r.doctors.forEach(function(d,i){row(T+HH+H*i,H,i%2?"#f1f5fa":"#fff",[i+1,d.name].concat(d.v,[sum(d.v)]),"#12284c",false,17)});
+row(T+HH+H*R,H,"#dfe9f5",["","الإجمالي"].concat(r.totals,[sum(r.totals)]),"#12284c",true,17);
+return c}
+q("adl").onclick=function(){if(!canvas)return;canvas.toBlob(function(b){var u=URL.createObjectURL(b),l=el("a");l.href=u;l.download=file;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},10000)})};
+})();
+</script>
+
+<form id="f" novalidate><div id="rows"></div><div id="bar"><p id="msg" class="er" role="alert"></p><div><div class="t"><p id="tot" aria-live="polite"></p><p id="left"></p></div><button id="send" class="big" type="submit">إرسال</button></div></div></form>
+<div id="done"><div class="hd"><h2 id="dh" tabindex="-1"></h2><p class="g" id="dm"></p><p class="now"></p></div><div class="pad">
+<div class="card cap"><div><b>سجّلت اليوم</b></div><strong id="cnt"></strong></div>
+<div class="card" id="week"><div class="cap"><div><b>إنجاز المركز هذا الأسبوع</b></div><strong id="wall"></strong></div><div class="cells" id="cells"></div></div>
+<div class="card cap" id="best"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path fill="#e9a92f" d="M12 2l3 6.6 7.1.8-5.3 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.9 9.4 9 8.6z"/></svg><div><b>أكثر إحصائيات هذا الأسبوع</b><p id="bn"></p></div><strong id="bt"></strong></div>
+<p id="thx"></p><button id="edit" class="line" type="button">تعديل</button><button id="again" class="line" type="button">إرسال إحصائية أخرى</button></div></div>
+<section id="tools"><div class="th"><h2 id="th" tabindex="-1">حاسبات طبية</h2><button id="tback" type="button">رجوع</button></div><div class="tabs" id="ttabs"></div><div class="card" id="tbox"></div></section>
+<section id="med" lang="en"><div class="th"><h2 id="mh" tabindex="-1">Medications Doses</h2><button id="mback" type="button">Back</button></div><div id="mbox" dir="ltr"></div></section>
+<template id="mtpl"><style>
+:host{color-scheme:light;--btn:#17456a;--ink:#10304a;--mid:#5f97bd;--line:#b9d6e8;--soft:#e3f0f8;--r:18px}
+*{box-sizing:border-box;min-width:0}
+.sub{text-align:center;margin:4px 0 18px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border:1px solid var(--btn);border-radius:var(--r);background:#fff}
+button[aria-pressed=true]{background:var(--btn);color:#fff;font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+label:first-child{margin-top:0}
+input:not([type=checkbox]),select{width:100%;height:50px;padding:0 12px;border:1px solid var(--mid);border-radius:14px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:14px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.big{font-size:25px;font-weight:700;line-height:1.35;direction:ltr;text-align:left;margin:0}
+.en{direction:ltr;text-align:left;margin:6px 0}
+.warn{background:#fff3dc;border:1px solid #d99a2b;border-radius:14px;padding:10px 12px;margin:10px 0 0}
+.stop{background:#fde8e4;border-color:#c2543d}
+.src{font-size:14px;margin:12px 0 0}
+a{color:#17456a}
+.foot{font-size:14px;text-align:center}
+[hidden]{display:none!important}
+</style>
+<p class="sub">Trial version for review. Not for patient use.</p>
+<div class="tabs" id="tabs"><button data-t="ped">Pediatrics</button><button data-t="adult">Adults / renal</button><button data-t="ins">Insulin</button></div>
+<div class="card" id="form"></div>
+<div class="card" id="out" aria-live="polite"></div>
+<p class="foot">Supports, but does not replace, clinical judgment.<br>Nothing you enter is saved or sent.</p>
+</template>
+<footer>Done by Dr. Majed Alamri</footer>
+</main><script>
+(function(){
+var NAMES=[],F=window.FIELDS,zeroOk=false,name="",id="",sent=false,G="";
+var $=function(i){return document.getElementById(i)},B=document.body,R=document.documentElement.style;
+var all=function(q,fn){[].forEach.call(document.querySelectorAll(q),fn)};
+var IND=[["Single initial dose",["Age ≥ 60 years, especially: chronic heart or lung disease, immunocompromised patients, nursing home residents"],["Protection lasts at least 2 years. Confirm current local policy before repeat vaccination."]],
+["Check age, risk and previous doses",["Age ≥ 65 years","Adults with risk conditions: chronic heart or lung disease, diabetes, chronic liver or kidney disease, HIV, asplenia, sickle cell disease"],["Age ≥ 65: PCV13, then PPSV23 after 1 year (Saudi preventive guideline 2023).","At-risk groups: PCV20 may be used if available (MOH). Confirm local protocol and prior doses."]],
+["Shingrix: 2 doses, 2–6 months apart",["Adults ≥ 50 years","Adults ≥ 18 years with immunocompromise due to disease or medication","Recommended regardless of previous shingles episode"],[]]];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function step(s){B.setAttribute("data-s",s);scrollTo(0,0)}
+function newId(){id=Date.now().toString(36)+Math.random().toString(36).slice(2,12);sent=false}
+var seed=7;function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+var S='<svg class="stars">';for(var z=0;z<150;z++){var m0=rnd(),x0=(rnd()*100).toFixed(1),y0=(Math.pow(rnd(),1.3)*100).toFixed(1);
+S+='<circle cx="'+x0+'%" cy="'+y0+'%" r="'+(.4+m0*m0*m0*1.5).toFixed(2)+'" fill="'+(z%9?"#fff":"#ffe9c9")+'" opacity="'+(.3+m0*.7).toFixed(2)+'"'+(z%6?"":' class="tw" style="animation-delay:-'+(rnd()*8).toFixed(1)+'s"')+"/>"}
+S+="</svg>";var stars=false;
+$("bg").innerHTML='<svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="wp"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g style="opacity:calc(1 - .88*var(--st,0))">'+[[430,95,420,16,.4],[760,140,380,24,.34],[560,215,460,20,.28],[330,265,340,30,.26],[840,300,420,26,.3],[560,350,520,36,.24]].map(function(w){return '<ellipse cx="'+w[0]+'" cy="'+w[1]+'" rx="'+w[2]+'" ry="'+w[3]+'" fill="url(#wp)" opacity="'+w[4]+'" transform="rotate(-7 '+w[0]+' '+w[1]+')"/>'}).join("")+"</g></svg>";
+var SKY=[[5,"#8f95c8","#f0c4b4"],[6.5,"#b0cce8","#fbdcb8"],[9,"#a3cfed","#d8eaf4"],[12,"#8fc4ec","#c3e1f6"],[15,"#9ccaeb","#dbe9ee"],[16.3,"#a9cde6","#fbe2b9"],[17.6,"#b6b5dc","#f9c09c"],[18.4,"#5a62a0","#c98f9c"],[19.3,"#26346a","#6d6ba6"],[20.5,"#16234d","#3d4a86"],[27.5,"#16234d","#3d4a86"],[29,"#8f95c8","#f0c4b4"]];
+function mix(a,b,t){return "#"+[1,3,5].map(function(i){var v=Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16);return v.length<2?"0"+v:v}).join("")}
+function lum(c){return [.2126,.7152,.0722].reduce(function(s,k,i){var v=parseInt(c.substr(1+i*2,2),16)/255;return s+k*(v<=.04?v/12.92:Math.pow((v+.055)/1.055,2.4))},0)}
+var rise=390,set=1070;
+function mins(){var p=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit"}).split(":");return p[0]%24*60+ +p[1]}
+function sky(){var m=mins(),h=m<rise?5.5-(rise-m)/60:m<set?5.5+(m-rise)/(set-rise)*12.7:18.2+(m-set)/60,night=m<rise||m>=set,q=night?0:Math.cos(Math.PI*(h-5.5)/12.7);
+if(h<5)h+=24;var i=0;while(i<SKY.length-2&&h>=SKY[i+1][0])i++;var a=SKY[i],b=SKY[i+1],t=Math.min(1,(h-a[0])/(b[0]-a[0])),top=mix(a[1],b[1],t),low=mix(a[2],b[2],t),L=lum(top),avg=lum(mix(top,low,.35)),dark=L<.25;
+var o={"--sky":top,"--sky2":low,"--sx":q.toFixed(3),"--sy":(q*q*48).toFixed(1)+"px","--line":dark?mix(top,"#ffffff",.6):top,"--soft":dark?"#dbe3f3":mix(top,"#ffffff",.65),"--st":Math.max(0,Math.min(1,(.2-L)/.15)).toFixed(2),"--on":1.05/(avg+.05)>(avg+.05)/(lum("#10304a")+.05)?"#ffffff":"#10304a"};
+for(var k in o)R.setProperty(k,o[k]);B.classList.toggle("n",night);
+if(!stars&&L<.2){stars=true;$("bg").insertAdjacentHTML("afterbegin",S)}
+G=m>=rise-75&&m<720?"صباح الخير":"مساء الخير";$("greet").textContent=G;if(B.getAttribute("data-s")==="2")document.querySelector("header .g").textContent=G+"، يومك سعيد"}
+function tick(){var d=new Date(),o={timeZone:"Asia/Riyadh",weekday:"long",day:"numeric",month:"long"},a=d.toLocaleDateString("ar-EG-u-ca-gregory-nu-latn",o),b=d.toLocaleTimeString("ar-EG-u-nu-latn",{timeZone:"Asia/Riyadh",hour:"numeric",minute:"2-digit",hour12:true});
+$("clk").textContent=b;$("dt").textContent=a;all(".now",function(p){p.textContent=a+" · ";p.appendChild(el("b","",b))})}
+sky();tick();setInterval(tick,5000);setInterval(sky,60000);
+function hm(s){return +s.slice(11,13)*60+ +s.slice(14,16)}
+function wtxt(c,d){return c<2?(d?"مشمس":"صافي"):c===2?"غائم جزئيًا":c===3?"غائم":c<50?"ضباب":c>=95?"عواصف رعدية":"ممطر"}
+function wx(t){all(".wx",function(p){p.textContent="المدينة المنورة"+t})}
+wx("");
+try{fetch("https://api.open-meteo.com/v1/forecast?latitude=24.47&longitude=39.61&current=temperature_2m,weather_code,is_day&daily=sunrise,sunset&forecast_days=1&timezone=Asia%2FRiyadh").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+rise=hm(j.daily.sunrise[0]);set=hm(j.daily.sunset[0]);sky();var c=j.current.weather_code;B.classList.toggle("c",c>=2);
+wx("، "+Math.round(j.current.temperature_2m)+"° "+wtxt(c,j.current.is_day))})["catch"](function(){})}catch(e){}
+function norm(s){return s.trim().replace(/^د[. ] */,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ +/g," ")}
+var N=$("name"),O=$("other");
+
+function pickd(){O.hidden=N.value!=="+"}
+N.onchange=function(){pickd();$("nerr").textContent="";if(!O.hidden)O.focus()};
+O.oninput=function(){$("nerr").textContent=""};
+function find(v){v=norm(v);if(!v)return "";var a=NAMES.filter(function(x){return norm(x)===v});if(a.length)return a[0];
+a=NAMES.filter(function(x){var w=norm(x).split(" ");return v.split(" ").every(function(y){return w.indexOf(y)>=0})});return a.length===1?a[0]:""}
+function fill(wait){
+var keep=N.value;N.textContent="";
+var ph=new Option(wait?"جارٍ تحميل الأسماء...":"اختر اسمك","");ph.disabled=true;N.add(ph);
+NAMES.forEach(function(x){N.add(new Option(x,x))});if(!wait)N.add(new Option("اسمي غير موجود","+"));
+N.value=keep||"";
+if(!N.value){try{N.value=find(localStorage.getItem("doctor")||"")}catch(e){}}
+if(N.selectedIndex<0)N.value="";
+if(!wait&&!NAMES.length)N.value="+";
+N.hidden=!wait&&!NAMES.length;pickd()}
+try{NAMES=JSON.parse(localStorage.getItem("names")||"[]")}catch(e){}
+if(!Array.isArray(NAMES))NAMES=[];
+fill(!NAMES.length);
+google.script.run.withSuccessHandler(function(r){var a=JSON.stringify(r.names||[]);if(r.names&&r.names.length&&a===JSON.stringify(NAMES))return;
+NAMES=r.names||[];try{localStorage.setItem("names",a)}catch(e){}fill()}).withFailureHandler(function(){if(!NAMES.length)fill()}).siteInit();
+$("wf").onsubmit=function(e){e.preventDefault();var v=N.value;
+if(!v){$("nerr").textContent="اختر اسمك أولًا";N.focus();return}
+if(v==="+"){v=O.value.trim().replace(/ +/g," ");if(!v){$("nerr").textContent="اكتب اسمك أولًا";O.focus();return}v=find(v)||v}
+if(v!==name||!id){if(name&&v!==name)zero();newId()}
+name=v;try{localStorage.setItem("doctor",v)}catch(x){}enter()};
+function dr(n){return /^د[. ]/.test(n)?n:"د. "+n}
+function enter(){$("who").textContent=dr(name);document.querySelector("header .g").textContent=G+"، يومك سعيد";$("send").textContent=sent?"حفظ التعديل":"إرسال";step("2");$("who").focus({preventScroll:true})}
+$("back").onclick=function(){step("1")};
+var inputs=[],cards=[];
+function val(i){var v=parseInt(i.value,10);return isNaN(v)||v<0?0:Math.min(v,999)}
+function sum(){return inputs.reduce(function(a,i){return a+val(i)},0)}
+function tot(){var c=0;inputs.forEach(function(i,k){var on=val(i)>0;c+=on?1:0;cards[k].classList.toggle("on",on)});$("tot").textContent="المجموع: "+sum();$("left").textContent="عبّيت "+c+" من "+F.length;zeroOk=false;$("msg").textContent=""}
+function zero(){inputs.forEach(function(i){i.value="0"});tot()}
+function btn(t,l,c,fn){var b=el("button",c,t),h=0,held=false;b.type="button";b.setAttribute("aria-label",l);
+function stop(){clearTimeout(h)}
+b.onpointerdown=function(e){held=false;if(e.button)return;stop();var w=180;h=setTimeout(function go(){held=true;fn();tot();w=Math.max(55,w*.9);h=setTimeout(go,w)},420)};
+b.onpointerup=b.onpointercancel=b.onpointerleave=stop;b.oncontextmenu=function(e){e.preventDefault()};window.addEventListener("blur",stop);
+b.onclick=function(e){if(held&&e.detail){held=false;return}held=false;fn();tot()};return b}
+F.forEach(function(f,k){
+if(k===0)$("rows").appendChild(el("h2","","التطعيمات"));if(k===3)$("rows").appendChild(el("h2","","الفحوصات"));
+var c=el("div","card"),r=el("div","row"),l=el("label","",f),s=el("div","stp"),i=el("input");l.htmlFor=i.id="f"+k;i.inputMode="numeric";i.value="0";
+i.onfocus=function(){i.select()};i.oninput=tot;i.onblur=function(){i.value=val(i)};
+s.appendChild(btn("+","Increase "+f,"p",function(){i.value=Math.min(999,val(i)+1)}));s.appendChild(i);s.appendChild(btn("−","Decrease "+f,"",function(){i.value=Math.max(0,val(i)-1)}));
+r.appendChild(l);r.appendChild(s);c.appendChild(r);inputs.push(i);cards.push(c);
+var x=IND[k];if(x){var t=el("button","ind","Indications for vaccine"),b=el("div","ib"),u=el("ul");t.type="button";b.id="ib"+k;b.hidden=true;t.setAttribute("aria-expanded","false");t.setAttribute("aria-controls",b.id);
+b.appendChild(el("b","",x[0]));x[1].forEach(function(q){u.appendChild(el("li","",q))});b.appendChild(u);x[2].concat(["Saudi MOH / Wiqaya summary. Check local protocol and contraindications."]).forEach(function(q){b.appendChild(el("p","",q))});
+t.onclick=function(){b.hidden=!b.hidden;t.setAttribute("aria-expanded",String(!b.hidden))};c.appendChild(t);c.appendChild(b)}
+$("rows").appendChild(c)});tot();
+$("f").onsubmit=function(e){e.preventDefault();var v=inputs.map(val);
+if(!zeroOk&&!sum()){zeroOk=true;$("msg").textContent="كل الأعداد صفر. إذا كان صحيحًا اضغط إرسال مرة ثانية";return}
+$("msg").textContent="";$("send").disabled=true;$("send").textContent="جارٍ الإرسال...";
+function back(){$("send").disabled=false;$("send").textContent=sent?"حفظ التعديل":"إرسال"}
+google.script.run.withSuccessHandler(function(r){var ed=sent;r=r||{};sent=true;back();
+$("dh").textContent="شكرًا "+dr(name);$("dm").textContent=ed?"تم حفظ التعديل":"وصلت إحصائيتك";$("cnt").textContent=r.today!==undefined?r.today:sum();
+var w=r.week,t=r.top;$("week").hidden=!w;$("best").hidden=!t;
+if(w){$("wall").textContent=w[0]+w[1]+w[2]+w[3];$("cells").textContent="";["A1c","Lipids","تطعيمات","أخرى"].forEach(function(l,i){var d=el("div");d.appendChild(el("b","",w[i]));d.appendChild(document.createTextNode(l));$("cells").appendChild(d)})}
+if(t){$("bn").textContent=dr(t.name);$("bt").textContent=t.total}
+$("thx").textContent=v[4]||v[5]?"الكشف المبكر ينقذ حياة، يعطيك العافية":v[0]||v[1]||v[2]?"تطعيماتك اليوم حماية لمرضاك":sum()?"يعطيك العافية، كل فحص تسجله يفرق مع مريض":"شكرًا لالتزامك بالتسجيل";
+step("3");$("dh").focus({preventScroll:true})})
+.withFailureHandler(function(x){back();$("msg").textContent=/expired/.test(String(x&&x.message))?"انتهت مدة التعديل. تواصل مع المسؤول لتصحيح الرقم":"ما انحفظت. تأكد من الاتصال وحاول مرة ثانية"})
+.saveStats(name,v,id,sent)};
+$("edit").onclick=enter;
+$("again").onclick=function(){zero();newId();enter()};
+new MutationObserver(function(){if($("adm").hidden)step("1");else{$("who").textContent="إحصائيات الأطباء";step("a")}}).observe($("adm"),{attributes:true,attributeFilter:["hidden"]});
+})();
+</script><script>
+(function(){
+var q=function(i){return document.getElementById(i)},B=document.body;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function num(i){var s=q(i).value.trim().replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[٫,]/g,".");return s===""?null:Number(s)}
+function f1(x){return String(Math.round(x*10)/10)}
+function f2(x){return (Math.round(x*100)/100).toFixed(2)}
+function inp(id,label,unit){var r=el("div","tf"),l=el("label","",label),i=el("input");l.htmlFor=i.id=id;i.type="text";i.inputMode="decimal";i.autocomplete="off";r.appendChild(l);r.appendChild(i);
+if(Array.isArray(unit)){var s=el("select");s.id=id+"u";s.setAttribute("aria-label","وحدة "+label);unit.forEach(function(u){s.add(new Option(u,u))});r.appendChild(s)}else r.appendChild(el("span","u",unit));return r}
+function sel(id,label,o){var r=el("div","tf"),l=el("label","",label),s=el("select");l.htmlFor=s.id=id;s.style.width="212px";s.style.direction="rtl";s.style.textAlign="right";o.forEach(function(x){s.add(new Option(x[1],x[0]))});r.appendChild(l);r.appendChild(s);return r}
+function show(big,lines){var o=q("tout");o.textContent="";if(!big&&!lines){o.hidden=true;return}o.hidden=false;if(big)o.appendChild(el("strong","",big));(lines||[]).forEach(function(l){var w=l.charAt(0)==="!";o.appendChild(el("p",w?"w":"",w?l.slice(1):l))})}
+function bad(v,a,b){return isNaN(v)||v<a||v>b}
+function egfr(cr,age,fem){var k=fem?.7:.9,a=fem?-.241:-.302;return 142*Math.pow(Math.min(cr/k,1),a)*Math.pow(Math.max(cr/k,1),-1.2)*Math.pow(.9938,age)*(fem?1.012:1)}
+function fib4(age,ast,alt,plt){return age*ast/(plt*Math.sqrt(alt))}
+var T=[
+{n:"eGFR",f:function(b){b.appendChild(sel("tsex","الجنس",[["","اختر"],["m","ذكر"],["f","أنثى"]]));b.appendChild(inp("tage","العمر","سنة"));b.appendChild(inp("tcr","Creatinine",["µmol/L","mg/dL"]));b.appendChild(inp("tacr","ACR (اختياري)",["mg/g","mg/mmol"]))},
+c:function(){var s=q("tsex").value,a=num("tage"),c=num("tcr"),r=num("tacr"),mg=q("tcru").value==="mg/dL";if(!s||a===null||c===null)return show();
+if(bad(a,18,120))return show("",["!المعادلة للبالغين 18 سنة فأكثر. تأكد من العمر"]);if(mg?bad(c,.2,20):bad(c,20,1800))return show("",["!تأكد من رقم Creatinine ووحدته"]);if(r!==null&&bad(r,0,20000))return show("",["!تأكد من رقم ACR"]);
+var e=Math.round(egfr(mg?c:c/88.4,a,s==="f")),g=e>=90?0:e>=60?1:e>=45?2:e>=30?3:e>=15?4:5,G=["G1","G2","G3a","G3b","G4","G5"][g],o=[],A=0;
+if(r===null)o.push("المرحلة: "+G+". أضف ACR لتحديد درجة الخطورة");else{var m=q("tacru").value==="mg/mmol";A=r<(m?3:30)?0:r<=(m?30:300)?1:2;var k=[[0,1,2],[0,1,2],[1,2,3],[2,3,3],[3,3,3],[3,3,3]][g][A];
+o.push("التصنيف: "+G+" A"+(A+1),"خطورة KDIGO: "+["منخفضة","متوسطة","عالية","عالية جدًا"][k]);if(g<2&&!A)o.push("لا يعد CKD بدون علامة أخرى على تلف الكلى")}
+if(g>=4)o.push("!eGFR أقل من 30: فكّر في التحويل لطبيب الكلى");if(A===2)o.push("!ACR مرتفع جدًا: إذا تكرر فكّر في التحويل لطبيب الكلى");
+if(g>=2||A)o.push("تشخيص CKD يحتاج استمرار النتيجة 3 أشهر أو أكثر");show(e+" mL/min/1.73 m²",o)},
+s:"لا يناسب الحمل أو AKI. المصدر: CKD-EPI 2021 (NKF / NIDDK)، KDIGO 2024، VA/DoD CKD 2025"},
+{n:"A1c",f:function(b){b.appendChild(inp("ta1","A1c","%"))},c:function(){var a=num("ta1");if(a===null)return show();if(bad(a,4,18))return show("",["!تأكد من رقم A1c"]);var g=28.7*a-46.7;show(Math.round(g)+" mg/dL",["= "+f1(g/18)+" mmol/L","متوسط السكر التقديري (eAG)"])},s:"قد لا يدق مع فقر الدم أو اعتلالات الهيموغلوبين أو الحمل. المصدر: ADA"},
+{n:"تحويل الوحدات",f:function(b){b.appendChild(sel("tk","التحليل",[["18","Glucose"],["38.67","Cholesterol / LDL / HDL"],["88.57","Triglycerides"],["cr","Creatinine"]]));b.appendChild(inp("tv","القيمة",["mmol/L","mg/dL"]))},
+c:function(e){var k=q("tk").value,u=q("tvu"),cr=k==="cr";if(e&&e.target.id==="tk"){u.options[0].text=u.options[0].value=cr?"µmol/L":"mmol/L"}var v=num("tv");if(v===null)return show();if(bad(v,.01,20000))return show("",["!تأكد من الرقم"]);
+var mg=u.selectedIndex===1;if(cr)show(mg?Math.round(v*88.4)+" µmol/L":f2(v/88.4)+" mg/dL");else show(mg?f2(v/k)+" mmol/L":f1(v*k)+" mg/dL")},s:"المصدر: NCBI Bookshelf (الدهون)، Merck Manual (Creatinine)"},
+{n:"FIB-4",f:function(b){b.appendChild(inp("tfa","العمر","سنة"));b.appendChild(inp("tas","AST","U/L"));b.appendChild(inp("tal","ALT","U/L"));b.appendChild(inp("tpl","Platelets","×10⁹/L"))},
+c:function(){var a=num("tfa"),s=num("tas"),l=num("tal"),p=num("tpl");if(a===null||s===null||l===null||p===null)return show();if(bad(a,18,120)||bad(s,1,5000)||bad(l,1,5000)||bad(p,5,1500))return show("",["!تأكد من الأرقام"]);if(a<35)return show("",["!لا يُستخدم FIB-4 لمن هم أقل من 35 سنة"]);
+var x=fib4(a,s,l,p),lo=a>=65?2:1.3;show(f2(x),[x<lo?"خطورة منخفضة للتليف المتقدم":x>2.67?"!خطورة عالية: يحتاج تقييمًا إضافيًا وفكّر في التحويل":"غير محدد: يحتاج تقييمًا إضافيًا مثل FibroScan","الحد الأدنى المستخدم لهذا العمر: "+lo])},s:"المصدر: VA (NAFLD)، وحدود العمر 65 سنة فأكثر من دراسات منشورة في PMC"},
+{n:"BMI",f:function(b){b.appendChild(inp("tw","الوزن","kg"));b.appendChild(inp("thh","الطول","cm"))},c:function(){var w=num("tw"),h=num("thh");if(w===null||h===null)return show();if(bad(w,20,400)||bad(h,100,230))return show("",["!تأكد من الوزن والطول (سم)"]);var b=Math.round(w/(h*h/1e4)*10)/10;show(f1(b)+" kg/m²",[b<18.5?"نقص وزن":b<25?"طبيعي":b<30?"زيادة وزن":b<35?"سمنة درجة أولى":b<40?"سمنة درجة ثانية":"سمنة درجة ثالثة"])},s:"للبالغين فقط. تصنيف WHO"}];
+function open(k){[].forEach.call(q("ttabs").children,function(b,i){b.setAttribute("aria-pressed",String(i===k))});var b=q("tbox");b.textContent="";T[k].f(b);var o=el("div","tr");o.id="tout";o.hidden=true;o.setAttribute("aria-live","polite");b.appendChild(o);b.appendChild(el("p","src",T[k].s));b.appendChild(el("p","src","أداة مساندة ولا تغني عن التقييم السريري. الأرقام لا تُحفظ ولا تُرسل"));b.oninput=b.onchange=T[k].c}
+T.forEach(function(t,k){var b=el("button","",t.n);b.type="button";b.onclick=function(){open(k)};q("ttabs").appendChild(b)});
+q("topen").onclick=function(){open(0);B.setAttribute("data-s","t");scrollTo(0,0);q("th").focus({preventScroll:true})};
+q("tback").onclick=function(){q("tbox").textContent="";B.setAttribute("data-s","1");scrollTo(0,0)};
+})();
+</script><script>
+// Medications Doses
+(function(){
+const box=document.getElementById('mbox'),root=box.attachShadow({mode:'open'});
+root.appendChild(document.getElementById('mtpl').content.cloneNode(true));
+const DM=id=>'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid='+id;
+const MOH=['Saudi MOH protocol 2021','https://moh.gov.sa/Ministry/MediaCenter/Publications/Documents/MOH-Group-A-Streptococcal-Pharyngitis.pdf'];
+const S={
+ para:['Children\'s Tylenol label',DM('46ddbfde-54ab-4373-b832-b9c0620b1e9d')],ibu:['Children\'s Motrin label',DM('f2609308-17bf-4bcb-84b2-d17f3fd35958')],
+ amox:['Amoxicillin label',DM('992d7829-34d1-4c88-8a5c-1a92d001d194')],azi:['Azithromycin label',DM('1f539955-619f-4774-9424-2fd4df85bfa9')],
+ ceph:['Cephalexin label',DM('06c2fb2e-0539-4f16-bac4-e15a575ca802')],cefu:['Cefuroxime label',DM('2c3d750b-bcc2-4b9d-bc9f-47cc043d4bb6')],
+ cet:['Cetirizine label',DM('41d7af88-87b4-370e-e063-6294a90a8af6')],lor:['Children\'s Claritin label',DM('170061e9-e529-4ff0-e054-00144ff8d46c')],
+ salb:['Ventolin HFA label',DM('f1e8b8d9-e3aa-45fd-9db3-1c288789d279')],met:['Metformin label',DM('48846f1d-54df-479f-9f24-4c9adb1f8829')],
+ nit:['Nitrofurantoin label',DM('249123fe-4100-4d2e-b75c-c0e2819c7b5d')],cip:['Ciprofloxacin label',DM('15755a35-e29a-47c1-89ab-e6645bb3ade9')],
+ gab:['Gabapentin label',DM('11645bd6-7cfe-49b2-9292-2e4b0dbb84ae')],allo:['Allopurinol label',DM('e3face45-f920-46a0-b707-6a66aa9735bd')],
+ lan:['Lantus label',DM('d5e07a0c-7e14-4756-9152-9fea485d654a')],tre:['Tresiba label',DM('e8ccd2f4-6ba9-4839-87f8-4742dc9b1c17')],
+ ada26:['ADA 2026','https://pmc.ncbi.nlm.nih.gov/articles/PMC12690185'],ada25:['ADA 2025 summary','https://diabetesed.net/wp-content/uploads/2024/12/ADA-2025-Instensifying-Injectable-Therapy_v2.pdf'],
+ ihs:['IHS','https://www.ihs.gov/sites/diabetes/themes/responsive2017/display_objects/documents/algorithms/DmInsulinTherapy.pdf']};
+const down=(x,s)=>Math.floor(x/s+1e-9)*s, f=x=>String(+x.toFixed(2));
+const stop=t=>({stop:t});
+// weight bands from the OTC labels, lower limits in kg
+const band=(w,d)=>w<10.9||w>43.1?null:d[w<16.3?0:w<21.8?1:w<27.2?2:w<32.7?3:4];
+const otc=(d,every,max)=>p=>{if(p.age<2)return stop('Under 2 years: the label gives no dose. Physician decision.');if(p.age>=12)return stop('The label covers up to 11 years only.');const m=band(p.w,d);return m==null?stop('Weight is outside the label chart (10.9 to 43.1 kg).'):{mg:[m],freq:every,max}};
+const perkg=(o)=>p=>{if(p.age<o.min)return stop(o.minT);if(o.maxAge&&p.age>=o.maxAge)return stop(o.maxT);
+ const n=o.n?o.n:+p.n;let cap=false;const mg=o.k.map(k=>{let x=k*p.w/(o.perDay?n:1);if(x>o.cap){x=o.cap;cap=true}return x});
+ return{mg:mg[0]===mg[1]?[mg[0]]:mg,freq:o.freq(n),max:o.maxTxt,cap,second:o.second&&Math.min(o.second.k*p.w,o.second.cap),secondT:o.second&&o.second.t,note:o.note}};
+const PED={
+ para:{n:'Paracetamol: fever / pain',str:[160,120,250],def:160,calc:otc([160,240,320,400,480],'Every 4 h while symptoms last','5 doses in 24 h'),src:[S.para]},
+ ibu:{n:'Ibuprofen: fever / pain',str:[100],calc:otc([100,150,200,250,300],'Every 6-8 h if needed','4 doses per day'),src:[S.ibu]},
+ amox:{n:'Amoxicillin: GAS pharyngitis',str:[400,250,200,125],calc:perkg({k:[50],perDay:1,n:1,cap:1000,min:.25,minT:'Under 3 months: outside the scope of this calculator.',maxAge:18,maxT:'For adults, use the Adults tab.',freq:()=>'Once daily for 10 days',maxTxt:'1000 mg per day'}),src:[MOH]},
+ azi5:{n:'Azithromycin: otitis media / pneumonia (5 days)',str:[200,100],calc:perkg({k:[10],cap:500,min:.5,minT:'Under 6 months: not covered by the label.',maxAge:18,maxT:'For adults, use the Adults tab.',freq:()=>'Day 1, once',maxTxt:'500 mg day 1, 250 mg days 2-5',second:{k:5,cap:250,t:'Days 2-5, once daily'}}),src:[S.azi]},
+ azi3:{n:'Azithromycin: bacterial sinusitis (3 days)',str:[200,100],calc:perkg({k:[10],cap:500,min:.5,minT:'Under 6 months: not covered by the label.',maxAge:18,maxT:'For adults, use the Adults tab.',freq:()=>'Once daily for 3 days',maxTxt:'500 mg per dose'}),src:[S.azi]},
+ aziP:{n:'Azithromycin: GAS pharyngitis (5 days)',str:[200,100],calc:perkg({k:[12],cap:500,min:2,minT:'Under 2 years: not covered by the label.',maxAge:18,maxT:'For adults, use the Adults tab.',freq:()=>'Once daily for 5 days',maxTxt:'500 mg per dose',note:'Only for confirmed GAS with confirmed type I penicillin allergy, per the MOH protocol.'}),src:[MOH,S.azi]},
+ ceph:{n:'Cephalexin: GAS, non-anaphylactic penicillin allergy',str:[250,125],times:[[2,'Every 12 h'],[4,'Every 6 h']],calc:perkg({k:[25,50],perDay:1,cap:500,min:1.0001,minT:'The label covers patients over 1 year.',maxAge:15,maxT:'From 15 years, use the adult dose.',freq:n=>(n==2?'Every 12 h':'Every 6 h')+' for at least 10 days',maxTxt:'500 mg per dose',note:'Do not use if the penicillin allergy was anaphylaxis (type I).'}),src:[MOH,S.ceph]},
+ cefu:{n:'Cefuroxime tablets: otitis media / sinusitis',ck:'Can swallow the tablet whole, not crushed',calc:p=>p.age>=13?stop('From 13 years, use the adult dose.'):!p.ck?stop('This dose is only for children who can swallow the tablet whole. Confirm this first.'):{fix:'250 mg tablet',freq:'Every 12 h for 10 days',max:'500 mg per day',note:'Suspension and tablets are not equivalent mg for mg.'},src:[S.cefu]},
+ cet:{n:'Cetirizine: allergy / urticaria',str:[5],calc:p=>p.age<.5?stop('Under 6 months: not covered by the label.'):p.age>=6?stop('The current source has no dose for 6 years and older.'):{mg:[2.5],freq:'Once daily',max:p.age<1?'2.5 mg per day':p.age<2?'5 mg per day, as 2.5 mg every 12 h':'5 mg per day'},src:[S.cet]},
+ lor:{n:'Loratadine: allergy',ck:'Syrup strength is 5 mg / 5 mL (checked on the bottle)',calc:p=>p.age<2?stop('Under 2 years: physician decision.'):!p.ck?stop('The label doses in mL, so confirm the syrup strength first.'):{fix:p.age<6?'5 mL':'10 mL',freq:'Once daily',max:'One dose in 24 h',note:'Liver or kidney disease: physician decision.'},src:[S.lor]},
+ salb:{n:'Salbutamol inhaler: bronchospasm',calc:p=>p.age<4?stop('Under 4 years: not covered by the label.'):{fix:'2 puffs',freq:'Every 4-6 h',max:'Do not exceed this',note:'Does not cover dosing for acute asthma exacerbations.'},src:[S.salb]}};
+const R=(fix,freq,max,note)=>({fix,freq,max,note});
+const AD={
+ met:{n:'Metformin: type 2 diabetes',use:'eGFR',calc:g=>g<30?stop('Contraindicated: eGFR below 30.'):g<45?stop('Do not start with eGFR 30 to 45. If already on it, reassess benefit and risk.'):R('500 mg twice daily, or 850 mg once daily','With meals. Increase 500 mg weekly, or 850 mg every 2 weeks','2550 mg per day'),src:[S.met]},
+ nit:{n:'Nitrofurantoin (monohydrate/macrocrystals): UTI',use:'CrCl',calc:g=>g<60?stop('Contraindicated in the label: CrCl below 60.'):R('100 mg','Every 12 h with food for 7 days','200 mg per day','Contraindicated at term (38 to 42 weeks) and during labor.'),src:[S.nit]},
+ cipC:{n:'Ciprofloxacin: uncomplicated cystitis',use:'CrCl',calc:g=>g<5?stop('CrCl below 5 or dialysis: see the label.'):g<30?R('250-500 mg','Every 18 h','500 mg per dose','This is the general label range for renal impairment.'):R('250 mg','Every 12 h for 3 days','500 mg per day'),src:[S.cip]},
+ gab:{n:'Gabapentin: postherpetic neuralgia',use:'CrCl',calc:g=>g<15?stop('CrCl below 15: reduce the dose in proportion. See the label.'):g<30?R('200-700 mg total per day','One daily dose. Start low','700 mg per day'):g<60?R('400-1400 mg total per day','Divided into 2 doses. Start low','1400 mg per day'):R('Day 1: 300 mg once. Day 2: 300 mg twice. Day 3: 300 mg three times','Then titrate to 600 mg three times daily','1800 mg per day','Taper over at least 1 week when stopping.'),src:[S.gab]},
+ allo:{n:'Allopurinol: gout, starting dose',use:'eGFR',calc:g=>g>60?R('100 mg','Once daily. Increase 100 mg weekly until uric acid is 6 mg/dL or less','800 mg per day, divided above 300 mg'):R('50 mg',g>30?'Once daily':g>15?'Every other day':g>=5?'Twice weekly':'Once weekly','Not defined in renal impairment','Increase by 50 mg/day every 2 to 4 weeks.'),src:[S.allo]},
+ amM:{n:'Amoxicillin: mild-moderate ENT / skin / GU (>40 kg)',use:'CrCl',calc:g=>g<10?R('250-500 mg','Every 24 h','500 mg per day'):g<30?R('250-500 mg','Every 12 h','1000 mg per day'):R('500 mg every 12 h','Or 250 mg every 8 h','1000 mg per day'),src:[S.amox]},
+ amS:{n:'Amoxicillin: severe or lower respiratory (>40 kg)',use:'CrCl',calc:g=>g<10?R('250-500 mg','Every 24 h','500 mg per day'):g<30?R('250-500 mg','Every 12 h','1000 mg per day','Do not give the 875 mg tablet.'):R('875 mg every 12 h','Or 500 mg every 8 h','1750 mg per day'),src:[S.amox]},
+ azi:{n:'Azithromycin: pneumonia / skin / second-line pharyngitis',use:'none',calc:()=>R('Day 1: 500 mg. Days 2-5: 250 mg','Once daily','500 mg per day','Renal dosing has not been reviewed in this version.'),src:[S.azi]},
+ cefu:{n:'Cefuroxime tablets: pharyngitis / sinusitis / UTI',use:'CrCl',calc:g=>R('250 mg',g<10?'Every 48 h':g<30?'Every 24 h':'Every 12 h for 10 days (UTI 7-10 days)','250 mg per dose',g<10?'Without dialysis. For dialysis, see the label.':''),src:[S.cefu]},
+ ceph:{n:'Cephalexin: usual infections',use:'CrCl',calc:g=>g<1?stop('See the label.'):g<5?R('250 mg','Every 48-60 h','250 mg per dose'):g<15?R('250 mg','Every 24 h','250 mg per day'):g<30?R('250 mg','Every 8-12 h','750 mg per day'):R('250 mg every 6 h','Or 500 mg every 12 h, for 7-14 days',g<60?'1 g per day':'4 g per day in severe infection',g<15?'Without dialysis.':''),src:[S.ceph]}};
+const IN={
+ lan:{n:'Glargine U-100 (Lantus): starting',need:'w',calc:p=>{const u=Math.min(10,Math.floor(.2*p.w+1e-9));return R(u+' units','Once daily, same time each day','10 units as a starting dose','Calculated as 0.2 units/kg, capped at 10 units.')},src:[S.lan,S.ada26]},
+ tre:{n:'Degludec (Tresiba): starting',calc:()=>R('10 units','Once daily. Wait 3-4 days between increases','','U-100 and U-200 pens both show units. Do not convert.'),src:[S.tre]},
+ nph:{n:'Basal analog or bedtime NPH: starting (ADA)',need:'w',calc:p=>R(Math.floor(.1*p.w+1e-9)+'-'+Math.floor(.2*p.w+1e-9)+' units per day','Increase 2 units every 3 days to the fasting target','','Hypoglycemia with no clear cause: reduce by 10 to 20%. Titration steps are from the ADA 2025 summary.'),src:[S.ada26,S.ada25]},
+ meal:{n:'Mealtime rapid-acting: starting',need:'b',calc:p=>R('4 units, or '+Math.floor(.1*p.b+1e-9)+' units (10% of basal)','With the largest meal','','Choose the lower dose if the patient is prone to hypoglycemia.'),src:[S.ada26]},
+ over:{n:'Basal dose check',need:'wb',calc:p=>{const r=p.b/p.w;return R(f(r)+' units/kg/day',r>.5?'Above 0.5 units/kg/day':'Not above 0.5 units/kg/day','',r>.5?'Reassess the plan instead of only increasing basal insulin.':'')},src:[S.ihs]},
+ toL80:{n:'Switch to Lantus from Toujeo, or NPH twice daily',need:'b',calc:p=>R(Math.floor(.8*p.b+1e-9)+' units','Once daily. Monitor glucose closely','','80% of the previous total daily dose.'),src:[S.lan]},
+ toL:{n:'Switch to Lantus from NPH once daily',need:'b',calc:p=>R(f(p.b)+' units','Once daily. Monitor glucose closely','','Same as the previous dose.'),src:[S.lan]},
+ toT:{n:'Switch to Tresiba from other basal insulin',need:'b',calc:p=>R(f(p.b)+' units','Once daily. Monitor glucose closely','','Same total basal dose. Adults only.'),src:[S.tre]}};
+const num=v=>{const s=String(v??'').trim().replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)).replace(/[\u066b,\u060c]/g,'.');return/^\d+(\.\d+)?$/.test(s)?+s:NaN};
+const ml=(mg,str)=>down(mg/str*5,.1);
+const $=i=>root.getElementById(i),T={ped:PED,adult:AD,ins:IN};let tab='ped';
+const inp=(id,l)=>`<div><label for="${id}">${l}</label><input id="${id}" inputmode="decimal" autocomplete="off"></div>`;
+const chk=(id,l)=>`<label class="chk"><input type="checkbox" id="${id}"><span>${l}</span></label>`;
+function form(keep){const L=T[tab],k=keep||Object.keys(L)[0],d=L[k];
+ let h=`<label for="drug">Medication</label><select id="drug" dir="ltr">${Object.entries(L).map(([i,x])=>`<option value="${i}"${i===k?' selected':''}>${x.n}</option>`).join('')}</select>`;
+ if(tab==='ped'){h+=inp('yr','Age (years)')+inp('w','Weight (kg)');
+  if(d.times)h+=`<label for="n">Dosing schedule</label><select id="n" dir="ltr">${d.times.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select>`;
+  if(d.str)h+=inp('str','Syrup strength: mg per 5 mL');if(d.ck)h+=chk('ck',d.ck)}
+ else if(tab==='adult'){h+=chk('ok','Patient is 18 or older'+(k[0]==='a'&&k[1]==='m'?', weighs over 40 kg':'')+' and is not on dialysis');
+  if(d.use!=='none')h+=inp('g',d.use==='eGFR'?'eGFR (mL/min/1.73 m²)':'CrCl (mL/min)');
+  if(d.use==='CrCl')h+=`<details><summary style="padding:12px 0">Calculate CrCl</summary><div class="two">${inp('ca','Age')}${inp('cw','Weight (kg)')}</div>${inp('cr','Creatinine (µmol/L)')}<label for="sx">Sex</label><select id="sx"><option value="1">Male</option><option value=".85">Female</option></select><p id="cc" class="en"></p></details>`}
+ else{h+=chk('ok','Patient is 18 or older with type 2 diabetes, not pregnant, and has no DKA or hypoglycemia now');if((d.need||'').includes('w'))h+=inp('w','Weight (kg)');if((d.need||'').includes('b'))h+=inp('b','Current basal insulin dose (units/day)')}
+ $('form').innerHTML=h;root.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));calc()}
+const v=i=>$(i)?num($(i).value):NaN;
+const msg=(t,c='')=>$('out').innerHTML=`<p class="warn ${c}" style="margin:0">${t}</p>`;
+function calc(){const k=$('drug').value,d=T[tab][k];let r,extra='';
+ if(tab==='ped'){const age=v('yr'),w=v('w');
+  if($('yr').value.trim()===''||$('w').value.trim()==='')return msg('Enter age and weight.');
+  if(isNaN(age)||isNaN(w)||age>=18||w<2||w>150)return msg('Check the numbers: age under 18 years (6 months = 0.5), weight 2 to 150 kg.','stop');
+  const e=age<1?(age*12+9)/2:2*(age+5);if(w<e*.55||w>e*2)extra=`<p class="warn">Unusual weight for this age. Please check it.</p>`;
+  r=d.calc({age,w,n:$('n')?.value,ck:$('ck')?.checked})}
+ else{if($('cc')){const a=v('ca'),w=v('cw'),c=v('cr');$('cc').textContent=a>=18&&a<=110&&w>=30&&w<=250&&c>=20&&c<=2000?'CrCl = '+Math.round((140-a)*w/(72*c/88.4)*+$('sx').value)+' mL/min':''}
+  if(!$('ok').checked)return msg('Confirm the conditions first.');
+  if(tab==='adult'){
+   if(d.use!=='none'){const g=v('g');if(isNaN(g)||g>200)return msg(`Enter ${d.use}.`);r=d.calc(g)}else r=d.calc()}
+  else{const p={w:v('w'),b:v('b')},n=d.need||'';if(n.includes('w')&&!(p.w>=30&&p.w<=250))return msg('Enter weight (30 to 250 kg).');if(n.includes('b')&&!(p.b>=1&&p.b<=200))return msg('Enter the basal dose (1 to 200 units).');r=d.calc(p)}}
+ const src=`<p class="src">Source: ${d.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(', ')}</p>`;
+ if(r.stop){$('out').innerHTML=`<p class="warn stop" style="margin:0">${r.stop}</p>`+src;return}
+ let h='';
+ if(r.mg){const s=v('str'),ok=s>=20&&s<=1000,l=a=>a.map(x=>f(down(x,.1))).join('-')+' mg'+(ok?' = '+a.map(x=>f(ml(x,s))).join('-')+' mL':'');
+  h+=`<p class="big">${l(r.mg)}</p><p class="en">${r.freq}</p>`;if(r.second)h+=`<p class="big">${l([r.second])}</p><p class="en">${r.secondT}</p>`;
+  if(!ok)h+=`<p class="warn">Enter the strength from the bottle to see the volume in mL.</p>`;if(r.cap)h+=`<p class="warn">The dose reached the maximum and was capped.</p>`}
+ else h+=`<p class="big">${r.fix}</p><p class="en">${r.freq}</p>`;
+ if(r.max)h+=`<p class="en"><b>Max:</b> ${r.max}</p>`;if(r.note)h+=`<p class="warn">${r.note}</p>`;
+ $('out').innerHTML=h+extra+src}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;form()}};
+$('form').addEventListener('input',e=>{if(e.target.id!=='drug')calc()});
+$('form').addEventListener('change',e=>{e.target.id==='drug'?form(e.target.value):calc()});
+form();
+
+const go=s=>{document.body.setAttribute('data-s',s);scrollTo(0,0)};
+document.getElementById('mopen').onclick=()=>{form();go('m');document.getElementById('mh').focus({preventScroll:true})};
+document.getElementById('mback').onclick=()=>go('1');
+})();
+</script></body></html>
