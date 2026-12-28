@@ -465,9 +465,14 @@ if(!Array.isArray(NAMES))NAMES=[];
 fill(!NAMES.length);
 google.script.run.withSuccessHandler(function(r){var a=JSON.stringify(r.names||[]);if(r.names&&r.names.length&&a===JSON.stringify(NAMES))return;
 NAMES=r.names||[];try{localStorage.setItem("names",a)}catch(e){}fill()}).withFailureHandler(function(){if(!NAMES.length)fill()}).siteInit();
+// داخل الرابط القديم: كل زر ينقل للموقع نفسه ويفتح المكان المطلوب
+var FR=window.top!==window.self;
+function out(h){var u=location.origin+"/"+h;try{window.top.location.href=u}catch(e){window.open(u,"_blank")}}
+if(FR)document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#topen,#mopen,#aopen,#iopen");if(!b)return;e.preventDefault();e.stopImmediatePropagation();out(b.id==="iopen"?"":"#go="+b.id)},true);
 $("wf").onsubmit=function(e){e.preventDefault();var v=N.value;
 if(!v){$("nerr").textContent="اختر اسمك أولًا";N.focus();return}
 if(v==="+"){v=O.value.trim().replace(/ +/g," ");if(!v){$("nerr").textContent="اكتب اسمك أولًا";O.focus();return}v=find(v)||v}
+if(FR){try{localStorage.setItem("doctor",v)}catch(x){}out("#dr="+encodeURIComponent(v));return}
 if(v!==name||!id){if(name&&v!==name)zero();newId()}
 name=v;try{localStorage.setItem("doctor",v)}catch(x){}enter()};
 function dr(n){return /^د[. ]/.test(n)?n:"د. "+n}
@@ -510,6 +515,7 @@ $("edit").onclick=enter;
 $("again").onclick=function(){zero();newId();enter()};
 // القادم من الرابط القديم: يصل اسمه بعد # فتفتح صفحته مباشرة
 $("mvok").onclick=function(){$("moved").hidden=true;try{localStorage.setItem("moved","1")}catch(e){}};
+(function(){var m=/^#go=(topen|mopen|aopen)$/.exec(location.hash);if(!m)return;history.replaceState(null,"",location.pathname+location.search);document.addEventListener("DOMContentLoaded",function(){$(m[1]).click()})})();
 (function(){var m=/^#dr=(.+)$/.exec(location.hash),v="";if(!m)return;history.replaceState(null,"",location.pathname+location.search);
 try{v=decodeURIComponent(m[1])}catch(e){return}v=v.trim().replace(/ +/g," ").slice(0,60);if(!v)return;v=find(v)||v;
 var seen="";try{seen=localStorage.getItem("moved");localStorage.setItem("doctor",v)}catch(e){}
