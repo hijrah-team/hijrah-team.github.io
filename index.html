@@ -338,7 +338,7 @@ q("adl").onclick=function(){if(!canvas)return;canvas.toBlob(function(b){var u=UR
 })();
 </script>
 
-<form id="f" novalidate><div id="rows"></div><div id="bar"><p id="msg" class="er" role="alert"></p><div><div class="t"><p id="tot" aria-live="polite"></p><p id="left"></p></div><button id="send" class="big" type="submit">إرسال</button></div></div></form>
+<form id="f" novalidate><div class="card cap" id="moved" style="margin-top:12px" hidden><div>هذا رابطنا الجديد. احفظه أو أضفه للشاشة الرئيسية</div><button id="mvok" class="ab" type="button">تمام</button></div><div id="rows"></div><div id="bar"><p id="msg" class="er" role="alert"></p><div><div class="t"><p id="tot" aria-live="polite"></p><p id="left"></p></div><button id="send" class="big" type="submit">إرسال</button></div></div></form>
 <div id="done"><div class="hd"><h2 id="dh" tabindex="-1"></h2><p class="g" id="dm"></p><p class="now"></p></div><div class="pad">
 <div class="card cap"><div><b>سجّلت اليوم</b></div><strong id="cnt"></strong></div>
 <div class="card" id="week"><div class="cap"><div><b>إنجاز المركز هذا الأسبوع</b></div><strong id="wall"></strong></div><div class="cells" id="cells"></div></div>
@@ -508,6 +508,12 @@ step("3");$("dh").focus({preventScroll:true})})
 .saveStats(name,v,id,sent)};
 $("edit").onclick=enter;
 $("again").onclick=function(){zero();newId();enter()};
+// القادم من الرابط القديم: يصل اسمه بعد # فتفتح صفحته مباشرة
+$("mvok").onclick=function(){$("moved").hidden=true;try{localStorage.setItem("moved","1")}catch(e){}};
+(function(){var m=/^#dr=(.+)$/.exec(location.hash),v="";if(!m)return;history.replaceState(null,"",location.pathname+location.search);
+try{v=decodeURIComponent(m[1])}catch(e){return}v=v.trim().replace(/ +/g," ").slice(0,60);if(!v)return;v=find(v)||v;
+var seen="";try{seen=localStorage.getItem("moved");localStorage.setItem("doctor",v)}catch(e){}
+$("moved").hidden=!!seen;name=v;newId();fill(!NAMES.length);enter()})();
 new MutationObserver(function(){if($("adm").hidden)step("1");else{$("who").textContent="إحصائيات الأطباء";step("a")}}).observe($("adm"),{attributes:true,attributeFilter:["hidden"]});
 })();
 </script><script>
