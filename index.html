@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#a3cfed">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="فريق الهجرة">
 <script>
 // إعدادات الموقع
@@ -34,7 +35,8 @@ p{margin:0}
 body.n .tw{animation:tw 4s ease-in-out infinite alternate}
 @keyframes tw{to{opacity:.25}}
 main{max-width:560px;margin:0 auto;min-height:100vh;color:var(--on)}
-.sky{overflow-x:clip;text-align:center;padding:48px 16px 10px}
+.sky{text-align:center;padding:48px 16px 10px}
+@media(max-width:560px){.sky{overflow-x:clip}}
 .sky>*,.hd>*{position:relative}
 .sun{width:44px;height:44px;margin:0 auto 34px;transform:translate(calc(var(--sx,0)*min(33vw,300px)),var(--sy,0px))}
 .sun::before{content:"";position:absolute;top:-210px;left:-210px;right:-210px;bottom:-210px;border-radius:50%;background:radial-gradient(closest-side,#fffdf2 0,#fff8dfcc 9%,#fff1c680 24%,#ffedb93d 46%,#ffedb900);pointer-events:none}
@@ -126,6 +128,8 @@ body[data-s="t"] #wel,body[data-s="t"] #aopen,body[data-s="t"] header,body[data-
 .tr p{margin-top:6px}
 .tr .w{font-weight:bold;color:#8a2323}
 .src{font-size:13px;margin-top:12px}
+#iopen{width:calc(100% - 32px);margin:10px 16px 0}
+#ihint{margin:10px 16px 0;background:#fff;color:#10304a;border-radius:14px;padding:10px 14px;text-align:center}
 #mopen{width:calc(100% - 32px);margin:10px 16px 0;direction:ltr}
 #med{display:none;padding:0 16px 32px}
 body[data-s="m"] #med{display:block}
@@ -134,7 +138,7 @@ body[data-s="m"] #wel,body[data-s="m"] #aopen,body[data-s="m"] header,body[data-
 body[data-s="t"] #trial,body[data-s="m"] #trial{display:none}
 </style></head><body data-s="1"><div id="bg" aria-hidden="true"></div><main>
 <div id="wel"><div class="sky"><div class="sun" aria-hidden="true"></div><p id="greet"></p><p id="clk"></p><p class="wx"></p><p id="dt"></p></div>
-<form id="wf" class="pad" novalidate><label class="n" for="name">اسمك</label><select id="name" aria-describedby="nerr"></select><input id="other" type="text" maxlength="60" autocomplete="off" placeholder="اكتب اسمك" aria-label="اكتب اسمك" hidden><p id="nerr" class="er" role="alert"></p><button class="big" type="submit">دخول</button></form><button id="topen" class="line" type="button">حاسبات طبية</button><button id="mopen" class="line" type="button">Medications Doses</button></div>
+<form id="wf" class="pad" novalidate><label class="n" for="name">اسمك</label><select id="name" aria-describedby="nerr"></select><input id="other" type="text" maxlength="60" autocomplete="off" placeholder="اكتب اسمك" aria-label="اكتب اسمك" hidden><p id="nerr" class="er" role="alert"></p><button class="big" type="submit">دخول</button></form><button id="topen" class="line" type="button">حاسبات طبية</button><button id="mopen" class="line" type="button">Medications Doses</button><button id="iopen" class="line" type="button" hidden>تثبيت التطبيق على جهازك</button><p id="ihint" role="status" hidden>من زر المشاركة في Safari اختر "إضافة إلى الشاشة الرئيسية"</p></div>
 <header class="hd"><button id="back" type="button"><span aria-hidden="true">→</span> رجوع</button><h1 id="who" tabindex="-1"></h1><p class="g"></p><p class="wx hx"></p><p class="now hx"></p></header><style>
 .ab{font:inherit;font-weight:bold;min-height:44px;padding:0 16px;border:1px solid #12284c;border-radius:4px;background:#fff;color:#12284c;cursor:pointer}
 .ab.on,.ab.go{background:#12284c;color:#fff}
@@ -160,6 +164,21 @@ body[data-s="t"] #trial,body[data-s="m"] #trial{display:none}
 .ar.t{background:#12284c;color:#fff;padding:14px 12px;margin-bottom:8px;border-radius:4px}
 .ar.t span{direction:rtl}
 main.wide{max-width:960px}
+.ch{padding:16px!important;margin-bottom:12px}
+.cn{font-size:14px;color:#4a5a78;margin:2px 0 12px}
+.cn i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.cn span{margin-inline-end:16px;white-space:nowrap}
+.cb{display:grid;grid-template-columns:128px 1fr;gap:10px;align-items:center;padding:6px 0}
+.cb>span{direction:ltr;text-align:right;font-size:14px;font-weight:bold;line-height:1.25}
+.cb .t{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.2}
+.cb .t+.t{font-size:12px;color:#4a5a78;margin-top:2px}
+.cb .t i{display:block;height:12px;background:#17456a;border-radius:4px 0 0 4px;flex:none}
+.cb .t+.t i{height:6px;background:#8a99b3}
+.wk{display:flex;gap:8px;border-bottom:1px solid #c9d3e2;height:170px;align-items:flex-end}
+.wk div,.wl div{flex:1;text-align:center;min-width:0}
+.wk b{display:block;font-size:15px}
+.wk i{display:block;max-width:44px;margin:4px auto 0;background:#17456a;border-radius:4px 4px 0 0}
+.wl{display:flex;gap:8px;font-size:12px;line-height:1.35;margin-top:6px;color:#4a5a78}
 #amiss{padding:14px 16px;margin-bottom:16px}#amt{margin:4px 0 10px}#aml .ab[aria-pressed="false"]{opacity:.55;text-decoration:line-through}
 </style>
 <button id="aopen" class="ab" type="button">دخول مسؤول</button>
@@ -174,7 +193,9 @@ main.wide{max-width:960px}
 <p id="amsg" role="alert"></p>
 <div id="aout" hidden>
 <div id="atab"><h2>جدول الأطباء</h2><div id="awrap"><img id="aimg" alt="جدول إحصائيات الأطباء"><table id="agrid" hidden></table></div><button class="ab go" id="adl" type="button">تنزيل الجدول كصورة</button></div>
-<h2>ملخص الإحصائيات</h2><label class="n" for="adoc">اختر الطبيب</label><select id="adoc"></select><div id="asum"></div>
+<h2>ملخص الإحصائيات</h2><label class="n" for="adoc">اختر الطبيب</label><select id="adoc"></select>
+<div class="card ch"><b>آخر 6 أسابيع</b><p id="cwn" class="cn"></p><div id="cw"></div></div>
+<div class="card ch"><b>مقارنة الفحوصات والتطعيمات</b><p id="cin" class="cn"></p><div id="ci"></div></div><div id="asum"></div>
 </div>
 <div class="af" style="margin-top:24px"><button class="ab" id="aexit" type="button" hidden>خروج</button><button class="ab" id="achange" type="button" hidden>تغيير الرموز</button></div>
 </section>
@@ -198,7 +219,7 @@ P.forEach(function(p,k){var b=el("button","ab",p[0]);b.type="button";b.onclick=f
 q("afrom").onchange=q("ato").onchange=function(){mark(-1)};
 q("ashow").onclick=function(){load()};
 function show(on){q("f").hidden=on;q("done").hidden=true;q("aopen").hidden=on;q("adm").hidden=!on;intro.textContent=on?"لوحة المسؤول":introText;scrollTo(0,0)}
-function reset(){turn++;mt++;q("aml").textContent=q("amn").textContent=q("amt").textContent="";code="";canvas=null;q("acode").value="";q("amsg").textContent="";q("alog").hidden=false;q("apanel").hidden=true;q("aout").hidden=true;q("aexit").hidden=true;q("achange").hidden=true;q("aset").hidden=true;q("ac1").value=q("ac2").value="";q("aimg").removeAttribute("src");q("asum").textContent="";q("adoc").textContent="";q("agrid").textContent="";main.classList.remove("wide")}
+function reset(){turn++;mt++;q("aml").textContent=q("amn").textContent=q("amt").textContent="";code="";canvas=null;q("acode").value="";q("amsg").textContent="";q("alog").hidden=false;q("apanel").hidden=true;q("aout").hidden=true;q("aexit").hidden=true;q("achange").hidden=true;q("aset").hidden=true;q("ac1").value=q("ac2").value="";q("aimg").removeAttribute("src");q("asum").textContent="";q("adoc").textContent="";q("agrid").textContent="";weeks=prev=null;cg++;q("cw").textContent=q("ci").textContent="";main.classList.remove("wide")}
 function setup(){q("alog").hidden=q("apanel").hidden=q("aout").hidden=q("aexit").hidden=q("achange").hidden=true;q("aset").hidden=false;q("amsg").textContent="";q("ac1").focus()}
 q("aopen").onclick=function(){reset();show(true);q("acode").focus();var my=turn;google.script.run.withSuccessHandler(function(ok){if(my===turn&&!ok)setup()}).adminReady()};
 q("achange").onclick=function(){turn++;setup()};
@@ -220,7 +241,7 @@ if(!r.count){q("amsg").textContent="لا توجد إحصائيات في هذه �
 q("amsg").textContent="";q("aout").hidden=false;
 main.classList.add("wide");q("aimg").hidden=q("adl").hidden=!r.main;q("agrid").hidden=r.main;
 if(!r.main)grid(r);else{canvas=draw(r,a,b);file="stats_"+a+"_"+b+".png";q("aimg").src=canvas.toDataURL("image/png")}
-pick(r);
+compare(a,b);if(!weeks)trend();pick(r);
 }).withFailureHandler(function(){if(my===turn)q("amsg").textContent="تعذر التحميل. تأكد من الاتصال وحاول مرة ثانية"}).adminStats(code,a,b);
 }
 function sum(v){return v.reduce(function(x,y){return x+y},0)}
@@ -257,6 +278,39 @@ function summary(){
 var n=q("adoc").value,d=data.doctors.filter(function(x){return x.name===n})[0],v=d?d.v:data.totals;
 var s=q("asum");s.textContent="";s.appendChild(line(d?"إجمالي "+n:"الإجمالي",sum(v)," t"));
 F.slice(0,v.length).forEach(function(f,i){if(i===0)s.appendChild(el("h2","","التطعيمات"));if(i===3)s.appendChild(el("h2","","المؤشرات"));s.appendChild(line(f,v[i]))});
+charts();
+}
+// الرسوم البيانية
+var weeks=null,prev=null,cg=0;
+function vals(r){var n=q("adoc").value,z=F.map(function(){return 0});if(!n)return r.totals||z;var d=(r.doctors||[]).filter(function(x){return x.name===n})[0];return d?d.v:z}
+function dm(s){var p=s.split("-");return +p[2]+"/"+ +p[1]}
+// نفس أيام الأسبوع من الفترة السابقة، حتى لا تقارن أيام الدوام بالإجازة
+function compare(a,b){var A=new Date(a+"T00:00:00Z"),Z=new Date(b+"T00:00:00Z"),n=Math.ceil((Math.round((Z-A)/864e5)+1)/7)*7;
+var p={a:a,b:b,pa:iso(add(A,-n)),pb:iso(add(Z,-n)),r:null,bad:false};prev=p;
+function end(r){if(prev!==p)return;if(!r||r.error)p.bad=true;else p.r=r;if(data)charts()}
+google.script.run.withSuccessHandler(end).withFailureHandler(function(){end()}).adminStats(code,p.pa,p.pb)}
+function trend(){var my=cg,t=today(),s0=add(t,-t.getUTCDay()),left=6,w=weeks={list:[],ready:false,bad:false};
+for(var k=5;k>=0;k--)(function(k){var s=add(s0,-7*k),o={a:iso(s),now:k===0,r:null};w.list.push(o);
+function end(r){if(my!==cg)return;if(!r||r.error)w.bad=true;else o.r=r;if(!--left){w.ready=true;if(data)charts();if(w.bad)weeks=null}}
+google.script.run.withSuccessHandler(end).withFailureHandler(function(){end()}).adminStats(code,o.a,iso(k?add(s,6):t))})(k)}
+function key(p,c,t){var e=el("span"),i=el("i");i.style.background=c;e.appendChild(i);e.appendChild(document.createTextNode(t));p.appendChild(e)}
+function charts(){
+var W=q("cw"),w=weeks;
+if(w){W.textContent="";
+if(!w.ready)q("cwn").textContent="جارٍ التحميل...";
+else if(w.bad)q("cwn").textContent="تعذر تحميل الأسابيع. اضغط عرض للمحاولة مرة ثانية";
+else{q("cwn").textContent="مجموع كل أسبوع، من الأحد إلى السبت";
+var n=w.list.map(function(o){return sum(vals(o.r))}),mx=Math.max.apply(0,n.concat(1)),K=el("div","wk"),L=el("div","wl");
+w.list.forEach(function(o,i){var c=el("div"),b=el("i"),l=el("div");c.appendChild(el("b","",n[i]));b.style.height=Math.round(n[i]/mx*136)+"px";c.appendChild(b);K.appendChild(c);
+l.textContent=o.now?"هذا الأسبوع":"أسبوع "+dm(o.a);c.title=l.textContent+": "+n[i];L.appendChild(l)});W.appendChild(K);W.appendChild(L)}}
+if(!prev)return;
+var C=q("ci"),N=q("cin"),v=vals(data),u=prev.r?vals(prev.r):null,m=Math.max.apply(0,v.concat(u||[],1));
+function rng(a,b){return a===b?dm(a):dm(a)+" إلى "+dm(b)}
+N.textContent=C.textContent="";key(N,"#17456a",rng(prev.a,prev.b));
+if(u)key(N,"#8a99b3","قبلها: "+rng(prev.pa,prev.pb));else N.appendChild(el("span","",prev.bad?"تعذر تحميل الفترة السابقة":"جارٍ تحميل الفترة السابقة..."));
+F.forEach(function(f,i){var o=el("div","cb"),x=el("div");o.appendChild(el("span","",f));
+[v[i]].concat(u?[u[i]]:[]).forEach(function(y){var t=el("div","t"),b=el("i");b.style.width="calc((100% - 44px)*"+(y/m).toFixed(4)+")";t.appendChild(b);t.appendChild(el("b","",y));x.appendChild(t)});
+o.title=f+": "+v[i]+(u?" (قبلها "+u[i]+")":"");o.appendChild(x);C.appendChild(o)})
 }
 function draw(r,a,b){
 var M=24,N=46,D=230,C=100,H=44,T=92,HH=58,W=M*2+N+D+C*(F.length+1),R=r.doctors.length,Y=T+HH+H*(R+1)+M;
@@ -563,5 +617,15 @@ form();
 const go=s=>{document.body.setAttribute('data-s',s);scrollTo(0,0)};
 document.getElementById('mopen').onclick=()=>{form();go('m');document.getElementById('mh').focus({preventScroll:true})};
 document.getElementById('mback').onclick=()=>go('1');
+})();
+</script><script>
+(function(){
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
+var b=document.getElementById("iopen"),h=document.getElementById("ihint"),ev=null;
+if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)return;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;b.hidden=false});
+window.addEventListener("appinstalled",function(){ev=null;b.hidden=true});
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))b.hidden=false;
+b.onclick=function(){if(ev){ev.prompt();ev=null;b.hidden=true}else h.hidden=!h.hidden};
 })();
 </script></body></html>
