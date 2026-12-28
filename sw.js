@@ -1,6 +1,6 @@
 // Network first, saved copy when offline. Statistics are never cached.
-var C="hijrah-v1";
-self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(["./","manifest.json","icon-192.png"])}))});
+var C="hijrah-v2";
+self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(["./","manifest.json","icon-192.png","auto-animate.min.js"])}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.map(function(x){return x===C?0:caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener("fetch",function(e){
 var r=e.request,h=new URL(r.url).hostname;
