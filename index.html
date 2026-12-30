@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>إحصائيات الأطباء اليومية</title>
+<title>إحصائيات فريق الهجرة</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#a3cfed">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@ window.FIELDS=["RSV Vaccine","Pneumococcal Vaccine","Shingles Vaccine","A1c","Ma
 (function(){
 function call(fn,args){return fetch(SITE.api,{method:"POST",body:JSON.stringify({fn:fn,args:args,test:SITE.test})}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()}).then(function(j){if("e" in j)throw new Error(j.e);return j.v})}
 function runner(ok,bad){var o={withSuccessHandler:function(f){return runner(f,bad)},withFailureHandler:function(f){return runner(ok,f)}};
-["siteInit","saveStats","adminReady","adminSetCodes","adminStats"].forEach(function(n){o[n]=function(){call(n,[].slice.call(arguments)).then(ok||function(){},bad||function(){})}});return o}
+["siteInit","saveStats","adminReady","adminSetCodes","adminStats","cfgGet","personLogin","saveDept","deptStats","cfgAdmin","cfgSave"].forEach(function(n){o[n]=function(){call(n,[].slice.call(arguments)).then(ok||function(){},bad||function(){})}});return o}
 window.google={script:{run:runner()}};
 if(SITE.test)document.addEventListener("DOMContentLoaded",function(){var t=document.createElement("div");t.id="trial";t.textContent="نسخة تجريبية";t.style.cssText="position:absolute;top:12px;left:12px;z-index:5;background:#fff;color:#10304a;border-radius:12px;padding:3px 10px;font-size:13px;font-weight:bold";document.body.appendChild(t)});
 })();
@@ -36,7 +36,7 @@ p{margin:0}
 #moon{display:none;position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px}
 body.n #moon{display:block}
 #wel .sky,.hd,.th h2,footer{text-shadow:var(--sh)}
-body[data-s="1"] #topen,body[data-s="1"] #mopen,body[data-s="1"] #iopen,body[data-s="1"] #aopen{background:var(--gl);color:var(--gt);border:1px solid #ffffff8c}
+body[data-s="1"] #topen,body[data-s="1"] #iopen,body[data-s="1"] #aopen{background:var(--gl);color:var(--gt);border:1px solid #ffffff8c}
 main{max-width:560px;margin:0 auto;min-height:100vh;color:var(--on)}
 .sky{text-align:center;padding:48px 16px 10px}
 @media(max-width:560px){.sky{overflow-x:clip}}
@@ -50,7 +50,7 @@ body.c:not(.n) .sun::before{opacity:.45}
 .wx{min-height:25px}
 .pad{padding:16px 16px 0}
 label.n{display:block;font-weight:bold;margin-bottom:8px}
-#name,#other{width:100%;height:52px;font-size:17px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink)}
+#name,#other,#pw{width:100%;height:52px;font-size:17px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink)}
 #other{margin-top:8px}
 .er{font-weight:bold;font-size:14px}
 .er:not(:empty){display:inline-block;background:#fff;color:#a32d2d;border-radius:10px;padding:4px 12px;margin-top:8px}
@@ -136,15 +136,21 @@ body[data-s="t"] #wel,body[data-s="t"] #aopen,body[data-s="t"] header,body[data-
 .tw select{flex:2;width:auto!important}
 #iopen{width:calc(100% - 32px);margin:10px 16px 0}
 #ihint{margin:10px 16px 0;background:#fff;color:#10304a;border-radius:14px;padding:10px 14px;text-align:center}
-#mopen{width:calc(100% - 32px);margin:10px 16px 0;direction:ltr}
-#med{display:none;padding:0 16px 32px}
-body[data-s="m"] #med{display:block}
-body[data-s="m"] #wel,body[data-s="m"] #aopen,body[data-s="m"] header,body[data-s="m"] #f,body[data-s="m"] #done{display:none!important}
-#med .th{direction:ltr}
-body[data-s="t"] #trial,body[data-s="m"] #trial{display:none}
+body[data-s="t"] #trial{display:none}
+main #aopen{display:none}
+.secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:26px 20px 14px}
+.secs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:168px;padding:16px 8px;border:1px solid #ffffff66;border-radius:30px;background:var(--btn);color:#fff;font-size:26px;font-weight:bold;line-height:1.3;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.secs svg{width:62px;height:62px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.secs #sadm{grid-column:1/-1;flex-direction:row;gap:20px;min-height:112px}
+@media(min-width:760px){.secs{gap:32px;padding:30px 0 20px;margin:0 calc(50% - min(46vw,360px))}.secs button{min-height:200px;font-size:28px}}
+#wel .th{padding:12px 16px 0}
+#wel .th h2{text-shadow:var(--sh)}
+#nur .card{margin:16px 16px 0;padding:22px 16px;text-align:center}
 </style></head><body data-s="1"><div id="bg" aria-hidden="true"></div><main>
 <div id="wel"><div class="sky"><div class="sun" aria-hidden="true"><canvas id="moon" width="174" height="174"></canvas></div><p id="greet"></p><p id="clk"></p><p class="wx"></p><p id="dt"></p><p id="hj"></p></div>
-<form id="wf" class="pad" novalidate><label class="n" for="name">اسمك</label><select id="name" aria-describedby="nerr"></select><input id="other" type="text" maxlength="60" autocomplete="off" placeholder="اكتب اسمك" aria-label="اكتب اسمك" hidden><p id="nerr" class="er" role="alert"></p><button class="big" type="submit">دخول</button></form><button id="topen" class="line" type="button" dir="ltr">Medical Calculators</button><button id="mopen" class="line" type="button">Medications Doses</button><button id="iopen" class="line" type="button" hidden>تثبيت التطبيق على جهازك</button><p id="ihint" role="status" hidden>من زر المشاركة في Safari اختر "إضافة إلى الشاشة الرئيسية"</p></div>
+<div id="hom"><nav id="secs" class="secs" aria-label="الأقسام"></nav><button id="iopen" class="line" type="button" hidden>تثبيت التطبيق على جهازك</button><p id="ihint" role="status" hidden>من زر المشاركة في Safari اختر "إضافة إلى الشاشة الرئيسية"</p></div>
+<div id="nur" hidden><div class="th"><h2 id="nurh" tabindex="-1">التمريض</h2><button class="home" type="button"><span aria-hidden="true">→</span> رجوع</button></div><div class="card"><b>قسم التمريض تحت التجهيز</b><p>إحصائيات التمريض بتكون هنا قريبًا</p></div></div>
+<div id="doc" hidden><div class="th"><h2 id="doch" tabindex="-1">الأطباء</h2><button class="home" type="button"><span aria-hidden="true">→</span> رجوع</button></div><form id="wf" class="pad" novalidate><label class="n" for="name">اسمك</label><select id="name" aria-describedby="nerr"></select><input id="other" type="text" maxlength="60" autocomplete="off" placeholder="اكتب اسمك" aria-label="اكتب اسمك" hidden><div id="pwb" hidden><label class="n" for="pw" style="margin-top:14px">كلمة السر</label><input id="pw" type="password" maxlength="40" autocomplete="off"></div><p id="nerr" class="er" role="alert"></p><button id="wgo" class="big" type="submit">دخول</button></form><button id="topen" class="line" type="button" dir="ltr">Medical Calculators</button></div></div>
 <header class="hd"><button id="back" type="button"><span aria-hidden="true">→</span> رجوع</button><h1 id="who" tabindex="-1"></h1><p class="g"></p><p class="wx hx"></p><p class="now hx"></p></header><style>
 .ab{font:inherit;font-weight:bold;min-height:44px;padding:0 16px;border:1px solid #12284c;border-radius:4px;background:#fff;color:#12284c;cursor:pointer}
 .ab.on,.ab.go{background:#12284c;color:#fff}
@@ -170,6 +176,22 @@ body[data-s="t"] #trial,body[data-s="m"] #trial{display:none}
 .ar.t{background:#12284c;color:#fff;padding:14px 12px;margin-bottom:8px;border-radius:4px}
 .ar.t span{direction:rtl}
 main.wide{max-width:960px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;margin-bottom:12px;background:#dbe6f1;border-radius:10px}
+.seg button{min-height:44px;border:0;border-radius:7px;background:none;color:#12284c;font-weight:bold}
+.seg button[aria-pressed="true"]{background:#12284c;color:#fff}
+.ed{padding:18px 16px!important;margin-bottom:14px}.ed h3{margin:0 0 4px;font-size:19px}.hint{font-size:14px;color:#4a5a78;margin:0 0 10px}
+#adm .er2{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid #e1e6ee}
+#adm .er2.f{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto auto}
+#adm .er2 input[type=text]{width:100%;height:44px;padding:0 10px}
+.er2 .ab{min-height:44px;padding:0 10px;font-size:14px}
+.er2.off input[type=text]{opacity:.5}
+#adm .er2 .pwr{grid-column:1/-1;display:flex;gap:6px}
+.sw{display:flex;align-items:center;justify-content:space-between;min-height:48px;border-bottom:1px solid #e1e6ee;font-weight:bold;cursor:pointer}
+#adm input[type=checkbox]{width:24px;height:24px;flex:none;margin:0;accent-color:#17456a}
+.xf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}.xf label{font-size:14px;font-weight:bold}.xf select{display:block;width:100%;height:46px;border:1px solid #8a99b3;border-radius:4px;background:#fff}
+#xr{max-height:260px;overflow:auto;margin-bottom:10px}
+#edbar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:#edf5fb}
+#edsave{white-space:nowrap;flex:none}#edm{font-weight:bold;font-size:14px}#edl{text-align:center;font-weight:bold}
 .ch{padding:16px!important;margin-bottom:12px}
 .cn{font-size:14px;color:#4a5a78;margin:2px 0 12px}
 .cn i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
@@ -191,6 +213,18 @@ main.wide{max-width:960px}
 <section id="adm" hidden>
 <form id="alog"><label class="n" for="acode">الرمز السري</label><input id="acode" type="password" autocomplete="off"><div class="af"><button class="ab go" type="submit">دخول</button><button class="ab" id="aback" type="button">رجوع</button></div></form>
 <form id="aset" hidden><label class="n" for="ac1">رمزك السري (6 خانات أو أكثر)</label><input id="ac1" type="password" autocomplete="off"><label class="n" for="ac2">رمز المسؤول الثاني (اختياري)</label><input id="ac2" type="password" autocomplete="off"><div class="af"><button class="ab go" type="submit">حفظ الرموز</button><button class="ab" id="acancel" type="button">رجوع</button></div></form>
+<div id="atools" hidden><div class="seg" role="group" aria-label="القسم"><button id="adoc1" type="button">الأطباء</button><button id="anur1" type="button">التمريض</button></div>
+<div class="seg" id="aemode" role="group" aria-label="العرض" hidden><button id="amst" type="button">الإحصائيات</button><button id="amed" type="button">تعديل الموقع</button></div></div>
+<div id="aed" hidden>
+<p id="edl" role="status"></p><div id="edb">
+<div class="card ed"><h3>الأسماء وكلمات السر <span id="edc"></span></h3><p class="hint">كلمة السر اختيارية. اللي ما له كلمة سر يدخل باختيار اسمه فقط</p><div id="edp"></div>
+<div class="af"><input id="edn" type="text" maxlength="60" placeholder="اسم جديد" aria-label="اسم جديد" autocomplete="off"><input id="edw" type="text" maxlength="40" placeholder="كلمة السر (اختياري)" aria-label="كلمة السر" autocomplete="off"><button class="ab go" id="eda" type="button">إضافة</button></div>
+<input id="edx" type="file" accept=".xlsx,.csv" hidden><button class="ab" id="edxb" type="button">سحب الأسماء من ملف إكسل</button><p id="edxm" class="hint" role="status"></p>
+<div id="xl" hidden><div class="xf"><label>الورقة<select id="xs"></select></label><label>عمود الأسماء<select id="xn"></select></label><label>عمود كلمات السر<select id="xp"></select></label></div><div id="xr"></div><div class="af"><button class="ab go" id="xa" type="button"></button><button class="ab" id="xc" type="button">إلغاء</button></div></div></div>
+<div class="card ed"><h3>بنود الإحصائيات</h3><p class="hint">البند اللي تخفيه تبقى أرقامه القديمة محفوظة</p><div id="edf"></div>
+<div class="af"><input id="efn" type="text" maxlength="40" placeholder="بند جديد" aria-label="بند جديد" autocomplete="off"><input id="efg" type="text" maxlength="40" list="egl" placeholder="العنوان اللي فوقه" aria-label="العنوان" autocomplete="off"><datalist id="egl"></datalist><button class="ab go" id="efa" type="button">إضافة</button></div></div>
+<div class="card ed"><h3>وش يظهر في الموقع</h3><div id="eds"></div></div>
+<div id="edbar"><p id="edm" role="status"></p><button class="ab go" id="edsave" type="button">حفظ التعديلات</button></div></div></div>
 <div id="apanel" hidden>
 <div class="card" id="amiss"><div class="cap"><div><b>ما أرسلوا اليوم</b></div><strong id="amn"></strong></div><p id="amt" role="status"></p><div class="af" id="aml"></div><div class="af"><button class="ab go" id="amc" type="button">نسخ رسالة التذكير</button><button class="ab" id="amr" type="button">تحديث</button></div></div>
 <div class="af" id="apre"></div>
@@ -198,16 +232,16 @@ main.wide{max-width:960px}
 </div>
 <p id="amsg" role="alert"></p>
 <div id="aout" hidden>
-<div id="atab"><h2>جدول الأطباء</h2><div id="awrap"><img id="aimg" alt="جدول إحصائيات الأطباء"><table id="agrid" hidden></table></div><button class="ab go" id="adl" type="button">تنزيل الجدول كصورة</button></div>
-<h2>ملخص الإحصائيات</h2><label class="n" for="adoc">اختر الطبيب</label><select id="adoc"></select>
-<div class="card ch"><b>آخر 6 أسابيع</b><p id="cwn" class="cn"></p><div id="cw"></div></div>
-<div class="card ch"><b>مقارنة الفحوصات والتطعيمات</b><p id="cin" class="cn"></p><div id="ci"></div></div><div id="asum"></div>
+<div id="atab"><h2 id="atbh">جدول الأطباء</h2><div id="awrap"><img id="aimg" alt="جدول الإحصائيات"><table id="agrid" hidden></table></div><button class="ab go" id="adl" type="button">تنزيل الجدول كصورة</button></div>
+<h2 id="asmh">ملخص الإحصائيات</h2><label class="n" for="adoc">اختر الاسم</label><select id="adoc"></select>
+<div class="card ch" id="cwc"><b>آخر 6 أسابيع</b><p id="cwn" class="cn"></p><div id="cw"></div></div>
+<div class="card ch" id="cic"><b>مقارنة البنود</b><p id="cin" class="cn"></p><div id="ci"></div></div><div id="asum"></div>
 </div>
 <div class="af" style="margin-top:24px"><button class="ab" id="aexit" type="button" hidden>خروج</button><button class="ab" id="achange" type="button" hidden>تغيير الرموز</button></div>
 </section>
 <script>
 (function(){
-var F=window.FIELDS, q=function(i){return document.getElementById(i)}, code="", turn=0, canvas=null, file="";
+var F=[],G=[],AD="doc",first=false,q=function(i){return document.getElementById(i)}, code="", turn=0, canvas=null, file="";
 var main=document.querySelector("main"), intro=document.querySelector("header p"), introText=intro.textContent;
 function iso(d){return d.toISOString().slice(0,10)}
 function today(){return new Date(new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Riyadh"})+"T00:00:00Z")}
@@ -224,45 +258,116 @@ function preset(k){var r=P[k][1](today());q("afrom").value=iso(r[0]);q("ato").va
 P.forEach(function(p,k){var b=el("button","ab",p[0]);b.type="button";b.onclick=function(){preset(k);load()};q("apre").appendChild(b)});
 q("afrom").onchange=q("ato").onchange=function(){mark(-1)};
 q("ashow").onclick=function(){load()};
-function show(on){q("f").hidden=on;q("done").hidden=true;q("aopen").hidden=on;q("adm").hidden=!on;intro.textContent=on?"لوحة المسؤول":introText;scrollTo(0,0)}
-function reset(){turn++;mt++;q("aml").textContent=q("amn").textContent=q("amt").textContent="";code="";canvas=null;q("acode").value="";q("amsg").textContent="";q("alog").hidden=false;q("apanel").hidden=true;q("aout").hidden=true;q("aexit").hidden=true;q("achange").hidden=true;q("aset").hidden=true;q("ac1").value=q("ac2").value="";q("aimg").removeAttribute("src");q("asum").textContent="";q("adoc").textContent="";q("agrid").textContent="";weeks=prev=null;cg++;q("cw").textContent=q("ci").textContent="";main.classList.remove("wide")}
-function setup(){q("alog").hidden=q("apanel").hidden=q("aout").hidden=q("aexit").hidden=q("achange").hidden=true;q("aset").hidden=false;q("amsg").textContent="";q("ac1").focus()}
+function show(on){q("f").hidden=on;q("done").hidden=on;q("aopen").hidden=on;q("adm").hidden=!on;intro.textContent=on?"لوحة المسؤول":introText;scrollTo(0,0)}
+function reset(){turn++;mt++;q("aml").textContent=q("amn").textContent=q("amt").textContent="";code="";canvas=null;q("acode").value="";q("amsg").textContent="";q("alog").hidden=false;q("apanel").hidden=true;q("aout").hidden=true;q("aexit").hidden=true;q("achange").hidden=true;q("aset").hidden=true;q("ac1").value=q("ac2").value="";first=false;q("aemode").hidden=true;q("atools").hidden=true;AD="doc";edClose();q("aimg").removeAttribute("src");q("asum").textContent="";q("adoc").textContent="";q("agrid").textContent="";weeks=prev=null;cg++;q("cw").textContent=q("ci").textContent="";main.classList.remove("wide")}
+function setup(){q("alog").hidden=q("apanel").hidden=q("aout").hidden=q("aexit").hidden=q("achange").hidden=q("atools").hidden=true;edClose();q("aset").hidden=false;q("amsg").textContent="";q("ac1").focus()}
 q("aopen").onclick=function(){reset();show(true);q("acode").focus();var my=turn;google.script.run.withSuccessHandler(function(ok){if(my===turn&&!ok)setup()}).adminReady()};
-q("achange").onclick=function(){turn++;setup()};
+q("achange").onclick=function(){if(!leave(this))return;turn++;setup()};
 q("acancel").onclick=function(){reset();show(false)};
 q("aset").onsubmit=function(e){e.preventDefault();var my=++turn,c=q("ac1").value.trim();q("amsg").textContent="جارٍ الحفظ...";
 google.script.run.withSuccessHandler(function(r){if(my!==turn)return;if(r.error){q("amsg").textContent=r.error;return}
 q("ac1").value=q("ac2").value="";q("aset").hidden=true;code=c;preset(1);load()})
 .withFailureHandler(function(){if(my===turn)q("amsg").textContent="ما تم الحفظ. حاول مرة ثانية"}).adminSetCodes(code,c,q("ac2").value)};
-q("aback").onclick=q("aexit").onclick=function(){reset();show(false)};
+q("aback").onclick=function(){reset();show(false)};q("aexit").onclick=function(){if(!leave(this))return;reset();show(false)};
 q("alog").onsubmit=function(e){e.preventDefault();code=q("acode").value.trim();if(!code){q("amsg").textContent="اكتب الرمز السري";return}preset(1);load()};
-function load(){
+function load(){if(q("aed").hidden===false)return;
 var my=++turn, a=q("afrom").value, b=q("ato").value;
 q("aout").hidden=true;q("amsg").textContent="جارٍ التحميل...";
 google.script.run.withSuccessHandler(function(r){
 if(my!==turn)return;
 if(r.error){q("amsg").textContent=r.error;return}
-q("acode").value="";q("alog").hidden=true;q("apanel").hidden=false;q("aexit").hidden=false;q("achange").hidden=!r.main;miss();
+q("acode").value="";q("alog").hidden=true;q("atools").hidden=false;marks();q("apanel").hidden=false;q("aexit").hidden=false;q("achange").hidden=!r.main;first=r.main;q("aemode").hidden=!first;F=r.fields.map(function(f){return f.n});G=r.fields.map(function(f){return f.g});q("atbh").textContent=doc()?"جدول الأطباء":"جدول التمريض";miss();
 if(!r.count){q("amsg").textContent="لا توجد إحصائيات في هذه الفترة";return}
 q("amsg").textContent="";q("aout").hidden=false;
 main.classList.add("wide");q("aimg").hidden=q("adl").hidden=!r.main;q("agrid").hidden=r.main;
 if(!r.main)grid(r);else{canvas=draw(r,a,b);file="stats_"+a+"_"+b+".png";q("aimg").src=canvas.toDataURL("image/png")}
-compare(a,b);if(!weeks)trend();pick(r);
-}).withFailureHandler(function(){if(my===turn)q("amsg").textContent="تعذر التحميل. تأكد من الاتصال وحاول مرة ثانية"}).adminStats(code,a,b);
+var S=window.siteShow();q("atab").hidden=!S.table;q("cwc").hidden=!S.weeks;q("cic").hidden=!S.compare;q("asum").hidden=!S.summary;q("asmh").hidden=!S.weeks&&!S.compare&&!S.summary;compare(a,b);if(!weeks)trend();pick(r);
+}).withFailureHandler(function(){if(my===turn)q("amsg").textContent="تعذر التحميل. تأكد من الاتصال وحاول مرة ثانية"}).deptStats(code,AD,a,b);
 }
 function sum(v){return v.reduce(function(x,y){return x+y},0)}
 function line(l,n,c){var d=el("div","ar"+(c||""));d.appendChild(el("span","",l));d.appendChild(el("b","",n));return d}
+// تعديل الموقع: للمسؤول الأول فقط، والسكربت يتأكد من الرمز في كل حفظ
+var ec=null,dirty=false,busy=false,SHOW=[["calc","الحاسبات الطبية للأطباء"],["other","السماح بالدخول باسم غير موجود في القائمة"],["week","إنجاز الأسبوع بعد الإرسال"],["best","أكثر إحصائيات هذا الأسبوع"],["table","لوحة الإدارة: الجدول"],["weeks","لوحة الإدارة: رسم آخر 6 أسابيع"],["compare","لوحة الإدارة: رسم مقارنة البنود"],["summary","لوحة الإدارة: ملخص الأرقام"]];
+function marks(){[["adoc1",AD==="doc"],["anur1",AD==="nur"],["amst",q("aed").hidden],["amed",!q("aed").hidden]].forEach(function(x){q(x[0]).setAttribute("aria-pressed",String(x[1]))})}
+function edClose(){q("aed").hidden=true;ec=null;dirty=busy=false;xlOff();["edp","edf","eds"].forEach(function(i){q(i).textContent=""})}
+function touch(){dirty=true;q("edm").textContent="عندك تعديلات ما انحفظت"}
+// أول ضغطة تنبه، والثانية تخرج بدون حفظ
+function leave(b){if(!dirty||leave.b===b){leave.b=null;return true}leave.b=b;q("edm").textContent="ما حفظت التعديلات. اضغط مرة ثانية للخروج بدون حفظ";setTimeout(function(){leave.b=null},4000);return false}
+function setDept(d){if(AD===d)return;AD=d;weeks=prev=null;cg++;xlOff();if(q("aed").hidden){marks();load()}else{marks();draw2()}}
+q("adoc1").onclick=function(){setDept("doc")};q("anur1").onclick=function(){setDept("nur")};
+q("amst").onclick=function(){if(q("aed").hidden||!leave(this))return;edClose();q("apanel").hidden=false;marks();weeks=prev=null;cg++;load()};
+q("amed").onclick=function(){if(!first||!q("aed").hidden)return;turn++;q("apanel").hidden=q("aout").hidden=true;q("amsg").textContent="";q("aed").hidden=false;q("edb").hidden=true;q("edl").textContent="جارٍ التحميل...";main.classList.remove("wide");marks();var my=turn;
+google.script.run.withSuccessHandler(function(r){if(my!==turn||q("aed").hidden)return;if(r.error){q("edl").textContent=r.error;return}take(r.cfg);q("edl").textContent="";q("edb").hidden=false;q("edm").textContent=""}).withFailureHandler(function(){if(my===turn)q("edl").textContent="تعذر التحميل. اضغط الإحصائيات ثم تعديل الموقع للمحاولة مرة ثانية"}).cfgAdmin(code)};
+function take(c){ec=c;["doc","nur"].forEach(function(k){c[k].people.forEach(function(p){p.old=p.n})});dirty=false;draw2()}
+function bt(t,l,fn){var b=el("button","ab",t);b.type="button";b.setAttribute("aria-label",l);b.onclick=fn;return b}
+function ti(v,l,fn,mx){var i=el("input");i.type="text";i.value=v;i.maxLength=mx;i.autocomplete="off";i.setAttribute("aria-label",l);i.oninput=function(){fn(i.value);touch()};return i}
+function draw2(){var P=q("edp"),L=q("edf"),S=q("eds"),d=ec[AD];P.textContent=L.textContent=S.textContent="";
+q("edc").textContent="("+d.people.length+")";if(!d.people.length)P.appendChild(el("p","hint","ما فيه أسماء للحين. أضف اسم أو اسحبها من ملف إكسل"));
+d.people.forEach(function(p,i){var o=el("div","er2"),has=p.pass||(p.p&&!p.clear);o.appendChild(ti(p.n,"الاسم",function(v){p.n=v},60));
+o.appendChild(bt(has?"تغيير كلمة السر":"كلمة سر","كلمة سر "+p.n,function(){var x=o.querySelector(".pwr");if(x){x.remove();return}x=el("div","pwr");var i2=ti(p.pass||"","كلمة السر الجديدة",function(v){p.pass=v;if(v)p.clear=false},40);i2.placeholder="كلمة سر جديدة، 4 خانات أو أكثر";x.appendChild(i2);if(p.p||p.pass)x.appendChild(bt("إلغاء كلمة السر","إلغاء كلمة سر "+p.n,function(){p.pass="";p.clear=true;touch();draw2()}));o.appendChild(x);i2.focus()}));
+o.appendChild(bt("حذف","حذف "+p.n,function(){d.people.splice(i,1);touch();draw2()}));P.appendChild(o)});
+if(!d.fields.length)L.appendChild(el("p","hint","ما فيه بنود للحين. أضف أول بند"));
+d.fields.forEach(function(f,i){var o=el("div","er2 f"+(f.on?"":" off"));o.appendChild(ti(f.n,"البند",function(v){f.n=v},40));o.appendChild(ti(f.g,"العنوان",function(v){f.g=v},40));
+var up=bt("↑","رفع "+f.n,function(){d.fields.splice(i-1,0,d.fields.splice(i,1)[0]);touch();draw2()});up.disabled=!i;o.appendChild(up);o.appendChild(bt(f.on?"إخفاء":"إظهار",(f.on?"إخفاء ":"إظهار ")+f.n,function(){f.on=!f.on;touch();draw2()}));L.appendChild(o)});
+var gl=q("egl");gl.textContent="";d.fields.map(function(f){return f.g}).filter(function(g,i,a){return a.indexOf(g)===i}).forEach(function(g){gl.appendChild(new Option(g,g))});
+SHOW.forEach(function(x){var l=el("label","sw"),c=el("input");c.type="checkbox";c.checked=!!ec.show[x[0]];c.onchange=function(){ec.show[x[0]]=c.checked;touch()};l.appendChild(el("span","",x[1]));l.appendChild(c);S.appendChild(l)})}
+function nn(s){return String(s||"").trim().toLowerCase().replace(/^د[. ] */,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ +/g," ")}
+function hasName(n){return ec[AD].people.some(function(p){return nn(p.n)===nn(n)})}
+q("eda").onclick=function(){var n=q("edn").value.trim().replace(/ +/g," "),w=q("edw").value.trim();if(!n){q("edn").focus();return}if(hasName(n)){q("edm").textContent="الاسم موجود: "+n;return}if(w&&w.length<4){q("edm").textContent="كلمة السر لازم تكون 4 خانات أو أكثر";return}
+ec[AD].people.push({n:n,pass:w});q("edn").value=q("edw").value="";touch();draw2();q("edn").focus()};
+q("efa").onclick=function(){var n=q("efn").value.trim().replace(/ +/g," "),fs=ec[AD].fields,g=q("efg").value.trim()||(fs.length?fs[fs.length-1].g:"البنود"),o=fs.filter(function(f){return f.n.toLowerCase()===n.toLowerCase()})[0];if(!n){q("efn").focus();return}
+if(o){if(o.on){q("edm").textContent="البند موجود: "+n;return}o.on=true}else{var at=fs.length;fs.forEach(function(f,i){if(f.g===g)at=i+1});fs.splice(at,0,{n:n,g:g,on:true})}
+q("efn").value="";touch();draw2();q("efn").focus()};
+["edn","edw"].forEach(function(i){q(i).onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();q("eda").click()}}});["efn","efg"].forEach(function(i){q(i).onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();q("efa").click()}}});
+q("edsave").onclick=function(){if(busy)return;busy=true;var b=this,my=turn,A=AD;b.disabled=true;q("edm").textContent="جارٍ الحفظ...";q("edb").inert=true;
+function end(m){busy=false;b.disabled=false;q("edb").inert=false;q("edm").textContent=m}
+google.script.run.withSuccessHandler(function(r){if(my!==turn||q("aed").hidden){busy=b.disabled=q("edb").inert=false;return}if(r.error){end(r.error);return}take(r.cfg);q("edxm").textContent="";window.setCfg(r.pub);end("تم الحفظ، والتعديلات ظهرت في الموقع")}).withFailureHandler(function(){end("ما تم الحفظ. تأكد من الاتصال وحاول مرة ثانية")}).cfgSave(code,ec)};
+// قراءة ملف إكسل داخل المتصفح. الملف نفسه ما ينرسل لأي مكان
+var xb=null;
+function xlOff(){xb=null;q("xl").hidden=true;q("edxm").textContent="";q("edx").value=""}
+async function unzip(buf){var v=new DataView(buf),u=new Uint8Array(buf),e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;var n=v.getUint16(e+10,true),p=v.getUint32(e+16,true),o={},T=new TextDecoder();
+for(var i=0;i<n;i++){var m=v.getUint16(p+10,true),z=v.getUint32(p+20,true),a=v.getUint16(p+28,true),h=v.getUint32(p+42,true),f=T.decode(u.subarray(p+46,p+46+a)),st=h+30+v.getUint16(h+26,true)+v.getUint16(h+28,true);o[f]={m:m,b:u.subarray(st,st+z)};p+=46+a+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
+return async function(f){var x=o[f];if(!x)return null;var t=x.m?await new Response(new Blob([x.b]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text():T.decode(x.b);return new DOMParser().parseFromString(t,"application/xml")}}
+function tg(n,t){return [].slice.call(n.getElementsByTagNameNS("*",t))}
+function tx(n){return tg(n,"t").filter(function(t){return t.parentNode.localName!=="rPh"}).map(function(t){return t.textContent}).join("")}
+async function readX(buf){var get=await unzip(buf),wb=await get("xl/workbook.xml"),rl=await get("xl/_rels/workbook.xml.rels"),ss=await get("xl/sharedStrings.xml"),S=ss?tg(ss,"si").map(tx):[],to={},out=[];
+tg(rl,"Relationship").forEach(function(r){to[r.getAttribute("Id")]=r.getAttribute("Target")});
+for(var s of tg(wb,"sheet")){var id=s.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id")||s.getAttribute("r:id"),t=to[id]||"",x=await get(t.charAt(0)==="/"?t.slice(1):"xl/"+t);if(!x)continue;var rows=[];
+tg(x,"row").forEach(function(r){var a=[];tg(r,"c").forEach(function(c){var k=0,ref=(c.getAttribute("r")||"").replace(/[0-9]/g,""),ty=c.getAttribute("t"),w=tg(c,"v")[0];for(var j=0;j<ref.length;j++)k=k*26+ref.charCodeAt(j)-64;k=ref?k-1:a.length;a[k]=ty==="s"&&w?S[+w.textContent]||"":ty==="inlineStr"?tx(c):w?w.textContent:""});if(a.some(function(y){return String(y||"").trim()}))rows.push(a)});
+if(rows.length)out.push({n:s.getAttribute("name"),rows:rows})}return out}
+function readC(t){var d=(t.split(/\r?\n/)[0].match(/;/g)||[]).length?";":",",rows=[],r=[],c="",Q=false;t=t.replace(/^\ufeff/,"");for(var i=0;i<t.length;i++){var h=t[i];if(Q){if(h==='"'){if(t[i+1]==='"'){c+=h;i++}else Q=false}else c+=h}else if(h==='"')Q=true;else if(h===d){r.push(c);c=""}else if(h==="\n"){r.push(c);rows.push(r);r=[];c=""}else if(h!=="\r")c+=h}r.push(c);rows.push(r);
+rows=rows.filter(function(a){return a.some(function(y){return y.trim()})});return rows.length?[{n:"الملف",rows:rows}]:[]}
+q("edxb").onclick=function(){q("edx").click()};
+q("edx").onchange=function(){var f=this.files[0],my=turn;if(!f)return;xlOff();if(!/[.](xlsx|csv)$/i.test(f.name)){q("edxm").textContent="افتح الملف في إكسل واحفظه بصيغة xlsx ثم جرب مرة ثانية";return}
+q("edxm").textContent="جارٍ قراءة الملف...";f.arrayBuffer().then(function(b){return /csv$/i.test(f.name)?readC(new TextDecoder().decode(b)):readX(b)}).then(function(w){if(my!==turn||!ec)return;if(!w.length){q("edxm").textContent="الملف فاضي";return}
+xb=w;q("edxm").textContent="";var s=q("xs");s.textContent="";w.forEach(function(x,i){s.add(new Option(x.n,i))});q("xl").hidden=false;xsheet()})["catch"](function(){q("edxm").textContent="ما قدرت أقرأ الملف. تأكد إنه xlsx وبدون كلمة سر"})};
+function ce(r,k){return String(r[k]==null?"":r[k]).trim().replace(/\s+/g," ")}
+function isH(t){return /^(ال)?(اسم|أسم|إسم)|الاسم|اسم الموظف|^(full |employee )?name/i.test(t)}
+function namey(t){return t.length>2&&!/\d/.test(t)&&/[\u0621-\u064aA-Za-z]{2}/.test(t)}
+function xsheet(){var w=xb[q("xs").value||0].rows,n=0,hr=-1,hc=-1;w.forEach(function(r){n=Math.max(n,r.length)});
+for(var i=0;i<Math.min(w.length,15)&&hr<0;i++)for(var k=0;k<n;k++)if(isH(ce(w[i],k))){hr=i;hc=k;break}
+if(hc<0){var best=0;for(k=0;k<n;k++){var z=w.filter(function(r){var t=ce(r,k);return namey(t)&&t.indexOf(" ")>0}).length;if(z>best){best=z;hc=k}}}
+xb.hr=hr;var a=q("xn"),b=q("xp");a.textContent=b.textContent="";b.add(new Option("بدون",""));for(k=0;k<n;k++){var L="",m=k+1;while(m){L=String.fromCharCode(65+(m-1)%26)+L;m=Math.floor((m-1)/26)}var t=L+(hr>=0&&ce(w[hr],k)?": "+ce(w[hr],k).slice(0,30):"");a.add(new Option(t,k));b.add(new Option(t,k))}
+a.value=Math.max(0,hc);for(k=0;hr>=0&&k<n;k++)if(/كلمة (ال)?سر|كلمة المرور|password/i.test(ce(w[hr],k)))b.value=k;xrows()}
+function xrows(){var w=xb[q("xs").value].rows.slice(xb.hr+1),c=+q("xn").value,pc=q("xp").value,seen={},R=q("xr"),dup=0;R.textContent="";xb.pick=[];
+w.forEach(function(r){var n=ce(r,c).slice(0,60),k="n"+nn(n);if(!namey(n)||isH(n)&&n.length<14||seen[k])return;seen[k]=1;if(hasName(n)){dup++;return}var o={n:n,pass:pc===""?"":ce(r,+pc).slice(0,40),on:true};xb.pick.push(o);var l=el("label","sw"),i=el("input");i.type="checkbox";i.checked=true;i.onchange=function(){o.on=i.checked;xcount()};l.appendChild(el("span","",n));l.appendChild(i);R.appendChild(l)});
+if(!xb.pick.length)R.appendChild(el("p","hint",dup?"كل الأسماء موجودة من قبل":"ما لقيت أسماء في هذا العمود. اختر عمود ثاني"));else if(dup)R.appendChild(el("p","hint",dup+" موجود من قبل وما راح يتكرر"));xcount()}
+function xcount(){var n=xb.pick.filter(function(o){return o.on}).length;q("xa").textContent="إضافة "+n+" اسم";q("xa").disabled=!n}
+q("xs").onchange=xsheet;q("xn").onchange=q("xp").onchange=xrows;q("xc").onclick=xlOff;
+q("xa").onclick=function(){var l=xb.pick.filter(function(o){return o.on});l.forEach(function(o){ec[AD].people.push({n:o.n,pass:o.pass})});xlOff();touch();draw2();q("edxm").textContent="انضاف "+l.length+" اسم. اضغط حفظ التعديلات"};
+
 var data=null,mt=0;
-function dr(n){return /^د[. ]/.test(n)?n:"د. "+n}
+function doc(){return AD==="doc"}
+function dr(n){return !doc()||/^د[. ]/.test(n)?n:"د. "+n}
 function mk(ok){return google.script.run.withSuccessHandler(ok).withFailureHandler(function(){mt++;q("amt").textContent="تعذر التحميل. اضغط تحديث"})}
 function miss(){var my=++mt,d=iso(today()),names=null,sent=null;q("aml").textContent=q("amn").textContent="";q("amc").hidden=true;q("amt").textContent="جارٍ التحميل...";
 function done(){if(my!==mt||!names||!sent)return;var m=names.filter(function(n){return sent.indexOf(n)<0});q("amn").textContent=m.length+" من "+names.length;
-if(!names.length){q("amn").textContent="";q("amt").textContent="قائمة الأطباء فاضية في الشيت";return}
-if(!m.length){q("amt").textContent="كل الأطباء أرسلوا اليوم";return}
+if(!names.length){q("amn").textContent="";q("amt").textContent="ما فيه أسماء. أضفها من تعديل الموقع";return}
+if(!m.length){q("amt").textContent="الكل أرسل اليوم";return}
 q("amt").textContent="اضغط على اسم من هو مجاز أو غير مناوب لاستبعاده من الرسالة";q("amc").hidden=false;q("amc").textContent="نسخ رسالة التذكير";
 m.forEach(function(n){var b=el("button","ab",dr(n));b.type="button";b.setAttribute("aria-pressed","true");b.onclick=function(){b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));q("amc").textContent="نسخ رسالة التذكير"};q("aml").appendChild(b)})}
-mk(function(r){names=r.names||[];done()}).siteInit();
-mk(function(r){if(my!==mt)return;if(r.error){mt++;q("amt").textContent=r.error;return}sent=r.doctors.map(function(x){return x.name});done()}).adminStats(code,d,d)}
+mk(function(r){names=r[AD].people.map(function(p){return p.n});done()}).cfgGet();
+mk(function(r){if(my!==mt)return;if(r.error){mt++;q("amt").textContent=r.error;return}sent=r.doctors.map(function(x){return x.name});done()}).deptStats(code,AD,d,d)}
 q("amr").onclick=function(){miss()};
 q("amc").onclick=function(){var l=[].filter.call(q("aml").children,function(b){return b.getAttribute("aria-pressed")==="true"}).map(function(b){return "- "+b.textContent}),B=q("amc");
 if(!l.length){B.textContent="اختر اسمًا واحدًا على الأقل";return}
@@ -274,16 +379,16 @@ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeT
 function grid(r){
 var t=q("agrid");t.textContent="";
 function row(c,k,h){var e=el("tr",k);c.forEach(function(x){e.appendChild(el(h?"th":"td","",x))});t.appendChild(e)}
-row(["#","اسم الطبيب"].concat(F,["Total"]),"h",true);
+row(["#",doc()?"اسم الطبيب":"الاسم"].concat(F,["Total"]),"h",true);
 r.doctors.forEach(function(d,i){row([i+1,d.name].concat(d.v,[sum(d.v)]),"")});
 row(["","الإجمالي"].concat(r.totals,[sum(r.totals)]),"s");
 }
-function pick(r){var s=q("adoc"),old=s.value;data=r;s.textContent="";s.add(new Option("كل الأطباء",""));r.doctors.forEach(function(d){s.add(new Option(d.name,d.name))});s.value=old;if(s.selectedIndex<0)s.value="";summary()}
+function pick(r){var s=q("adoc"),old=s.value;data=r;s.textContent="";s.add(new Option(doc()?"كل الأطباء":"كل التمريض",""));r.doctors.forEach(function(d){s.add(new Option(d.name,d.name))});s.value=old;if(s.selectedIndex<0)s.value="";summary()}
 q("adoc").onchange=function(){summary()};
 function summary(){
 var n=q("adoc").value,d=data.doctors.filter(function(x){return x.name===n})[0],v=d?d.v:data.totals;
 var s=q("asum");s.textContent="";s.appendChild(line(d?"إجمالي "+n:"الإجمالي",sum(v)," t"));
-F.slice(0,v.length).forEach(function(f,i){if(i===0)s.appendChild(el("h2","","التطعيمات"));if(i===3)s.appendChild(el("h2","","المؤشرات"));s.appendChild(line(f,v[i]))});
+F.slice(0,v.length).forEach(function(f,i){if(i===0||G[i]!==G[i-1])s.appendChild(el("h2","",G[i]));s.appendChild(line(f,v[i]))});
 charts();
 }
 // الرسوم البيانية
@@ -294,11 +399,11 @@ function dm(s){var p=s.split("-");return +p[2]+"/"+ +p[1]}
 function compare(a,b){var A=new Date(a+"T00:00:00Z"),Z=new Date(b+"T00:00:00Z"),n=Math.ceil((Math.round((Z-A)/864e5)+1)/7)*7;
 var p={a:a,b:b,pa:iso(add(A,-n)),pb:iso(add(Z,-n)),r:null,bad:false};prev=p;
 function end(r){if(prev!==p)return;if(!r||r.error)p.bad=true;else p.r=r;if(data)charts()}
-google.script.run.withSuccessHandler(end).withFailureHandler(function(){end()}).adminStats(code,p.pa,p.pb)}
+google.script.run.withSuccessHandler(end).withFailureHandler(function(){end()}).deptStats(code,AD,p.pa,p.pb)}
 function trend(){var my=cg,t=today(),s0=add(t,-t.getUTCDay()),left=6,w=weeks={list:[],ready:false,bad:false};
 for(var k=5;k>=0;k--)(function(k){var s=add(s0,-7*k),o={a:iso(s),now:k===0,r:null};w.list.push(o);
 function end(r){if(my!==cg)return;if(!r||r.error)w.bad=true;else o.r=r;if(!--left){w.ready=true;if(data)charts();if(w.bad)weeks=null}}
-google.script.run.withSuccessHandler(end).withFailureHandler(function(){end()}).adminStats(code,o.a,iso(k?add(s,6):t))})(k)}
+google.script.run.withSuccessHandler(end).withFailureHandler(function(){end()}).deptStats(code,AD,o.a,iso(k?add(s,6):t))})(k)}
 function key(p,c,t){var e=el("span"),i=el("i");i.style.background=c;e.appendChild(i);e.appendChild(document.createTextNode(t));p.appendChild(e)}
 function charts(){
 var W=q("cw"),w=weeks;
@@ -323,14 +428,14 @@ var M=24,N=46,D=230,C=100,H=44,T=92,HH=58,W=M*2+N+D+C*(F.length+1),R=r.doctors.l
 var c=document.createElement("canvas"),k=2;c.width=W*k;c.height=Y*k;var g=c.getContext("2d");g.scale(k,k);
 g.fillStyle="#fff";g.fillRect(0,0,W,Y);g.textBaseline="middle";g.textAlign="center";
 function txt(t,x,y,s,col,bold,rtl,max){g.direction=rtl?"rtl":"ltr";g.fillStyle=col;g.font=(bold?"bold ":"")+s+"px Tahoma,Arial,sans-serif";g.fillText(t,x,y,max)}
-txt("إحصائيات الأطباء",W/2,34,26,"#12284c",true,true);
+txt(doc()?"إحصائيات الأطباء":"إحصائيات التمريض",W/2,34,26,"#12284c",true,true);
 txt(a===b?a:a+"  -  "+b,W/2,68,17,"#4a5a78",false,false);
 function row(y,h,bg,cells,col,bold,size){
 g.fillStyle=bg;g.fillRect(M,y,W-M*2,h);var x=W-M;
 cells.forEach(function(t,i){var w=i===0?N:i===1?D:C;x-=w;g.strokeStyle="#c9d3e2";g.strokeRect(x,y,w,h);
 var L=y===T&&i>1?String(t).split(" "):[String(t)];
 L.forEach(function(s,j){txt(s,x+w/2,y+h/2+(j-(L.length-1)/2)*18,size,s==="0"&&!bold?"#94a0b5":col,bold||i===1||i===cells.length-1,i===1,w-10)})})}
-row(T,HH,"#12284c",["#","اسم الطبيب"].concat(F,["Total"]),"#fff",true,14);
+row(T,HH,"#12284c",["#",doc()?"اسم الطبيب":"الاسم"].concat(F,["Total"]),"#fff",true,14);
 r.doctors.forEach(function(d,i){row(T+HH+H*i,H,i%2?"#f1f5fa":"#fff",[i+1,d.name].concat(d.v,[sum(d.v)]),"#12284c",false,17)});
 row(T+HH+H*R,H,"#dfe9f5",["","الإجمالي"].concat(r.totals,[sum(r.totals)]),"#12284c",true,17);
 return c}
@@ -341,47 +446,14 @@ q("adl").onclick=function(){if(!canvas)return;canvas.toBlob(function(b){var u=UR
 <form id="f" novalidate><div class="card cap" id="moved" style="margin-top:12px" hidden><div>هذا رابطنا الجديد. احفظه أو أضفه للشاشة الرئيسية</div><button id="mvok" class="ab" type="button">تمام</button></div><div id="rows"></div><div id="bar"><p id="msg" class="er" role="alert"></p><div><div class="t"><p id="tot" aria-live="polite"></p><p id="left"></p></div><button id="send" class="big" type="submit">إرسال</button></div></div></form>
 <div id="done"><div class="hd"><h2 id="dh" tabindex="-1"></h2><p class="g" id="dm"></p><p class="now"></p></div><div class="pad">
 <div class="card cap"><div><b>سجّلت اليوم</b></div><strong id="cnt"></strong></div>
-<div class="card" id="week"><div class="cap"><div><b>إنجاز المركز هذا الأسبوع</b></div><strong id="wall"></strong></div><div class="cells" id="cells"></div></div>
+<div class="card" id="week"><div class="cap"><div><b id="wkt">إنجاز المركز هذا الأسبوع</b></div><strong id="wall"></strong></div><div class="cells" id="cells"></div></div>
 <div class="card cap" id="best"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path fill="#e9a92f" d="M12 2l3 6.6 7.1.8-5.3 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.9 9.4 9 8.6z"/></svg><div><b>أكثر إحصائيات هذا الأسبوع</b><p id="bn"></p></div><strong id="bt"></strong></div>
 <p id="thx"></p><button id="edit" class="line" type="button">تعديل</button><button id="again" class="line" type="button">إرسال إحصائية أخرى</button></div></div>
 <section id="tools" dir="ltr" lang="en"><div class="th"><h2 id="th" tabindex="-1">Medical Calculators</h2><button id="tback" type="button">Back</button></div><div class="tabs" id="ttabs"></div><div class="card" id="tbox"></div></section>
-<section id="med" lang="en"><div class="th"><h2 id="mh" tabindex="-1">Medications Doses</h2><button id="mback" type="button">Back</button></div><div id="mbox" dir="ltr"></div></section>
-<template id="mtpl"><style>
-:host{color-scheme:light;--btn:#17456a;--ink:#10304a;--mid:#5f97bd;--line:#b9d6e8;--soft:#e3f0f8;--r:18px}
-*{box-sizing:border-box;min-width:0}
-.sub{text-align:center;margin:4px 0 18px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;min-height:48px;border:1px solid var(--btn);border-radius:var(--r);background:#fff}
-button,.card{color:var(--ink)}
-button[aria-pressed=true]{background:var(--btn);color:#fff;font-weight:700}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
-label{display:block;font-weight:700;margin:12px 0 4px}
-label:first-child{margin-top:0}
-input:not([type=checkbox]),select{width:100%;height:50px;padding:0 12px;border:1px solid var(--mid);border-radius:14px;background:#fff}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:14px}
-.chk input{width:22px;height:22px;flex:none;margin-top:2px}
-:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
-.big{font-size:25px;font-weight:700;line-height:1.35;direction:ltr;text-align:left;margin:0}
-.en{direction:ltr;text-align:left;margin:6px 0}
-.warn{background:#fff3dc;border:1px solid #d99a2b;border-radius:14px;padding:10px 12px;margin:10px 0 0}
-.stop{background:#fde8e4;border-color:#c2543d}
-.src{font-size:14px;margin:12px 0 0}
-a{color:#17456a}
-.foot{font-size:14px;text-align:center}
-[hidden]{display:none!important}
-</style>
-<p class="sub">Trial version for review. Not for patient use.</p>
-<div class="tabs" id="tabs"><button data-t="ped">Pediatrics</button><button data-t="adult">Adults / renal</button><button data-t="ins">Insulin</button></div>
-<div class="card" id="form"></div>
-<div class="card" id="out" aria-live="polite"></div>
-<p class="foot">Supports, but does not replace, clinical judgment.<br>Nothing you enter is saved or sent.</p>
-</template>
 <footer>Done by Dr. Majed Alamri</footer>
 </main><script>
 (function(){
-var NAMES=[],F=window.FIELDS,zeroOk=false,name="",id="",sent=false,G="";
+var NAMES=[],F=[],D="doc",CFG=null,pass="",zeroOk=false,name="",id="",sent=false,G="";
 var $=function(i){return document.getElementById(i)},B=document.body,R=document.documentElement.style;
 var all=function(q,fn){[].forEach.call(document.querySelectorAll(q),fn)};
 var IND=[["Single initial dose",["Age ≥ 60 years, especially: chronic heart or lung disease, immunocompromised patients, nursing home residents"],["Protection lasts at least 2 years. Confirm current local policy before repeat vaccination."]],
@@ -446,38 +518,70 @@ wx("، "+Math.round(j.current.temperature_2m)+"° "+wtxt(c,j.current.is_day))})[
 function norm(s){return s.trim().replace(/^د[. ] */,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ +/g," ")}
 var N=$("name"),O=$("other");
 
-function pickd(){O.hidden=N.value!=="+"}
+function pickd(){O.hidden=N.value!=="+";var p=CFG&&P(N.value);$("pwb").hidden=!(p&&p.p);$("pw").value=""}
 N.onchange=function(){pickd();$("nerr").textContent="";if(!O.hidden)O.focus()};
 O.oninput=function(){$("nerr").textContent=""};
+function P(n){return CFG[D].people.filter(function(p){return p.n===n})[0]}
 function find(v){v=norm(v);if(!v)return "";var a=NAMES.filter(function(x){return norm(x)===v});if(a.length)return a[0];
 a=NAMES.filter(function(x){var w=norm(x).split(" ");return v.split(" ").every(function(y){return w.indexOf(y)>=0})});return a.length===1?a[0]:""}
 function fill(wait){
 var keep=N.value;N.textContent="";
 var ph=new Option(wait?"جارٍ تحميل الأسماء...":"اختر اسمك","");ph.disabled=true;N.add(ph);
-NAMES.forEach(function(x){N.add(new Option(x,x))});if(!wait)N.add(new Option("اسمي غير موجود","+"));
+NAMES.forEach(function(x){N.add(new Option(x,x))});if(!wait&&CFG.show.other)N.add(new Option("اسمي غير موجود","+"));
 N.value=keep||"";
-if(!N.value){try{N.value=find(localStorage.getItem("doctor")||"")}catch(e){}}
+if(!N.value){try{N.value=find(localStorage.getItem(lk())||"")}catch(e){}}
 if(N.selectedIndex<0)N.value="";
-if(!wait&&!NAMES.length)N.value="+";
-N.hidden=!wait&&!NAMES.length;pickd()}
-try{NAMES=JSON.parse(localStorage.getItem("names")||"[]")}catch(e){}
-if(!Array.isArray(NAMES))NAMES=[];
-fill(!NAMES.length);
-google.script.run.withSuccessHandler(function(r){var a=JSON.stringify(r.names||[]);if(r.names&&r.names.length&&a===JSON.stringify(NAMES))return;
-NAMES=r.names||[];try{localStorage.setItem("names",a)}catch(e){}fill()}).withFailureHandler(function(){if(!NAMES.length)fill()}).siteInit();
+if(!wait&&!NAMES.length&&CFG.show.other)N.value="+";
+N.hidden=!wait&&!NAMES.length&&CFG.show.other;pickd()}
+function lk(){return D==="doc"?"doctor":"nurse"}
+// الأسماء والبنود وكلمات السر يعدلها المسؤول الأول من لوحة الإدارة
+var loaded=false;
+function good(c){return c&&c.show&&["doc","nur"].every(function(k){return c[k]&&Array.isArray(c[k].people)&&Array.isArray(c[k].fields)})}
+try{CFG=JSON.parse(localStorage.getItem("cfg")||"null")}catch(e){}
+if(good(CFG))loaded=true;else CFG={show:{calc:1,week:1,best:1},doc:{people:[],fields:FIELDS.map(function(f,i){return {k:f,n:f,g:i<3?"التطعيمات":"الفحوصات"}})},nur:{people:[],fields:[]}};
+function useCfg(c){if(!good(c))return;var same=loaded&&JSON.stringify(c)===JSON.stringify(CFG);loaded=true;if(same)return;CFG=c;try{localStorage.setItem("cfg",JSON.stringify(c))}catch(e){}dept(D)}
+window.setCfg=useCfg;window.siteShow=function(){return CFG.show};
+function deptOn(d){var c=CFG[d];return c.fields.length&&(c.people.length||CFG.show.other||!loaded)}
+function dept(d){if(d!==D){name="";id="";pass="";N.value=""}D=d;NAMES=CFG[d].people.map(function(p){return p.n});
+$("doch").textContent=d==="doc"?"الأطباء":"التمريض";$("topen").hidden=d!=="doc"||!CFG.show.calc;$("wkt").textContent=(d==="doc"?"إنجاز المركز":"إنجاز التمريض")+" هذا الأسبوع";
+build();fill(!loaded)}
 // داخل الرابط القديم: كل زر ينقل للموقع نفسه ويفتح المكان المطلوب
 var FR=window.top!==window.self;
 function out(h){var u=location.origin+"/"+h;try{window.top.location.href=u}catch(e){window.open(u,"_blank")}}
-if(FR)document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#topen,#mopen,#aopen,#iopen");if(!b)return;e.preventDefault();e.stopImmediatePropagation();out(b.id==="iopen"?"":"#go="+b.id)},true);
+if(FR)document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#topen,#aopen,#iopen");if(!b)return;e.preventDefault();e.stopImmediatePropagation();out(b.id==="iopen"?"":"#go="+b.id)},true);
 $("wf").onsubmit=function(e){e.preventDefault();var v=N.value;
 if(!v){$("nerr").textContent="اختر اسمك أولًا";N.focus();return}
 if(v==="+"){v=O.value.trim().replace(/ +/g," ");if(!v){$("nerr").textContent="اكتب اسمك أولًا";O.focus();return}v=find(v)||v}
 if(FR){try{localStorage.setItem("doctor",v)}catch(x){}out("#dr="+encodeURIComponent(v));return}
-if(v!==name||!id){if(name&&v!==name)zero();newId()}
-name=v;try{localStorage.setItem("doctor",v)}catch(x){}enter()};
-function dr(n){return /^د[. ]/.test(n)?n:"د. "+n}
+var p=P(v),w=$("pw").value;
+function go(){if(v!==name||!id){if(name&&v!==name)zero();newId()}name=v;pass=w;$("pw").value="";try{localStorage.setItem(lk(),v)}catch(x){}enter()}
+if(!p||!p.p)return go();
+if(!w){$("pwb").hidden=false;$("nerr").textContent="اكتب كلمة السر";$("pw").focus();return}
+var b=$("wgo"),d=D;b.disabled=true;b.textContent="جارٍ التحقق...";
+function end(m){b.disabled=false;b.textContent="دخول";if(d!==D||B.getAttribute("data-s")!=="1"||$("doc").hidden)return;if(m)$("nerr").textContent=m;else go()}
+google.script.run.withSuccessHandler(function(r){end(r.error)}).withFailureHandler(function(){end("تعذر الدخول. تأكد من الاتصال وحاول مرة ثانية")}).personLogin(D,v,w)};
+$("pw").oninput=function(){$("nerr").textContent=""};
+function dr(n){return D!=="doc"||/^د[. ]/.test(n)?n:"د. "+n}
 function enter(){$("who").textContent=dr(name);document.querySelector("header .g").textContent=G+"، يومك سعيد";$("send").textContent=sent?"حفظ التعديل":"إرسال";step("2");$("who").focus({preventScroll:true})}
-$("back").onclick=function(){step("1")};
+// الأقسام الثلاثة في الصفحة الأولى
+function pane(p){["hom","doc","nur"].forEach(function(x){$(x).hidden=x!==p})}
+window.pane=pane;
+function sec(p){pane(p);scrollTo(0,0);$(p+"h").focus({preventScroll:true})}
+var SEC=[{id:"sdoc",n:"الأطباء",go:function(){dept("doc");sec("doc")},i:"<path d='M6 3H4v6a5 5 0 0 0 10 0V3h-2M9 14v2a5 5 0 0 0 10 0v-2'/><circle cx='19' cy='12' r='2'/>"},
+{id:"snur",n:"التمريض",go:function(){if(deptOn("nur")){dept("nur");sec("doc")}else sec("nur")},i:"<path d='M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.4c0 6.200-8.500 11.100-8.500 11.100z'/><path d='M12 10v5M9.500 12.500h5'/>"},
+{id:"sadm",n:"الإدارة",go:function(){$("aopen").click()},i:"<path d='M4 4v16h16M8.500 16v-4M13 16V8M17.500 16v-6'/>"}];
+var still=matchMedia("(prefers-reduced-motion: reduce)");
+function anim(e,k,o){if(e.animate&&!still.matches)e.animate(k,o)}
+SEC.forEach(function(x){var b=el("button");b.id=x.id;b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+x.i+"</svg>";b.appendChild(el("span","",x.n));b.onclick=x.go;
+function to(v){if(still.matches)return;b.style.transition="transform .18s ease-out";b.style.transform=v}
+b.onpointerenter=function(e){if(e.pointerType==="mouse")to("translateY(-6px)")};
+b.onpointerdown=function(){to("scale(.96)")};
+b.onpointerup=b.onpointerleave=b.onpointercancel=function(){to("")};
+$("secs").appendChild(b)});
+function enterSecs(){[].forEach.call($("secs").children,function(b,i){b.style.transform="";anim(b,[{opacity:0,transform:"translateY(24px)"},{opacity:1,transform:"none"}],{duration:380,delay:i*90,easing:"cubic-bezier(.2,.8,.3,1)",fill:"backwards"})})}
+enterSecs();
+all(".home",function(b){b.onclick=function(){pane("hom");scrollTo(0,0);enterSecs()}});
+$("back").onclick=function(){pane("doc");step("1")};
 var inputs=[],cards=[];
 function val(i){var v=parseInt(i.value,10);return isNaN(v)||v<0?0:Math.min(v,999)}
 function sum(){return inputs.reduce(function(a,i){return a+val(i)},0)}
@@ -488,39 +592,43 @@ function stop(){clearTimeout(h)}
 b.onpointerdown=function(e){held=false;if(e.button)return;stop();var w=180;h=setTimeout(function go(){held=true;fn();tot();w=Math.max(55,w*.9);h=setTimeout(go,w)},420)};
 b.onpointerup=b.onpointercancel=b.onpointerleave=stop;b.oncontextmenu=function(e){e.preventDefault()};window.addEventListener("blur",stop);
 b.onclick=function(e){if(held&&e.detail){held=false;return}held=false;fn();tot()};return b}
-F.forEach(function(f,k){
-if(k===0)$("rows").appendChild(el("h2","","التطعيمات"));if(k===3)$("rows").appendChild(el("h2","","الفحوصات"));
-var c=el("div","card"),r=el("div","row"),l=el("label","",f),s=el("div","stp"),i=el("input");l.htmlFor=i.id="f"+k;i.inputMode="numeric";i.value="0";
+function build(){var keep={};F.forEach(function(f,k){keep[f.k]=inputs[k].value});var sig=JSON.stringify(CFG[D].fields)+D;if(sig===build.s)return;if(build.s&&build.s.slice(-3)!==D)keep={};build.s=sig;
+F=CFG[D].fields;inputs=[];cards=[];$("rows").textContent="";var last=null;
+F.forEach(function(x0,k){var f=x0.n;if(x0.g!==last){last=x0.g;$("rows").appendChild(el("h2","",last))}
+var c=el("div","card"),r=el("div","row"),l=el("label","",f),s=el("div","stp"),i=el("input");l.htmlFor=i.id="f"+k;i.inputMode="numeric";i.value=keep[x0.k]||"0";
 i.onfocus=function(){i.select()};i.oninput=tot;i.onblur=function(){i.value=val(i)};
 s.appendChild(btn("+","Increase "+f,"p",function(){i.value=Math.min(999,val(i)+1)}));s.appendChild(i);s.appendChild(btn("−","Decrease "+f,"",function(){i.value=Math.max(0,val(i)-1)}));
 r.appendChild(l);r.appendChild(s);c.appendChild(r);inputs.push(i);cards.push(c);
-var x=IND[k];if(x){var t=el("button","ind","Indications for vaccine"),b=el("div","ib"),u=el("ul");t.type="button";b.id="ib"+k;b.hidden=true;t.setAttribute("aria-expanded","false");t.setAttribute("aria-controls",b.id);
+var x=D==="doc"?IND[FIELDS.slice(0,3).indexOf(x0.k)]:null;if(x){var t=el("button","ind","Indications for vaccine"),b=el("div","ib"),u=el("ul");t.type="button";b.id="ib"+k;b.hidden=true;t.setAttribute("aria-expanded","false");t.setAttribute("aria-controls",b.id);
 b.appendChild(el("b","",x[0]));x[1].forEach(function(q){u.appendChild(el("li","",q))});b.appendChild(u);x[2].concat(["Saudi MOH / Wiqaya summary. Check local protocol and contraindications."]).forEach(function(q){b.appendChild(el("p","",q))});
 t.onclick=function(){b.hidden=!b.hidden;t.setAttribute("aria-expanded",String(!b.hidden))};c.appendChild(t);c.appendChild(b)}
-$("rows").appendChild(c)});tot();
+$("rows").appendChild(c)});tot()}
+dept("doc");
+google.script.run.withSuccessHandler(useCfg).withFailureHandler(function(){if(!loaded)$("nerr").textContent="تعذر تحميل الأسماء. تأكد من الاتصال وحدّث الصفحة"}).cfgGet();
 $("f").onsubmit=function(e){e.preventDefault();var v=inputs.map(val);
 if(!zeroOk&&!sum()){zeroOk=true;$("msg").textContent="كل الأعداد صفر. إذا كان صحيحًا اضغط إرسال مرة ثانية";return}
 $("msg").textContent="";$("send").disabled=true;$("send").textContent="جارٍ الإرسال...";
 function back(){$("send").disabled=false;$("send").textContent=sent?"حفظ التعديل":"إرسال"}
-google.script.run.withSuccessHandler(function(r){var ed=sent;r=r||{};sent=true;back();
+google.script.run.withSuccessHandler(function(r){r=r||{};if(r.error){back();if(r.auth){step("1");pane("doc");pickd();$("nerr").textContent=r.error}else $("msg").textContent=r.error;return}var ed=sent;sent=true;back();
 $("dh").textContent="شكرًا "+dr(name);$("dm").textContent=ed?"تم حفظ التعديل":"وصلت إحصائيتك";$("cnt").textContent=r.today!==undefined?r.today:sum();
-var w=r.week,t=r.top;$("week").hidden=!w;$("best").hidden=!t;
-if(w){$("wall").textContent=w[0]+w[1]+w[2]+w[3];$("cells").textContent="";["A1c","Lipids","تطعيمات","أخرى"].forEach(function(l,i){var d=el("div");d.appendChild(el("b","",w[i]));d.appendChild(document.createTextNode(l));$("cells").appendChild(d)})}
+var w=CFG.show.week?r.week:null,t=CFG.show.best?r.top:null;$("week").hidden=!w;$("best").hidden=!t;
+if(w){var ks=F.map(function(f){return f.k}),W=0,ce=[];ks.forEach(function(k){W+=w[k]||0});$("wall").textContent=W;$("cells").textContent="";if(ks.indexOf("A1c")>=0&&ks.indexOf("Lipids")>=0&&F.some(function(f){return f.g==="التطعيمات"})){var vc=0;F.forEach(function(f){if(f.g==="التطعيمات")vc+=w[f.k]||0});ce=[["A1c",w.A1c],["Lipids",w.Lipids],["تطعيمات",vc]]}else ce=F.map(function(f){return [f.n,w[f.k]||0]}).sort(function(a,b){return b[1]-a[1]}).slice(0,F.length>4?3:4);var rs=W-ce.reduce(function(a,c){return a+c[1]},0);if(F.length>ce.length)ce.push(["أخرى",rs]);ce.forEach(function(c){var l=c[0],d=el("div");d.appendChild(el("b","",c[1]));d.appendChild(document.createTextNode(l));$("cells").appendChild(d)})}
 if(t){$("bn").textContent=dr(t.name);$("bt").textContent=t.total}
-$("thx").textContent=v[4]||v[5]?"الكشف المبكر ينقذ حياة، يعطيك العافية":v[0]||v[1]||v[2]?"تطعيماتك اليوم حماية لمرضاك":sum()?"يعطيك العافية، كل فحص تسجله يفرق مع مريض":"شكرًا لالتزامك بالتسجيل";
+function vs(q){return F.some(function(f,i){return v[i]&&q(f)})}
+$("thx").textContent=D==="doc"&&vs(function(f){return f.k==="Mammogram"||f.k==="FIT"})?"الكشف المبكر ينقذ حياة، يعطيك العافية":D==="doc"&&vs(function(f){return f.g==="التطعيمات"})?"تطعيماتك اليوم حماية لمرضاك":sum()?"يعطيك العافية، كل فحص تسجله يفرق مع مريض":"شكرًا لالتزامك بالتسجيل";
 step("3");$("dh").focus({preventScroll:true})})
 .withFailureHandler(function(x){back();$("msg").textContent=/expired/.test(String(x&&x.message))?"انتهت مدة التعديل. تواصل مع المسؤول لتصحيح الرقم":"ما انحفظت. تأكد من الاتصال وحاول مرة ثانية"})
-.saveStats(name,v,id,sent)};
+.saveDept(D,name,v.reduce(function(o,x,i){o[F[i].k]=x;return o},{}),id,sent,pass)};
 $("edit").onclick=enter;
 $("again").onclick=function(){zero();newId();enter()};
 // القادم من الرابط القديم: يصل اسمه بعد # فتفتح صفحته مباشرة
 $("mvok").onclick=function(){$("moved").hidden=true;try{localStorage.setItem("moved","1")}catch(e){}};
-(function(){var m=/^#go=(topen|mopen|aopen)$/.exec(location.hash);if(!m)return;history.replaceState(null,"",location.pathname+location.search);document.addEventListener("DOMContentLoaded",function(){$(m[1]).click()})})();
+(function(){var m=/^#go=(topen|aopen)$/.exec(location.hash);if(!m)return;history.replaceState(null,"",location.pathname+location.search);document.addEventListener("DOMContentLoaded",function(){$(m[1]).click()})})();
 (function(){var m=/^#dr=(.+)$/.exec(location.hash),v="";if(!m)return;history.replaceState(null,"",location.pathname+location.search);
 try{v=decodeURIComponent(m[1])}catch(e){return}v=v.trim().replace(/ +/g," ").slice(0,60);if(!v)return;v=find(v)||v;
 var seen="";try{seen=localStorage.getItem("moved");localStorage.setItem("doctor",v)}catch(e){}
-$("moved").hidden=!!seen;name=v;newId();fill(!NAMES.length);enter()})();
-new MutationObserver(function(){if($("adm").hidden)step("1");else{$("who").textContent="إحصائيات الأطباء";step("a")}}).observe($("adm"),{attributes:true,attributeFilter:["hidden"]});
+$("moved").hidden=!!seen;name=v;newId();fill(!loaded);enter()})();
+new MutationObserver(function(){if($("adm").hidden)step("1");else{$("who").textContent="الإدارة";step("a")}}).observe($("adm"),{attributes:true,attributeFilter:["hidden"]});
 })();
 </script><script>
 (function(){
@@ -578,113 +686,8 @@ c:function(){var a=num("pag");if(a===null)return show();if(bad(a,18,120))return 
 s:"For community-acquired pneumonia in adults. Also consider oxygen saturation and overall condition. Source: Lim, Thorax 2003"}];
 function open(k){[].forEach.call(q("ttabs").children,function(b,i){b.setAttribute("aria-pressed",String(i===k))});var b=q("tbox");b.textContent="";T[k].f(b);var o=el("div");o.id="tout";o.setAttribute("aria-live","polite");b.appendChild(o);b.appendChild(el("p","src",T[k].s));b.appendChild(el("p","src","Decision support only, not a substitute for clinical assessment. Values are not saved or sent"));b.oninput=b.onchange=T[k].c;if(window.smooth)smooth(o)}
 T.forEach(function(t,k){var b=el("button","",t.n);b.type="button";b.onclick=function(){open(k)};q("ttabs").appendChild(b)});
-q("topen").onclick=function(){open(0);B.setAttribute("data-s","t");scrollTo(0,0);q("th").focus({preventScroll:true})};
+q("topen").onclick=function(){pane("doc");open(0);B.setAttribute("data-s","t");scrollTo(0,0);q("th").focus({preventScroll:true})};
 q("tback").onclick=function(){q("tbox").textContent="";B.setAttribute("data-s","1");scrollTo(0,0)};
-})();
-</script><script>
-// Medications Doses
-(function(){
-const box=document.getElementById('mbox'),root=box.attachShadow({mode:'open'});
-root.appendChild(document.getElementById('mtpl').content.cloneNode(true));
-const DM=id=>'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid='+id;
-const MOH=['Saudi MOH protocol 2021','https://moh.gov.sa/Ministry/MediaCenter/Publications/Documents/MOH-Group-A-Streptococcal-Pharyngitis.pdf'];
-const S={
- para:['Children\'s Tylenol label',DM('46ddbfde-54ab-4373-b832-b9c0620b1e9d')],ibu:['Children\'s Motrin label',DM('f2609308-17bf-4bcb-84b2-d17f3fd35958')],
- amox:['Amoxicillin label',DM('992d7829-34d1-4c88-8a5c-1a92d001d194')],azi:['Azithromycin label',DM('1f539955-619f-4774-9424-2fd4df85bfa9')],
- ceph:['Cephalexin label',DM('06c2fb2e-0539-4f16-bac4-e15a575ca802')],cefu:['Cefuroxime label',DM('2c3d750b-bcc2-4b9d-bc9f-47cc043d4bb6')],
- cet:['Cetirizine label',DM('41d7af88-87b4-370e-e063-6294a90a8af6')],lor:['Children\'s Claritin label',DM('170061e9-e529-4ff0-e054-00144ff8d46c')],
- salb:['Ventolin HFA label',DM('f1e8b8d9-e3aa-45fd-9db3-1c288789d279')],met:['Metformin label',DM('48846f1d-54df-479f-9f24-4c9adb1f8829')],
- nit:['Nitrofurantoin label',DM('249123fe-4100-4d2e-b75c-c0e2819c7b5d')],cip:['Ciprofloxacin label',DM('15755a35-e29a-47c1-89ab-e6645bb3ade9')],
- gab:['Gabapentin label',DM('11645bd6-7cfe-49b2-9292-2e4b0dbb84ae')],allo:['Allopurinol label',DM('e3face45-f920-46a0-b707-6a66aa9735bd')],
- lan:['Lantus label',DM('d5e07a0c-7e14-4756-9152-9fea485d654a')],tre:['Tresiba label',DM('e8ccd2f4-6ba9-4839-87f8-4742dc9b1c17')],
- ada26:['ADA 2026','https://pmc.ncbi.nlm.nih.gov/articles/PMC12690185'],ada25:['ADA 2025 summary','https://diabetesed.net/wp-content/uploads/2024/12/ADA-2025-Instensifying-Injectable-Therapy_v2.pdf'],
- ihs:['IHS','https://www.ihs.gov/sites/diabetes/themes/responsive2017/display_objects/documents/algorithms/DmInsulinTherapy.pdf']};
-const down=(x,s)=>Math.floor(x/s+1e-9)*s, f=x=>String(+x.toFixed(2));
-const stop=t=>({stop:t});
-// weight bands from the OTC labels, lower limits in kg
-const band=(w,d)=>w<10.9||w>43.1?null:d[w<16.3?0:w<21.8?1:w<27.2?2:w<32.7?3:4];
-const otc=(d,every,max)=>p=>{if(p.age<2)return stop('Under 2 years: the label gives no dose. Physician decision.');if(p.age>=12)return stop('The label covers up to 11 years only.');const m=band(p.w,d);return m==null?stop('Weight is outside the label chart (10.9 to 43.1 kg).'):{mg:[m],freq:every,max}};
-const perkg=(o)=>p=>{if(p.age<o.min)return stop(o.minT);if(o.maxAge&&p.age>=o.maxAge)return stop(o.maxT);
- const n=o.n?o.n:+p.n;let cap=false;const mg=o.k.map(k=>{let x=k*p.w/(o.perDay?n:1);if(x>o.cap){x=o.cap;cap=true}return x});
- return{mg:mg[0]===mg[1]?[mg[0]]:mg,freq:o.freq(n),max:o.maxTxt,cap,second:o.second&&Math.min(o.second.k*p.w,o.second.cap),secondT:o.second&&o.second.t,note:o.note}};
-const PED={
- para:{n:'Paracetamol: fever / pain',str:[160,120,250],def:160,calc:otc([160,240,320,400,480],'Every 4 h while symptoms last','5 doses in 24 h'),src:[S.para]},
- ibu:{n:'Ibuprofen: fever / pain',str:[100],calc:otc([100,150,200,250,300],'Every 6-8 h if needed','4 doses per day'),src:[S.ibu]},
- amox:{n:'Amoxicillin: GAS pharyngitis',str:[400,250,200,125],calc:perkg({k:[50],perDay:1,n:1,cap:1000,min:.25,minT:'Under 3 months: outside the scope of this calculator.',maxAge:18,maxT:'For adults, use the Adults tab.',freq:()=>'Once daily for 10 days',maxTxt:'1000 mg per day'}),src:[MOH]},
- azi5:{n:'Azithromycin: otitis media / pneumonia (5 days)',str:[200,100],calc:perkg({k:[10],cap:500,min:.5,minT:'Under 6 months: not covered by the label.',maxAge:18,maxT:'For adults, use the Adults tab.',freq:()=>'Day 1, once',maxTxt:'500 mg day 1, 250 mg days 2-5',second:{k:5,cap:250,t:'Days 2-5, once daily'}}),src:[S.azi]},
- azi3:{n:'Azithromycin: bacterial sinusitis (3 days)',str:[200,100],calc:perkg({k:[10],cap:500,min:.5,minT:'Under 6 months: not covered by the label.',maxAge:18,maxT:'For adults, use the Adults tab.',freq:()=>'Once daily for 3 days',maxTxt:'500 mg per dose'}),src:[S.azi]},
- aziP:{n:'Azithromycin: GAS pharyngitis (5 days)',str:[200,100],calc:perkg({k:[12],cap:500,min:2,minT:'Under 2 years: not covered by the label.',maxAge:18,maxT:'For adults, use the Adults tab.',freq:()=>'Once daily for 5 days',maxTxt:'500 mg per dose',note:'Only for confirmed GAS with confirmed type I penicillin allergy, per the MOH protocol.'}),src:[MOH,S.azi]},
- ceph:{n:'Cephalexin: GAS, non-anaphylactic penicillin allergy',str:[250,125],times:[[2,'Every 12 h'],[4,'Every 6 h']],calc:perkg({k:[25,50],perDay:1,cap:500,min:1.0001,minT:'The label covers patients over 1 year.',maxAge:15,maxT:'From 15 years, use the adult dose.',freq:n=>(n==2?'Every 12 h':'Every 6 h')+' for at least 10 days',maxTxt:'500 mg per dose',note:'Do not use if the penicillin allergy was anaphylaxis (type I).'}),src:[MOH,S.ceph]},
- cefu:{n:'Cefuroxime tablets: otitis media / sinusitis',ck:'Can swallow the tablet whole, not crushed',calc:p=>p.age>=13?stop('From 13 years, use the adult dose.'):!p.ck?stop('This dose is only for children who can swallow the tablet whole. Confirm this first.'):{fix:'250 mg tablet',freq:'Every 12 h for 10 days',max:'500 mg per day',note:'Suspension and tablets are not equivalent mg for mg.'},src:[S.cefu]},
- cet:{n:'Cetirizine: allergy / urticaria',str:[5],calc:p=>p.age<.5?stop('Under 6 months: not covered by the label.'):p.age>=6?stop('The current source has no dose for 6 years and older.'):{mg:[2.5],freq:'Once daily',max:p.age<1?'2.5 mg per day':p.age<2?'5 mg per day, as 2.5 mg every 12 h':'5 mg per day'},src:[S.cet]},
- lor:{n:'Loratadine: allergy',ck:'Syrup strength is 5 mg / 5 mL (checked on the bottle)',calc:p=>p.age<2?stop('Under 2 years: physician decision.'):!p.ck?stop('The label doses in mL, so confirm the syrup strength first.'):{fix:p.age<6?'5 mL':'10 mL',freq:'Once daily',max:'One dose in 24 h',note:'Liver or kidney disease: physician decision.'},src:[S.lor]},
- salb:{n:'Salbutamol inhaler: bronchospasm',calc:p=>p.age<4?stop('Under 4 years: not covered by the label.'):{fix:'2 puffs',freq:'Every 4-6 h',max:'Do not exceed this',note:'Does not cover dosing for acute asthma exacerbations.'},src:[S.salb]}};
-const R=(fix,freq,max,note)=>({fix,freq,max,note});
-const AD={
- met:{n:'Metformin: type 2 diabetes',use:'eGFR',calc:g=>g<30?stop('Contraindicated: eGFR below 30.'):g<45?stop('Do not start with eGFR 30 to 45. If already on it, reassess benefit and risk.'):R('500 mg twice daily, or 850 mg once daily','With meals. Increase 500 mg weekly, or 850 mg every 2 weeks','2550 mg per day'),src:[S.met]},
- nit:{n:'Nitrofurantoin (monohydrate/macrocrystals): UTI',use:'CrCl',calc:g=>g<60?stop('Contraindicated in the label: CrCl below 60.'):R('100 mg','Every 12 h with food for 7 days','200 mg per day','Contraindicated at term (38 to 42 weeks) and during labor.'),src:[S.nit]},
- cipC:{n:'Ciprofloxacin: uncomplicated cystitis',use:'CrCl',calc:g=>g<5?stop('CrCl below 5 or dialysis: see the label.'):g<30?R('250-500 mg','Every 18 h','500 mg per dose','This is the general label range for renal impairment.'):R('250 mg','Every 12 h for 3 days','500 mg per day'),src:[S.cip]},
- gab:{n:'Gabapentin: postherpetic neuralgia',use:'CrCl',calc:g=>g<15?stop('CrCl below 15: reduce the dose in proportion. See the label.'):g<30?R('200-700 mg total per day','One daily dose. Start low','700 mg per day'):g<60?R('400-1400 mg total per day','Divided into 2 doses. Start low','1400 mg per day'):R('Day 1: 300 mg once. Day 2: 300 mg twice. Day 3: 300 mg three times','Then titrate to 600 mg three times daily','1800 mg per day','Taper over at least 1 week when stopping.'),src:[S.gab]},
- allo:{n:'Allopurinol: gout, starting dose',use:'eGFR',calc:g=>g>60?R('100 mg','Once daily. Increase 100 mg weekly until uric acid is 6 mg/dL or less','800 mg per day, divided above 300 mg'):R('50 mg',g>30?'Once daily':g>15?'Every other day':g>=5?'Twice weekly':'Once weekly','Not defined in renal impairment','Increase by 50 mg/day every 2 to 4 weeks.'),src:[S.allo]},
- amM:{n:'Amoxicillin: mild-moderate ENT / skin / GU (>40 kg)',use:'CrCl',calc:g=>g<10?R('250-500 mg','Every 24 h','500 mg per day'):g<30?R('250-500 mg','Every 12 h','1000 mg per day'):R('500 mg every 12 h','Or 250 mg every 8 h','1000 mg per day'),src:[S.amox]},
- amS:{n:'Amoxicillin: severe or lower respiratory (>40 kg)',use:'CrCl',calc:g=>g<10?R('250-500 mg','Every 24 h','500 mg per day'):g<30?R('250-500 mg','Every 12 h','1000 mg per day','Do not give the 875 mg tablet.'):R('875 mg every 12 h','Or 500 mg every 8 h','1750 mg per day'),src:[S.amox]},
- azi:{n:'Azithromycin: pneumonia / skin / second-line pharyngitis',use:'none',calc:()=>R('Day 1: 500 mg. Days 2-5: 250 mg','Once daily','500 mg per day','Renal dosing has not been reviewed in this version.'),src:[S.azi]},
- cefu:{n:'Cefuroxime tablets: pharyngitis / sinusitis / UTI',use:'CrCl',calc:g=>R('250 mg',g<10?'Every 48 h':g<30?'Every 24 h':'Every 12 h for 10 days (UTI 7-10 days)','250 mg per dose',g<10?'Without dialysis. For dialysis, see the label.':''),src:[S.cefu]},
- ceph:{n:'Cephalexin: usual infections',use:'CrCl',calc:g=>g<1?stop('See the label.'):g<5?R('250 mg','Every 48-60 h','250 mg per dose'):g<15?R('250 mg','Every 24 h','250 mg per day'):g<30?R('250 mg','Every 8-12 h','750 mg per day'):R('250 mg every 6 h','Or 500 mg every 12 h, for 7-14 days',g<60?'1 g per day':'4 g per day in severe infection',g<15?'Without dialysis.':''),src:[S.ceph]}};
-const IN={
- lan:{n:'Glargine U-100 (Lantus): starting',need:'w',calc:p=>{const u=Math.min(10,Math.floor(.2*p.w+1e-9));return R(u+' units','Once daily, same time each day','10 units as a starting dose','Calculated as 0.2 units/kg, capped at 10 units.')},src:[S.lan,S.ada26]},
- tre:{n:'Degludec (Tresiba): starting',calc:()=>R('10 units','Once daily. Wait 3-4 days between increases','','U-100 and U-200 pens both show units. Do not convert.'),src:[S.tre]},
- nph:{n:'Basal analog or bedtime NPH: starting (ADA)',need:'w',calc:p=>R(Math.floor(.1*p.w+1e-9)+'-'+Math.floor(.2*p.w+1e-9)+' units per day','Increase 2 units every 3 days to the fasting target','','Hypoglycemia with no clear cause: reduce by 10 to 20%. Titration steps are from the ADA 2025 summary.'),src:[S.ada26,S.ada25]},
- meal:{n:'Mealtime rapid-acting: starting',need:'b',calc:p=>R('4 units, or '+Math.floor(.1*p.b+1e-9)+' units (10% of basal)','With the largest meal','','Choose the lower dose if the patient is prone to hypoglycemia.'),src:[S.ada26]},
- over:{n:'Basal dose check',need:'wb',calc:p=>{const r=p.b/p.w;return R(f(r)+' units/kg/day',r>.5?'Above 0.5 units/kg/day':'Not above 0.5 units/kg/day','',r>.5?'Reassess the plan instead of only increasing basal insulin.':'')},src:[S.ihs]},
- toL80:{n:'Switch to Lantus from Toujeo, or NPH twice daily',need:'b',calc:p=>R(Math.floor(.8*p.b+1e-9)+' units','Once daily. Monitor glucose closely','','80% of the previous total daily dose.'),src:[S.lan]},
- toL:{n:'Switch to Lantus from NPH once daily',need:'b',calc:p=>R(f(p.b)+' units','Once daily. Monitor glucose closely','','Same as the previous dose.'),src:[S.lan]},
- toT:{n:'Switch to Tresiba from other basal insulin',need:'b',calc:p=>R(f(p.b)+' units','Once daily. Monitor glucose closely','','Same total basal dose. Adults only.'),src:[S.tre]}};
-const num=v=>{const s=String(v??'').trim().replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)).replace(/[\u066b,\u060c]/g,'.');return/^\d+(\.\d+)?$/.test(s)?+s:NaN};
-const ml=(mg,str)=>down(mg/str*5,.1);
-const $=i=>root.getElementById(i),T={ped:PED,adult:AD,ins:IN};let tab='ped';
-const inp=(id,l)=>`<div><label for="${id}">${l}</label><input id="${id}" inputmode="decimal" autocomplete="off"></div>`;
-const chk=(id,l)=>`<label class="chk"><input type="checkbox" id="${id}"><span>${l}</span></label>`;
-function form(keep){const L=T[tab],k=keep||Object.keys(L)[0],d=L[k];
- let h=`<label for="drug">Medication</label><select id="drug" dir="ltr">${Object.entries(L).map(([i,x])=>`<option value="${i}"${i===k?' selected':''}>${x.n}</option>`).join('')}</select>`;
- if(tab==='ped'){h+=inp('yr','Age (years)')+inp('w','Weight (kg)');
-  if(d.times)h+=`<label for="n">Dosing schedule</label><select id="n" dir="ltr">${d.times.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select>`;
-  if(d.str)h+=inp('str','Syrup strength: mg per 5 mL');if(d.ck)h+=chk('ck',d.ck)}
- else if(tab==='adult'){h+=chk('ok','Patient is 18 or older'+(k[0]==='a'&&k[1]==='m'?', weighs over 40 kg':'')+' and is not on dialysis');
-  if(d.use!=='none')h+=inp('g',d.use==='eGFR'?'eGFR (mL/min/1.73 m²)':'CrCl (mL/min)');
-  if(d.use==='CrCl')h+=`<details><summary style="padding:12px 0">Calculate CrCl</summary><div class="two">${inp('ca','Age')}${inp('cw','Weight (kg)')}</div>${inp('cr','Creatinine (µmol/L)')}<label for="sx">Sex</label><select id="sx"><option value="1">Male</option><option value=".85">Female</option></select><p id="cc" class="en"></p></details>`}
- else{h+=chk('ok','Patient is 18 or older with type 2 diabetes, not pregnant, and has no DKA or hypoglycemia now');if((d.need||'').includes('w'))h+=inp('w','Weight (kg)');if((d.need||'').includes('b'))h+=inp('b','Current basal insulin dose (units/day)')}
- $('form').innerHTML=h;root.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));calc()}
-const v=i=>$(i)?num($(i).value):NaN;
-const msg=(t,c='')=>$('out').innerHTML=`<p class="warn ${c}" style="margin:0">${t}</p>`;
-function calc(){const k=$('drug').value,d=T[tab][k];let r,extra='';
- if(tab==='ped'){const age=v('yr'),w=v('w');
-  if($('yr').value.trim()===''||$('w').value.trim()==='')return msg('Enter age and weight.');
-  if(isNaN(age)||isNaN(w)||age>=18||w<2||w>150)return msg('Check the numbers: age under 18 years (6 months = 0.5), weight 2 to 150 kg.','stop');
-  const e=age<1?(age*12+9)/2:2*(age+5);if(w<e*.55||w>e*2)extra=`<p class="warn">Unusual weight for this age. Please check it.</p>`;
-  r=d.calc({age,w,n:$('n')?.value,ck:$('ck')?.checked})}
- else{if($('cc')){const a=v('ca'),w=v('cw'),c=v('cr');$('cc').textContent=a>=18&&a<=110&&w>=30&&w<=250&&c>=20&&c<=2000?'CrCl = '+Math.round((140-a)*w/(72*c/88.4)*+$('sx').value)+' mL/min':''}
-  if(!$('ok').checked)return msg('Confirm the conditions first.');
-  if(tab==='adult'){
-   if(d.use!=='none'){const g=v('g');if(isNaN(g)||g>200)return msg(`Enter ${d.use}.`);r=d.calc(g)}else r=d.calc()}
-  else{const p={w:v('w'),b:v('b')},n=d.need||'';if(n.includes('w')&&!(p.w>=30&&p.w<=250))return msg('Enter weight (30 to 250 kg).');if(n.includes('b')&&!(p.b>=1&&p.b<=200))return msg('Enter the basal dose (1 to 200 units).');r=d.calc(p)}}
- const src=`<p class="src">Source: ${d.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(', ')}</p>`;
- if(r.stop){$('out').innerHTML=`<p class="warn stop" style="margin:0">${r.stop}</p>`+src;return}
- let h='';
- if(r.mg){const s=v('str'),ok=s>=20&&s<=1000,l=a=>a.map(x=>f(down(x,.1))).join('-')+' mg'+(ok?' = '+a.map(x=>f(ml(x,s))).join('-')+' mL':'');
-  h+=`<p class="big">${l(r.mg)}</p><p class="en">${r.freq}</p>`;if(r.second)h+=`<p class="big">${l([r.second])}</p><p class="en">${r.secondT}</p>`;
-  if(!ok)h+=`<p class="warn">Enter the strength from the bottle to see the volume in mL.</p>`;if(r.cap)h+=`<p class="warn">The dose reached the maximum and was capped.</p>`}
- else h+=`<p class="big">${r.fix}</p><p class="en">${r.freq}</p>`;
- if(r.max)h+=`<p class="en"><b>Max:</b> ${r.max}</p>`;if(r.note)h+=`<p class="warn">${r.note}</p>`;
- $('out').innerHTML=h+extra+src}
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;form()}};
-$('form').addEventListener('input',e=>{if(e.target.id!=='drug')calc()});
-$('form').addEventListener('change',e=>{e.target.id==='drug'?form(e.target.value):calc()});
-form();
-
-const go=s=>{document.body.setAttribute('data-s',s);scrollTo(0,0)};
-document.getElementById('mopen').onclick=()=>{form();go('m');document.getElementById('mh').focus({preventScroll:true})};
-document.getElementById('mback').onclick=()=>go('1');
 })();
 </script><script>
 (function(){
