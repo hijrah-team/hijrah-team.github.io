@@ -231,7 +231,7 @@ main.wide{max-width:960px}
 <div class="seg" id="aemode" role="group" aria-label="العرض" hidden><button id="amst" type="button">الإحصائيات</button><button id="amed" type="button">تعديل الموقع</button></div></div>
 <div id="aed" hidden>
 <p id="edl" role="status"></p><div id="edb">
-<div class="card ed"><h3>الأسماء وكلمات السر <span id="edc"></span></h3><p class="hint">كل شخص يختار كلمة سره أول مرة يدخل. وتقدر تحطها له أو تلغيها من هنا</p><div id="edp"></div>
+<div class="card ed"><h3>الأسماء وكلمات السر <span id="edc"></span></h3><p class="hint">كل شخص يختار كلمة سره أول مرة يدخل. وتقدر تحطها له أو تلغيها من هنا</p><label class="sw"><span>الدخول بكلمة سر</span><input id="edpw" type="checkbox"></label><p id="edpwh" class="hint" hidden>معطّلة: كل شخص يدخل باسمه بس. الكلمات القديمة محفوظة وترجع لو شغلتها</p><div id="edp"></div>
 <div class="af"><input id="edn" type="text" maxlength="60" placeholder="اسم جديد" aria-label="اسم جديد" autocomplete="off"><input id="edw" type="text" maxlength="40" placeholder="كلمة السر (اختياري)" aria-label="كلمة السر" autocomplete="off"><button class="ab go" id="eda" type="button">إضافة</button></div>
 <input id="edx" type="file" accept=".xlsx,.csv,.pdf" hidden><button class="ab" id="edxb" type="button">سحب الأسماء من إكسل أو PDF</button><p id="edxm" class="hint" role="status"></p>
 <div id="xl" hidden><div class="xf"><label>الورقة<select id="xs"></select></label><label>عمود الأسماء<select id="xn"></select></label><label>عمود كلمات السر<select id="xp"></select></label></div><div id="xr"></div><div class="af"><button class="ab go" id="xa" type="button"></button><button class="ab" id="xc" type="button">إلغاء</button></div></div></div>
@@ -337,7 +337,8 @@ ord.forEach(function(k){var x=by[k];B.appendChild(el("h4","",x.g.n+"، "+PER[x.g
 function take(c){ec=c;["doc","nur"].forEach(function(k){c[k].people.forEach(function(p){p.old=p.n});hasG=Array.isArray(c[k].goals);c[k].goals=(c[k].goals||[]).map(function(g){return {f:g.g?null:c[k].fields[g.f],g:g.g||"",w:c[k].people[g.w]||null,t:g.t,per:g.per}})});q("edgc").hidden=!hasG;dirty=false;draw2()}
 function bt(t,l,fn){var b=el("button","ab",t);b.type="button";b.setAttribute("aria-label",l);b.onclick=fn;return b}
 function ti(v,l,fn,mx){var i=el("input");i.type="text";i.value=v;i.maxLength=mx;i.autocomplete="off";i.setAttribute("aria-label",l);i.oninput=function(){fn(i.value);touch()};return i}
-function draw2(){var P=q("edp"),L=q("edf"),S=q("eds"),d=ec[AD];P.textContent=L.textContent=S.textContent="";
+q("edpw").onchange=function(){ec.show.nopw=!this.checked;q("edpwh").hidden=this.checked;touch()};
+function draw2(){q("edpw").checked=!ec.show.nopw;q("edpwh").hidden=!ec.show.nopw;var P=q("edp"),L=q("edf"),S=q("eds"),d=ec[AD];P.textContent=L.textContent=S.textContent="";
 q("edc").textContent="("+d.people.length+")";if(!d.people.length)P.appendChild(el("p","hint","ما فيه أسماء للحين. أضف اسم أو اسحبها من ملف إكسل أو PDF"));
 d.people.forEach(function(p,i){var o=el("div","er2"),has=p.pass||(p.p&&!p.clear);o.appendChild(ti(p.n,"الاسم",function(v){p.n=v},60));
 o.appendChild(bt(has?"تغيير كلمة السر":"كلمة سر","كلمة سر "+p.n,function(){var x=o.querySelector(".pwr");if(x){x.remove();return}x=el("div","pwr");var i2=ti(p.pass||"","كلمة السر الجديدة",function(v){p.pass=v;if(v)p.clear=false},40);i2.placeholder="كلمة سر جديدة، 4 خانات أو أكثر";x.appendChild(i2);if(p.p||p.pass)x.appendChild(bt("إلغاء كلمة السر","إلغاء كلمة سر "+p.n,function(){p.pass="";p.clear=true;touch();draw2()}));o.appendChild(x);i2.focus()}));
@@ -355,9 +356,9 @@ q("efa").onclick=function(){var n=q("efn").value.trim().replace(/ +/g," "),fs=ec
 if(o){if(o.on){q("edm").textContent="البند موجود: "+n;return}o.on=true}else{var at=fs.length;fs.forEach(function(f,i){if(f.g===g)at=i+1});fs.splice(at,0,{n:n,g:g,on:true})}
 q("efn").value="";touch();draw2();q("efn").focus()};
 ["edn","edw"].forEach(function(i){q(i).onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();q("eda").click()}}});["efn","efg"].forEach(function(i){q(i).onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();q("efa").click()}}});
-q("edsave").onclick=function(){if(busy)return;var gm=goalBad();if(gm){q("edm").textContent=gm;return}busy=true;var b=this,my=turn,A=AD;b.disabled=true;q("edm").textContent="جارٍ الحفظ...";q("edb").inert=true;
+q("edsave").onclick=function(){if(busy)return;var gm=goalBad();if(gm){q("edm").textContent=gm;return}busy=true;var b=this,my=turn,A=AD,np=!!ec.show.nopw;b.disabled=true;q("edm").textContent="جارٍ الحفظ...";q("edb").inert=true;
 function end(m){busy=false;b.disabled=false;q("edb").inert=false;q("edm").textContent=m}
-google.script.run.withSuccessHandler(function(r){if(my!==turn||q("aed").hidden){busy=b.disabled=q("edb").inert=false;return}if(r.error){end(r.error);return}take(r.cfg);q("edxm").textContent="";window.setCfg(r.pub);end("تم الحفظ، والتعديلات ظهرت في الموقع")}).withFailureHandler(function(){end("ما تم الحفظ. تأكد من الاتصال وحاول مرة ثانية")}).cfgSave(code,packed())};
+google.script.run.withSuccessHandler(function(r){if(my!==turn||q("aed").hidden){busy=b.disabled=q("edb").inert=false;return}if(r.error){end(r.error);return}take(r.cfg);q("edxm").textContent="";window.setCfg(r.pub);end(np&&!ec.show.nopw?"انحفظ الباقي، لكن تعطيل كلمة السر يحتاج تحديث السكربت أول":"تم الحفظ، والتعديلات ظهرت في الموقع")}).withFailureHandler(function(){end("ما تم الحفظ. تأكد من الاتصال وحاول مرة ثانية")}).cfgSave(code,packed())};
 // قراءة ملف إكسل داخل المتصفح. الملف نفسه ما ينرسل لأي مكان
 var xb=null;
 function xlOff(){xb=null;q("xl").hidden=true;q("edxm").textContent="";q("edx").value=""}
@@ -565,7 +566,7 @@ wx("، "+Math.round(j.current.temperature_2m)+"° "+wtxt(c,j.current.is_day))})[
 function norm(s){return s.trim().replace(/^د[. ] */,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ +/g," ")}
 var N=$("name"),O=$("other");
 
-function pickd(){O.hidden=N.value!=="+";var p=CFG&&P(N.value);$("pwb").hidden=!p;$("pwl").textContent=p&&!p.p?"أول دخول لك: اختر كلمة سر (4 خانات أو أكثر) واحفظها":"كلمة السر";$("pw").value=""}
+function pickd(){O.hidden=N.value!=="+";var p=CFG&&P(N.value);$("pwb").hidden=!p||!!CFG.show.nopw;$("pwl").textContent=p&&!p.p?"أول دخول لك: اختر كلمة سر (4 خانات أو أكثر) واحفظها":"كلمة السر";$("pw").value=""}
 N.onchange=function(){pickd();$("nerr").textContent="";if(!O.hidden)O.focus()};
 O.oninput=function(){$("nerr").textContent=""};
 function P(n){return CFG[D].people.filter(function(p){return p.n===n})[0]}
@@ -602,7 +603,7 @@ if(v==="+"){v=O.value.trim().replace(/ +/g," ");if(!v){$("nerr").textContent="ا
 if(FR){try{localStorage.setItem("doctor",v)}catch(x){}out("#dr="+encodeURIComponent(v));return}
 var p=P(v),w=$("pw").value;
 function go(){if(v!==name||!id){if(name&&v!==name)zero();newId()}name=v;pass=w;$("pw").value="";try{localStorage.setItem(lk(),v)}catch(x){}enter();gload()}
-if(!p)return go();
+if(!p||CFG.show.nopw)return go();
 var fresh=!p.p;
 if(!w||fresh&&w.trim().length<4){$("pwb").hidden=false;$("nerr").textContent=fresh?"اختر كلمة سر من 4 خانات أو أكثر":"اكتب كلمة السر";$("pw").focus();return}
 var b=$("wgo"),d=D;b.disabled=true;b.textContent="جارٍ التحقق...";
